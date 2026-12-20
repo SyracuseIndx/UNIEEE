@@ -14,7 +14,7 @@ A revision game and study planner for Year 1 of Electronic and Electrical Engine
 
 Each module is a "world" of levels (44 in total). Every level has:
 
-- **Notes**: a plain-English explanation (big idea, everyday picture, symbols, step-by-step method, worked example, common mistakes, self-check, English–Portuguese key words), a formula sheet, practice questions and a Cornell-style notes area
+- **Notes**: a plain-English explanation (big idea, everyday picture, symbols, step-by-step method, worked example, common mistakes, self-check, English–Portuguese key words), a formula sheet, practice questions, a Cornell-style notes area, and a voiceover that reads each section aloud (uses the device's built-in voices)
 - **Lab**: an interactive simulation with sliders
 - **Challenge**: five randomised questions with hints and worked solutions
 

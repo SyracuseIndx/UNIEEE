@@ -22,7 +22,7 @@ function done(t){if(t.k=='lvl')return(S.stars[t.w+'.'+t.i]||0)>0;if(t.k=='ex')re
 /* ---------- state ---------- */
 let S;
 const fresh=()=>({xp:0,stars:{},hist:{},ticks:{},notes:{},all:false,view:'home',w:0,lv:0,tab:'notes',sim:{},run:null,ex:{}});
-const KEEP=['xp','stars','hist','ticks','notes','all','sim','lastBackup'];
+const KEEP=['xp','stars','hist','ticks','notes','all','sim','lastBackup','rate'];
 function save(){try{localStorage.setItem('eee1-quest',JSON.stringify(Object.fromEntries(KEEP.map(k=>[k,S[k]]))))}catch(e){}}
 const WL=()=>WORLDS[S.w],LVL=()=>WL().lv[S.lv];
 function simVals(){const l=LVL(),o={};for(const c of l.ctr)o[c.id]=c.v;return Object.assign(o,S.sim[WL().id+'.'+S.lv]||{})}
@@ -48,7 +48,7 @@ function backupHTML(){const lb=S.lastBackup,days=lb?Math.round((D(today())-D(lb)
  <div class=brow><button data-act=brest>Check code</button><span id=rmsg class=sub role=status></span></div></div>`}
 
 /* ---------- views ---------- */
-function render(){hud();const app=$('#app');
+function render(){hush();hud();const app=$('#app');
  if(S.view=='home')return homeV(app);
  if(S.view=='plan')return planV(app);
  if(S.view=='world')return worldV(app);
@@ -85,13 +85,38 @@ function lvlV(app){const l=LVL(),w=WL();
  else if(S.tab=='notes'){b.innerHTML=notesHTML()}
  else{b.innerHTML='<div id=qa></div>';if(!S.run||S.run.kind!='lvl'||S.run.w!=S.w||S.run.lv!=S.lv)newRun('lvl');renderQ()}}
 
-function expHTML(x){if(!x)return '';return `<div class=xp1><h3>The big idea</h3><p>${x.big}</p><h3>Picture it</h3><p>${x.pic}</p>
- <h3>What the symbols mean</h3><table class=terms>${x.terms.map(([a,b])=>`<tr><th>${a}</th><td>${b}</td></tr>`).join('')}</table>
- <h3>How to solve it, step by step</h3><ol>${x.steps.map(t=>`<li>${t}</li>`).join('')}</ol>
- <h3>Worked example</h3><div class=wk><p><b>${x.ex.q}</b></p><ol>${x.ex.s.map(t=>`<li>${t}</li>`).join('')}</ol><p class=ans>Answer: ${x.ex.a}</p></div>
- <h3>Common mistakes</h3><ul class=oops>${x.oops.map(t=>`<li>${t}</li>`).join('')}</ul>
- <h3>Check yourself</h3>${x.chk.map(([q,a])=>`<details class=chk><summary>${q}</summary><p>${a}</p></details>`).join('')}
- <h3>Key words: English → Português</h3><p class=pt>${x.pt.map(([e,p])=>`<span><b>${e}</b> → ${p}</span>`).join('')}</p></div>`}
+function expHTML(x){if(!x)return '';const sec=(i,h,b)=>`<section class=xs data-sec=${i}><h3>${h} <button class=say1 data-act=sayfrom data-k=${i} aria-label="Read ${h} aloud">▶</button></h3>${b}</section>`;
+ return `<div class=xp1><div class=listen role=group aria-label="Voiceover"><button class=pri data-act=say>▶ Listen</button><button data-act=pause>❚❚ Pause</button><button data-act=hush>■ Stop</button><label>Speed <select id=rate>${[['0.8','Slow'],['1','Normal'],['1.2','Fast']].map(([v,t])=>`<option value=${v} ${String(S.rate||'0.8')==v?'selected':''}>${t}</option>`).join('')}</select></label><span id=saymsg class=sub role=status></span></div>
+ ${sec(0,'The big idea',`<p>${x.big}</p>`)}${sec(1,'Picture it',`<p>${x.pic}</p>`)}
+ ${sec(2,'What the symbols mean',`<table class=terms>${x.terms.map(([a,b])=>`<tr><th>${a}</th><td>${b}</td></tr>`).join('')}</table>`)}
+ ${sec(3,'How to solve it, step by step',`<ol>${x.steps.map(t=>`<li>${t}</li>`).join('')}</ol>`)}
+ ${sec(4,'Worked example',`<div class=wk><p><b>${x.ex.q}</b></p><ol>${x.ex.s.map(t=>`<li>${t}</li>`).join('')}</ol><p class=ans>Answer: ${x.ex.a}</p></div>`)}
+ ${sec(5,'Common mistakes',`<ul class=oops>${x.oops.map(t=>`<li>${t}</li>`).join('')}</ul>`)}
+ ${sec(6,'Check yourself',x.chk.map(([q,a])=>`<details class=chk><summary>${q}</summary><p>${a}</p></details>`).join(''))}
+ ${sec(7,'Key words: English → Português',`<p class=pt>${x.pt.map(([e,p])=>`<span><b>${e}</b> → ${p}</span>`).join('')}</p>`)}</div>`}
+
+/* ---------- voiceover ---------- */
+const TTS=typeof window!='undefined'&&'speechSynthesis' in window?window.speechSynthesis:null;
+const SUB={'₀':'0','₁':'1','₂':'2','₃':'3','₄':'4','₅':'5','₆':'6','₇':'7','₈':'8','₉':'9','ₐ':'a','ₓ':'x','ₙ':'n','ᵢ':'i'};
+function speakify(t,bool){if(bool)t=t.replace(/·/g,' AND ').replace(/ \+ /g,' OR ').replace(/⊕/g,' XOR ').replace(/([A-Z])̅/g,'NOT $1').replace(/\)̅/g,') all inverted');return t.replace(/<[^>]+>/g,' ').replace(/\|([A-Za-z])\|/g,' the size of $1 ').replace(/rad\/s/g,' radians per second').replace(/∞/g,' infinity').replace(/(\d)–(\d)/g,'$1 to $2').replace(/…/g,' up to ').replace(/[₀-₉ₐₓₙᵢ]/g,c=>SUB[c]||c)
+ .replace(/kΩ/g,' kilohms').replace(/MΩ/g,' megohms').replace(/Ω·m/g,' ohm metres').replace(/Ω/g,' ohms')
+ .replace(/µF/g,' microfarads').replace(/nF/g,' nanofarads').replace(/pF/g,' picofarads').replace(/mA\b/g,' milliamps').replace(/µA/g,' microamps').replace(/µs/g,' microseconds').replace(/\bms\b/g,' milliseconds').replace(/µm/g,' micrometres').replace(/µ/g,' micro ')
+ .replace(/kHz/g,' kilohertz').replace(/MHz/g,' megahertz').replace(/\bHz\b/g,' hertz').replace(/mH\b/g,' millihenries').replace(/kb\/s/g,' kilobits per second').replace(/Mb\/s/g,' megabits per second').replace(/\bdB\b/g,' decibels')
+ .replace(/x²/g,'x squared').replace(/²/g,' squared').replace(/³/g,' cubed').replace(/⁴/g,' to the fourth').replace(/ⁿ/g,' to the n').replace(/⁻¹/g,' inverse').replace(/\^\(?([^ )]+)\)?/g,' to the power $1 ')
+ .replace(/√/g,' square root of ').replace(/≈/g,' about ').replace(/≥/g,' at least ').replace(/≤/g,' at most ').replace(/≠/g,' not equal to ').replace(/→/g,' to ').replace(/×/g,' times ').replace(/÷/g,' divided by ').replace(/∥/g,' in parallel with ').replace(/π/g,' pi ').replace(/°/g,' degrees').replace(/∫/g,' integral of ').replace(/Σ/g,' sum of ').replace(/θ/g,' theta ').replace(/φ/g,' phi ').replace(/τ/g,' tau ').replace(/ω/g,' omega ').replace(/ζ/g,' zeta ').replace(/λ/g,' lambda ').replace(/ρ/g,' rho ').replace(/σ/g,' sigma ').replace(/δ/g,' delta ').replace(/μ/g,' mu ').replace(/ε/g,' epsilon ').replace(/Δ/g,' change in ').replace(/✓/g,' correct.').replace(/−/g,' minus ').replace(/\//g,' over ').replace(/ = /g,' equals ').replace(/=/g,' equals ').replace(/ \+ /g,' plus ').replace(/·/g,' times ').replace(/\s+/g,' ').trim()}
+function sayChunks(x){const L=[];L.push([0,'The big idea. '+x.big]);L.push([1,'Picture it. '+x.pic]);L.push([2,'What the symbols mean. '+x.terms.map(([a,b])=>a+': '+b+'.').join(' ')]);L.push([3,'How to solve it, step by step. '+x.steps.map((t,i)=>'Step '+(i+1)+'. '+t).join(' ')]);
+ L.push([4,'Worked example. '+x.ex.q+' '+x.ex.s.map((t,i)=>'Step '+(i+1)+'. '+t).join(' ')+' Answer: '+x.ex.a+'.']);L.push([5,'Common mistakes. '+x.oops.join(' ')]);L.push([6,'Check yourself. '+x.chk.map(([q,a])=>q+' ... The answer is: '+a+'.').join(' ')]);
+ const bool=WL().id=='dig'&&[0,1].includes(S.lv);const out=L.map(([k,t])=>({k,t:speakify(t,bool),lang:'en'}));out.push({k:7,t:'Key words in Portuguese.',lang:'en'});for(const[e,p]of x.pt){out.push({k:7,t:e,lang:'en'},{k:7,t:p.replace(/\(.*?\)/g,''),lang:'pt'})}return out}
+function voice(lang){const vs=TTS.getVoices();const pref=lang=='pt'?['pt-PT','pt-BR','pt']:['en-GB','en-US','en'];for(const p of pref){const v=vs.find(v=>v.lang&&v.lang.replace('_','-').startsWith(p));if(v)return v}return null}
+function hl(k){document.querySelectorAll('.xs').forEach(e=>e.classList.toggle('speaking',e.dataset.sec==String(k)))}
+function sayFrom(k){const m=$('#saymsg');if(!TTS){if(m)m.textContent='Voiceover is not available in this browser.';return}const x=EXP[WL().id+'.'+S.lv];if(!x)return;TTS.cancel();
+ const ch=sayChunks(x).filter(c=>c.k>=k),rate=+(S.rate||0.8);if(m)m.textContent='';
+ ch.forEach((c,i)=>{const u=new SpeechSynthesisUtterance(c.t);const v=voice(c.lang);if(v)u.voice=v;u.lang=c.lang=='pt'?(v?v.lang:'pt-PT'):(v?v.lang:'en-GB');u.rate=rate;
+  u.onstart=()=>{hl(c.k);const el=document.querySelector(`.xs[data-sec="${c.k}"]`);if(el&&c.t.length>20)el.scrollIntoView({block:'nearest',behavior:'smooth'})};
+  if(i==ch.length-1)u.onend=()=>hl(-1);u.onerror=()=>hl(-1);TTS.speak(u)})}
+function hush(){if(TTS)TTS.cancel();hl(-1)}
+if(TTS&&TTS.onvoiceschanged!==undefined)TTS.onvoiceschanged=()=>{};
+
 function notesHTML(){const l=LVL(),key=WL().id+'.'+S.lv,n=S.notes[key]||{},ex=S.ex[key]||(S.ex[key]=[0,1].map(()=>{let q;for(let t=0;t<8;t++){q=pick(l.q)();if(!q.o)break}return q}));
  return `<div class=grid><div class=pane style="grid-column:1/-1">${expHTML(EXP[key])}</div>
  <div class=pane><h3>Formula sheet</h3><ul class=ideas>${l.ideas.map(x=>`<li>${x}</li>`).join('')}</ul></div>
@@ -163,12 +188,16 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
   try{navigator.clipboard.writeText(c).then(ok,no)}catch(x){no()}}
  else if(a=='brest'){const m=$('#rmsg');try{const o=dec($('#brest').value);S.pending=o;m.innerHTML=`Code holds ${o.xp} XP and ${lvCount(o)} cleared levels. This replaces the progress in this browser. <button data-act=bconfirm class=pri>Replace my progress</button>`}catch(x){m.textContent='That code is not valid. Check you copied all of it, starting with EEE1:'}}
  else if(a=='bconfirm'){if(S.pending){for(const k of KEEP)if(S.pending[k]!==undefined)S[k]=S.pending[k];S.pending=null;S.run=null;S.ex={};save();render();$('#rmsg')&&($('#rmsg').textContent='Progress restored.')}}
+ else if(a=='say')sayFrom(0);
+ else if(a=='sayfrom')sayFrom(+d.k);
+ else if(a=='pause'){if(TTS){if(TTS.paused){TTS.resume();b.textContent='❚❚ Pause'}else if(TTS.speaking){TTS.pause();b.textContent='▶ Resume'}}}
+ else if(a=='hush')hush();
  else if(a=='tick'){S.ticks[d.key]=!S.ticks[d.key];save();render()}});
 document.addEventListener('submit',e=>{if(e.target.id=='af'){e.preventDefault();check()}});
 document.addEventListener('input',e=>{const t=e.target,id=t.id;
  if(id.startsWith('n_')){const k=WL().id+'.'+S.lv;S.notes[k]=S.notes[k]||{};S.notes[k][t.dataset.k]=t.value;save();return}
  if(!id.startsWith('s_')||S.view!='lvl')return;const k=id.slice(2),c=LVL().ctr.find(c=>c.id==k),key=WL().id+'.'+S.lv;S.sim[key]=S.sim[key]||{};S.sim[key][k]=c.sel?t.value:+t.value;updSim();save()});
-document.addEventListener('change',e=>{if(e.target.tagName=='SELECT'&&e.target.id.startsWith('s_'))e.target.dispatchEvent(new Event('input',{bubbles:true}))});
+document.addEventListener('change',e=>{if(e.target.id=='rate'){S.rate=e.target.value;save();return}if(e.target.tagName=='SELECT'&&e.target.id.startsWith('s_'))e.target.dispatchEvent(new Event('input',{bubbles:true}))});
 function start(d){let saved={};try{saved=JSON.parse(localStorage.getItem('eee1-quest')||'{}')}catch(e){}
  S=Object.assign(fresh(),saved,d&&d.view?d:{});if(!S.ex)S.ex={};window.claude?.hot?.snapshot?.(()=>S);render()}
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
