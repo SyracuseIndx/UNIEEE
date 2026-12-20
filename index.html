@@ -63,6 +63,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .oops li::marker{content:"✗  ";color:var(--bad)}.chk{border:1px solid var(--ln);border-radius:10px;padding:8px 12px;margin:6px 0}.chk summary{cursor:pointer;font-weight:600;min-height:28px}.chk p{margin:6px 0 0}
 .listen{display:flex;flex-wrap:wrap;gap:8px;align-items:center;position:sticky;top:0;z-index:2;background:var(--card);padding:8px 0 10px;border-bottom:1px solid var(--ln);margin-bottom:12px}.listen label{display:flex;gap:6px;align-items:center;font-size:14px;font-weight:600}.listen select{min-height:44px;border-radius:10px;border:2px solid var(--ln);background:var(--card);font-size:16px;padding:0 6px}
 .xs{border-radius:10px;padding:2px 10px;margin:0 -10px;transition:background .2s}.xs.speaking{background:var(--pcb);box-shadow:inset 4px 0 0 var(--ink)}.say1{min-height:32px;min-width:32px;padding:0 8px;font-size:12px;margin-left:6px;vertical-align:middle;border-width:1px}
+.sortbars{display:flex;gap:6px;align-items:flex-end;height:150px;margin:6px 0}.sortbars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center}.sortbars b{display:block;border-radius:4px 4px 0 0}.sortbars span{font:13px 'IBM Plex Mono',monospace}
 .pt{display:flex;flex-wrap:wrap;gap:8px}.pt span{background:var(--pcb);padding:4px 10px;border-radius:8px;font-size:15px}
 .backup{margin-top:16px}.backup textarea{width:100%;min-height:90px;border:2px solid var(--ln);border-radius:10px;background:var(--bg);padding:10px;font:13px/1.4 "IBM Plex Mono",monospace;margin:8px 0;overflow-wrap:anywhere}.brow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 </style>
@@ -78,7 +79,7 @@ header h1 button{all:unset;cursor:pointer}
 .bar i{display:block;height:100%;background:var(--cu)}
 </style>
 <header><div class="wrap">
-  <div><h1><button data-act="home">EEE Year 1 Quest</button></h1><div class="sub">Every Leeds first-year module, as a game with notes and a deadline plan</div></div><nav class="nav"><button data-act="home">Worlds</button><button data-act="plan">Plan &amp; deadlines</button></nav>
+  <div><h1><button data-act="home">EEE Year 1 Quest</button></h1><div class="sub">Leeds first-year modules as a game, with notes, voiceover and a deadline plan</div></div><nav class="nav"><button data-act="home">Worlds</button><button data-act="plan">Plan &amp; deadlines</button></nav>
   <div class="xp"><div><b id="xpv">0</b> <span>XP</span></div><div><div id="rank" style="font-size:13px;font-weight:600">Breadboard novice</div><div class="bar"><i id="xpb" style="width:0"></i></div></div></div>
 </div></header>
 
@@ -156,7 +157,7 @@ input[type=range]{width:100%;accent-color:var(--cu);height:32px}
 footer{color:var(--mu);font-size:13px;padding:0 16px 30px;max-width:1240px;margin:0 auto}
 footer a{color:var(--sig)}
 </style>
-<footer>Modules and topics follow the Leeds BEng/MEng Electronic and Electrical Engineering Year 1 list and the 2026/27 <a href="https://catalogue.leeds.ac.uk/">module catalogue</a> (ELEC1130, 1201, 1401, 1620, 1701, 1703, 1801). Plan dates use the <a href="https://secretariat.leeds.ac.uk/home/almanac/">Leeds almanac</a>: Term 1 of 2027/28 starts 27 September 2027. Challenge numbers are random; numeric answers are checked within ±2.5%. Your progress and notes stay in this browser.</footer>
+<footer>Modules and topics follow the Leeds BEng/MEng Electronic and Electrical Engineering Year 1 list and the 2026/27 <a href="https://catalogue.leeds.ac.uk/">module catalogue</a> (ELEC1130, 1201, 1301, 1401, 1620, 1701, 1702, 1703, 1801). Plan dates use the <a href="https://secretariat.leeds.ac.uk/home/almanac/">Leeds almanac</a>: Term 1 of 2027/28 starts 27 September 2027. Challenge numbers are random; numeric answers are checked within ±2.5%. Your progress and notes stay in this browser.</footer>
 
 <script>
 {
@@ -964,6 +965,116 @@ WORLDS.push({id:'des',n:'Electronic Design Project',code:'ELEC1801',cr:10,ic:'T'
  ()=>mc('In a short technical presentation, what belongs on a results slide?','The key measurement against the requirement, with one clear graph',['Every line of code','All raw oscilloscope captures','The full parts list'],'One message per slide.','Show what was measured, how it compares with the spec, and what it means.')
  ]}
 ]});
+const PYS={sum:['total = 0\nfor i in range(1, N + 1):\n    total += i',N=>{let t=0;const r=[];for(let i=1;i<=N;i++){t+=i;r.push([i,t])}return[t,r]}],sq:['squares = [i**2 for i in range(N)]\ntotal = sum(squares)',N=>{let t=0;const r=[];for(let i=0;i<N;i++){t+=i*i;r.push([i,t])}return[t,r]}],ev:['evens = [i for i in range(N) if i % 2 == 0]\ntotal = len(evens)',N=>{let t=0;const r=[];for(let i=0;i<N;i++){if(i%2==0)t++;r.push([i,t])}return[t,r]}],fac:['total = 1\nfor i in range(2, N + 1):\n    total *= i',N=>{let t=1;const r=[];for(let i=2;i<=N;i++){t*=i;r.push([i,t])}return[t,r]}]};
+const KEYS=[15,22,37,41,8,29,50,63,12,77,34,91];
+const GN=['A','B','C','D','E','F'],GP=[[50,40],[160,25],[280,45],[60,150],[170,120],[290,155]],GE=[[0,1,4],[0,3,2],[1,2,5],[1,4,1],[3,4,3],[2,5,2],[4,5,6],[1,3,6],[2,4,4]];
+function dijk(s){const n=6,d=Array(n).fill(Infinity),p=Array(n).fill(-1),done=Array(n).fill(false);d[s]=0;for(let it=0;it<n;it++){let u=-1;for(let i=0;i<n;i++)if(!done[i]&&(u<0||d[i]<d[u]))u=i;done[u]=true;for(const[a,b,w]of GE){const v=a==u?b:b==u?a:-1;if(v>=0&&d[u]+w<d[v]){d[v]=d[u]+w;p[v]=u}}}return[d,p]}
+function bfs(s){const adj=GN.map((_,i)=>GE.filter(e=>e[0]==i||e[1]==i).map(e=>e[0]==i?e[1]:e[0]).sort((a,b)=>a-b)),seen=[s],q=[s];while(q.length){const u=q.shift();for(const v of adj[u])if(!seen.includes(v)){seen.push(v);q.push(v)}}return seen.map(i=>GN[i]).join(' → ')}
+const mean=a=>a.reduce((x,y)=>x+y,0)/a.length,median=a=>{const b=[...a].sort((x,y)=>x-y),m=b.length>>1;return b.length%2?b[m]:(b[m-1]+b[m])/2},pstd=a=>{const m=mean(a);return Math.sqrt(mean(a.map(x=>(x-m)**2)))};
+function bubble(a,k){a=[...a];let c=0;for(let p=0;p<k;p++)for(let i=0;i<a.length-1-p;i++){c++;if(a[i]>a[i+1])[a[i],a[i+1]]=[a[i+1],a[i]]}return[a,c]}
+function insertion(a,k){a=[...a];let c=0;for(let i=1;i<=Math.min(k,a.length-1);i++){let j=i;while(j>0){c++;if(a[j-1]>a[j]){[a[j-1],a[j]]=[a[j],a[j-1]];j--}else break}}return[a,c]}
+const bars=(a,hi)=>`<div class=sortbars>${a.map((v,i)=>`<div><b style="height:${v/Math.max(...a)*100}%;background:var(${hi&&hi(i)?'--ink':'--mu'})"></b><span>${v}</span></div>`).join('')}</div>`;
+WORLDS.push({id:'ai',n:'Computational Foundations of AI',code:'ELEC1301',cr:20,ic:'M',k:'Python, data analysis, algorithms, data structures, sorting, graphs, time series on MCUs',lv:[
+{n:'Python fundamentals',k:'Software design basics, variables, lists, loops, functions in Python',ic:'M',
+ ideas:['Python lists start at index 0; x[-1] is the last element','range(a, b, s) runs a, a+s, … stopping before b','// is whole-number division, % is the remainder, ** is power','for loops repeat; if/elif/else decides; def makes a function','Indentation (spaces) marks which lines belong inside a loop or function'],
+ ctr:[{id:'p',l:'Program',sel:[['sum','Sum 1..N'],['sq','Sum of squares'],['ev','Count evens'],['fac','Factorial']],v:'sum'},{id:'N',l:'N',mn:1,mx:10,st:1,v:5,f:v=>v}],
+ sim(v){const[c,f]=PYS[v.p],[t,rows]=f(v.N);return{ck:code('N = '+v.N+'\n'+c+'\nprint(total)   # '+t)+html(`<table class=tt><tr><th>i</th><th>total after</th></tr>${rows.slice(0,10).map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</table>`),
+  plot:'<h3>Python counts from 0</h3>'+html(`<div class=bits>${['a','b','c','d','e'].map((x,i)=>`<i>${x}</i>`).join('')}</div><div class=bits>${[0,1,2,3,4].map(i=>`<i style="border:0;font-size:12px">${i}</i>`).join('')}</div><p class=sub>x = ['a','b','c','d','e'] → x[0] is 'a', x[4] (or x[-1]) is 'e'. range(${v.N}) gives 0 to ${v.N-1}.</p>`),
+  rd:[['Output',t],['Loop passes',rows.length]],note:'MATLAB starts at 1, Python at 0. Mixing them up is the most common first-year bug.'}},
+ q:[
+ ()=>{const x=shuf([3,8,1,9,4,7,2]).slice(0,6),i=rint(0,5);return{t:'What is printed?'+code(`x = [${x.join(', ')}]\nprint(x[${i}])`),a:x[i],u:'',h:'Python counts from 0.',s:`x[${i}] = <b>${x[i]}</b>`}},
+ ()=>{const x=shuf([5,12,7,3,9,6]);return{t:'What is printed?'+code(`x = [${x.join(', ')}]\nprint(x[-2])`),a:x[x.length-2],u:'',h:'Negative indexes count from the end: −1 is last.',s:`<b>${x[x.length-2]}</b>`}},
+ ()=>{const a=rint(0,3),b=a+rint(6,15),s=pick([1,2,3]);return{t:`How many numbers does range(${a}, ${b}, ${s}) produce?`,a:Math.ceil((b-a)/s),u:'',h:'It starts at a and stops before b.',s:`<b>${Math.ceil((b-a)/s)}</b>: ${Array.from({length:Math.ceil((b-a)/s)},(_,k)=>a+k*s).join(', ')}`}},
+ ()=>{const n=rint(4,10);return{t:'What is printed?'+code(`total = 0\nfor i in range(${n}):\n    total += i\nprint(total)`),a:n*(n-1)/2,u:'',h:`range(${n}) is 0 to ${n-1}.`,s:`0 + 1 + … + ${n-1} = <b>${n*(n-1)/2}</b>`}},
+ ()=>{const a=rint(11,50),b=rint(3,9);return{t:`What is ${a} // ${b} in Python?`,a:Math.floor(a/b),u:'',h:'// keeps the whole-number part.',s:`<b>${Math.floor(a/b)}</b> (remainder ${a%b})`}},
+ ()=>mc('x = [10, 20, 30]. What does x[3] do in Python?','Raises an IndexError',['Returns 30','Returns 10','Returns None'],'Valid indexes are 0, 1, 2.','There are three elements at indexes 0–2, so x[3] is out of range: <b>IndexError</b>.')
+ ]},
+{n:'Data analysis with Python',k:'Mean, median, spread, outliers; lists and NumPy-style calculations',ic:'A',
+ ideas:['Mean = sum / count','Median = middle value after sorting (average the two middles if the count is even)','Standard deviation measures spread: √(mean of (x − mean)²) (population form)','The median resists outliers; the mean does not','Range = max − min'],
+ ctr:[{id:'n',l:'Data points',mn:5,mx:50,st:1,v:20,f:v=>v},{id:'s',l:'Noise',mn:0,mx:5,st:.1,v:2,f:v=>v.toFixed(1)},{id:'o',l:'Outlier',sel:[['0','None'],['1','Add one big value']],v:'0'}],
+ sim(v){seed=11;const d=Array.from({length:v.n},()=>+(20+gauss()*v.s).toFixed(1));if(v.o=='1')d[0]=80;const m=mean(d),md=median(d),sd=pstd(d),hi=Math.max(...d,30);
+  return{ck:plot([],{xr:[0,v.n+1],yr:[0,hi*1.1],xl:'sample',yl:'value',dots:d.map((y,i)=>[i+1,y,'mkd',4]),hl:[[m,'mean '+r3(m)],[md,'median '+r3(md)]]}),
+  plot:'<h3>In Python</h3>'+code(`import numpy as np\ndata = np.array([${d.slice(0,6).join(', ')}${v.n>6?', ...':''}])\nprint(data.mean())      # ${r3(m)}\nprint(np.median(data))  # ${r3(md)}\nprint(data.std())       # ${r3(sd)}`),
+  rd:[['Mean',r3(m)],['Median',r3(md)],['Std dev',r3(sd)],['Range',r3(Math.max(...d)-Math.min(...d))]],note:'Add the outlier: the mean jumps, the median barely moves. Use the median when data has spikes.'}},
+ q:[
+ ()=>{const d=Array.from({length:5},()=>rint(1,20));return{t:`Find the mean of [${d.join(', ')}].`,a:mean(d),u:'',h:'Add them up, divide by how many.',s:`${d.reduce((a,b)=>a+b,0)} / 5 = <b>${r3(mean(d))}</b>`}},
+ ()=>{const n=pick([5,6]),d=Array.from({length:n},()=>rint(1,30));return{t:`Find the median of [${d.join(', ')}].`,a:median(d),u:'',h:'Sort first. Even count: average the two middle values.',s:`sorted: ${[...d].sort((a,b)=>a-b).join(', ')} → <b>${median(d)}</b>`}},
+ ()=>{const m=rint(3,8),k=pick([1,2,3]),d=[m-k,m,m+k,m];return{t:`Find the population standard deviation of [${d.join(', ')}].`,a:pstd(d),u:'',h:'Mean, then the average of squared differences, then √.',s:`mean ${m}; squared differences ${d.map(x=>(x-m)**2).join(', ')} → average ${mean(d.map(x=>(x-m)**2))} → <b>${r3(pstd(d))}</b>`}},
+ ()=>{const d=Array.from({length:6},()=>rint(1,40));return{t:`What is the range of [${d.join(', ')}]?`,a:Math.max(...d)-Math.min(...d),u:'',h:'max − min',s:`<b>${Math.max(...d)-Math.min(...d)}</b>`}},
+ ()=>mc('A sensor log has one huge glitch value. Which summary is least affected?','The median',['The mean','The maximum','The range'],'Which one only cares about the middle?','Sorting puts the glitch at the end; the middle value hardly changes.')
+ ]},
+{n:'Algorithms & complexity',k:'Fundamentals of algorithms, searching, Big-O performance analysis',ic:'A',
+ ideas:['Big-O describes how work grows with input size n','Linear search: up to n checks → O(n)','Binary search (sorted data): halve each time → at most ⌊log₂n⌋ + 1 checks','Two nested loops over n → O(n²); doubling n makes it 4× slower','Performance also includes memory and energy, important on MCUs'],
+ ctr:[{id:'n',l:'Input size n',mn:10,mx:1000,st:10,v:100,f:v=>v}],
+ sim(v){const F=[['log₂n',n=>Math.log2(n),'s3'],['n',n=>n,'s1'],['n log₂n',n=>n*Math.log2(n),'s2'],['n²',n=>n*n,'s2']];const L=x=>Math.log10(Math.max(1,x));
+  return{ck:plot(F.map(([_,f,c])=>({c,p:Array.from({length:60},(_,k)=>{const n=10+k*990/59;return[n,L(f(n))]})})),{xr:[10,1000],yr:[0,6],yt:[0,2,4,6].map(k=>[k,'10^'+k]),xl:'n',yl:'steps',mk:F.map(([l,f])=>[v.n,L(f(v.n))])}),
+  plot:'<h3>Steps at n = '+v.n+'</h3>'+hbars(F.map(([l,f])=>[l,L(f(v.n)),6,Math.round(f(v.n)).toLocaleString(),'--ink'])),
+  rd:[['Binary search',Math.floor(Math.log2(v.n))+1+' checks'],['Linear search',v.n+' checks'],['n²',(v.n*v.n).toLocaleString()]],note:'At n = 1000, binary search needs 10 checks; linear search up to 1000; an n² algorithm a million steps.'}},
+ q:[
+ ()=>{const n=pick([100,1000,1e6,64,500]);return{t:`Worst case: how many comparisons does binary search need on ${n.toLocaleString()} sorted items?`,a:Math.floor(Math.log2(n))+1,u:'',h:'⌊log₂n⌋ + 1',s:`log₂${n} ≈ ${r3(Math.log2(n))} → <b>${Math.floor(Math.log2(n))+1}</b>`}},
+ ()=>{const t=pick([1,2,5]),k=pick([2,3,10]);return{t:`An O(n²) algorithm takes ${t} s for n = 1000. Roughly how long for n = ${1000*k}?`,a:t*k*k,u:'s',h:'Time ∝ n²: multiply by k².',s:`${t} × ${k}² = <b>${t*k*k} s</b>`}},
+ ()=>{const n=rint(5,20),m=rint(3,12);return{t:'How many times does the print run?'+code(`for i in range(${n}):\n    for j in range(${m}):\n        print(i, j)`),a:n*m,u:'',h:'Inner loop runs fully for every outer pass.',s:`${n} × ${m} = <b>${n*m}</b>`}},
+ ()=>mc('What is the Big-O of checking every pair in a list of n items?','O(n²)',['O(n)','O(log n)','O(n log n)'],'About n×n/2 pairs.','n(n−1)/2 pairs grows like n² → <b>O(n²)</b>.'),
+ ()=>mc('Binary search needs the data to be:','sorted',['stored in a dictionary','all unique','in a linked list'],'It throws away half by comparing with the middle.','Only on sorted data can one comparison rule out half the items.')
+ ]},
+{n:'Data structures',k:'Lists, stacks, queues, dictionaries and hash tables',ic:'M',
+ ideas:['Stack: last in, first out (push / pop)','Queue: first in, first out (enqueue / dequeue)','Hash table: index = hash(key) mod table size; average O(1) lookup','Collision: two keys land on the same slot; linear probing tries the next slot','Load factor = items / slots; keep it below about 0.7'],
+ ctr:[{id:'m',l:'Table size',sel:[['7','7'],['10','10'],['11','11'],['13','13']],v:'11'},{id:'k',l:'Keys inserted',mn:1,mx:10,st:1,v:6,f:v=>v}],
+ sim(v){const m=+v.m,T=Array(m).fill(null);let col=0;for(const key of KEYS.slice(0,Math.min(v.k,m))){let h=key%m;while(T[h]!==null){col++;h=(h+1)%m}T[h]=key}
+  return{ck:html(`<div class=bits>${T.map((x,i)=>`<i style="width:44px;flex-direction:column;height:52px;display:flex;justify-content:center;background:${x!==null?'var(--pcb)':'none'}"><small style="font-size:10px;color:var(--mu)">${i}</small>${x??''}</i>`).join('')}</div><p class=sub>Keys: ${KEYS.slice(0,v.k).join(', ')}; slot = key % ${m}; on a clash, try the next slot.</p>`),
+  plot:'<h3>How full is it?</h3>'+hbars([['Load factor',v.k/m,1,r3(Math.min(v.k,m)/m),v.k/m>.7?'--bad':'--ok'],['Collisions',col,10,String(col),'--ink']]),
+  rd:[['Load factor',r3(Math.min(v.k,m)/m)],['Collisions',col]],note:'Prime table sizes (7, 11, 13) spread keys more evenly than 10.'}},
+ q:[
+ ()=>{const k=rint(10,99),m=pick([7,10,11,13]);return{t:`A hash table of size ${m} uses slot = key % ${m}. Which slot does key ${k} go to?`,a:k%m,u:'',h:'Remainder after dividing by the table size.',s:`${k} = ${Math.floor(k/m)}×${m} + ${k%m} → <b>${k%m}</b>`}},
+ ()=>{const p=shuf(['A','B','C','D']),pops=rint(1,2);const st=[...p];for(let i=0;i<pops;i++)st.pop();const ok=st[st.length-1];return mc(`Push ${p.join(', ')} onto an empty stack, then pop ${pops} time${pops>1?'s':''}. What is now on top?`,ok,p.filter(x=>x!=ok).slice(0,3),'Last in, first out.',`Removed ${p.slice(-pops).reverse().join(', ')} → top is <b>${ok}</b>`)},
+ ()=>{const p=shuf(['A','B','C','D']);return mc(`Enqueue ${p.join(', ')} into an empty queue. Which leaves first?`,p[0],p.slice(1),'First in, first out.',`<b>${p[0]}</b>`)},
+ ()=>{const n=pick([30,70,140]),m=pick([100,200]);return{t:`A hash table has ${m} slots holding ${n} items. What is the load factor?`,a:n/m,u:'',h:'items / slots',s:`<b>${r3(n/m)}</b>`}},
+ ()=>mc('Which Python type gives fast lookup by key?','dict',['list','tuple','str'],'Think hash table.','A <b>dict</b> is a hash table: average O(1) lookup by key.')
+ ]},
+{n:'Sorting & hashing',k:'Bubble, insertion and merge sort; comparisons; hashing in practice',ic:'A',
+ ideas:['Bubble sort: swap neighbours; after each pass the largest unsorted item reaches the end','Bubble/insertion sort: up to n(n−1)/2 comparisons → O(n²)','Merge sort: split in halves, sort, merge → O(n log n), log₂n levels','Python’s sorted() uses Timsort: O(n log n)','Hashing maps data to a fixed-size value, used for fast lookup and checking'],
+ ctr:[{id:'a',l:'Algorithm',sel:[['b','Bubble sort'],['i','Insertion sort']],v:'b'},{id:'k',l:'Passes',mn:0,mx:7,st:1,v:1,f:v=>v}],
+ sim(v){const A=[29,10,14,37,13,5,41,22],[r,c]=v.a=='b'?bubble(A,v.k):insertion(A,v.k);
+  return{ck:bars(r,i=>v.a=='b'?i>=A.length-v.k:i<=v.k),plot:'<h3>Start</h3>'+bars(A),rd:[['After pass '+v.k,r.join(', ')],['Comparisons',c],['Worst case total',A.length*(A.length-1)/2]],note:v.a=='b'?'Dark bars are already in their final place at the end.':'Dark bars on the left form a sorted section that grows each pass.'}},
+ q:[
+ ()=>{const a=shuf([3,9,1,7,5,8,2]).slice(0,5),[r]=bubble(a,1);return{t:`After one pass of bubble sort (ascending) on [${a.join(', ')}], what is the first element?`,a:r[0],u:'',h:'Walk left to right, swapping neighbours that are out of order.',s:`→ [${r.join(', ')}] → <b>${r[0]}</b>`}},
+ ()=>{const n=pick([5,8,10,20]);return{t:`Worst case: how many comparisons does bubble sort make on ${n} items?`,a:n*(n-1)/2,u:'',h:'n(n−1)/2',s:`<b>${n*(n-1)/2}</b>`}},
+ ()=>{const n=pick([8,16,32,64,1024]);return{t:`How many levels of splitting does merge sort use on ${n} items?`,a:Math.log2(n),u:'',h:'log₂n',s:`<b>${Math.log2(n)}</b>`}},
+ ()=>mc('Which algorithm is O(n log n) in the worst case?','Merge sort',['Bubble sort','Insertion sort','Linear search'],'Divide and conquer.','<b>Merge sort</b> always splits in half and merges in linear time per level.'),
+ ()=>{const a=shuf([4,1,3,2,6,5]).slice(0,5);const big=Math.max(...a);return{t:`After the first pass of bubble sort on [${a.join(', ')}], what is the last element?`,a:big,u:'',h:'The largest value bubbles to the end.',s:`<b>${big}</b>`}}
+ ]},
+{n:'Graphs & optimisation',k:'Graphs, BFS/DFS, shortest paths (Dijkstra), optimisation',ic:'I',
+ ideas:['A graph has nodes (vertices) and edges; edges may have weights','Degree = number of edges at a node; Σ degrees = 2 × edges','BFS visits neighbours level by level (uses a queue); DFS goes deep first (uses a stack)','Dijkstra finds shortest paths when all weights are non-negative','A complete graph on n nodes has n(n−1)/2 edges'],
+ ctr:[{id:'s',l:'Start',sel:GN.map((x,i)=>[String(i),x]),v:'0'},{id:'t',l:'Destination',sel:GN.map((x,i)=>[String(i),x]),v:'5'}],
+ sim(v){const s=+v.s,t=+v.t,[d,p]=dijk(s),path=[];for(let u=t;u>=0;u=p[u])path.unshift(u);const onP=(a,b)=>path.some((x,i)=>i&&((path[i-1]==a&&x==b)||(path[i-1]==b&&x==a)));
+  let o='';for(const[a,b,w]of GE){const[x1,y1]=GP[a],[x2,y2]=GP[b];o+=`<line x1=${x1} y1=${y1} x2=${x2} y2=${y2} stroke="var(${onP(a,b)?'--ink':'--ln'})" stroke-width=${onP(a,b)?4:2} /><text x=${(x1+x2)/2+4} y=${(y1+y2)/2-4} class=tk>${w}</text>`}
+  GP.forEach(([x,y],i)=>o+=`<circle cx=${x} cy=${y} r=15 fill="var(${i==s||i==t?'--ink':'--card'})" stroke="var(--ink)" stroke-width=2 /><text x=${x} y=${y+5} text-anchor=middle style="fill:var(${i==s||i==t?'--bg':'--ink'})">${GN[i]}</text>`);
+  return{ck:svg(o),plot:'<h3>Shortest distance from '+GN[s]+'</h3>'+hbars(d.map((x,i)=>[GN[i],x,Math.max(...d),String(x),i==t?'--ink':'--mu'])),
+  rd:[['Shortest path',path.map(i=>GN[i]).join(' → ')],['Distance',d[t]],['BFS order from '+GN[s],bfs(s)]],note:'Dijkstra always settles the closest unvisited node next. The dark line is the cheapest route, not the one with fewest edges.'}},
+ q:[
+ ()=>{const n=pick([4,5,6,10]);return{t:`How many edges does a complete graph on ${n} nodes have?`,a:n*(n-1)/2,u:'',h:'n(n−1)/2',s:`<b>${n*(n-1)/2}</b>`}},
+ ()=>{const e=pick([5,7,9,12]);return{t:`A graph has ${e} edges. What is the sum of all node degrees?`,a:2*e,u:'',h:'Each edge adds 1 to two nodes.',s:`<b>${2*e}</b>`}},
+ ()=>{const ab=rint(1,9),bc=rint(1,9),ac=rint(2,18);return{t:`Edges: A–B = ${ab}, B–C = ${bc}, A–C = ${ac}. What is the shortest distance from A to C?`,a:Math.min(ac,ab+bc),u:'',h:'Compare the direct edge with going via B.',s:`direct ${ac}, via B ${ab+bc} → <b>${Math.min(ac,ab+bc)}</b>`}},
+ ()=>mc('Which data structure does breadth-first search use?','A queue',['A stack','A hash table','A heap only'],'Level by level, oldest first.','BFS takes the earliest-discovered node next: a <b>queue</b>.'),
+ ()=>mc('Dijkstra’s algorithm can fail when:','some edge weights are negative',['the graph has cycles','the graph is undirected','there are more than 10 nodes'],'It assumes a settled node never gets cheaper.','A negative edge could make an already-settled node cheaper later.')
+ ]},
+{n:'Time series on MCUs',k:'Sampling, buffers, moving-average filtering, memory and energy on microcontrollers',ic:'M',
+ ideas:['A time series is samples taken at a fixed interval Δt = 1/fₛ','Moving average of N samples smooths noise (a simple low-pass filter)','Its delay is about (N − 1)/2 samples','Buffer memory = N × bytes per sample','Energy = power × time; sleeping between samples saves energy'],
+ ctr:[{id:'N',l:'Window N',mn:1,mx:20,st:1,v:5,f:v=>v},{id:'s',l:'Noise',mn:0,mx:1,st:.05,v:.4,f:v=>v.toFixed(2)}],
+ sim(v){seed=21;const n=100,x=Array.from({length:n},(_,i)=>Math.sin(2*PI*i/50)+gauss()*v.s),y=x.map((_,i)=>{const a=x.slice(Math.max(0,i-v.N+1),i+1);return mean(a)});
+  return{ck:plot([{c:'s3',p:x.map((q,i)=>[i,q])},{c:'s1',p:y.map((q,i)=>[i,q])}],{xr:[0,n],yr:[-2.5,2.5],xl:'sample'})+legend([['--mu','raw samples'],['--ink','moving average']]),
+  plot:'<h3>On the microcontroller</h3>'+code(`buf = [0] * ${v.N}       # ring buffer\ni = 0\ndef new_sample(s):\n    global i\n    buf[i] = s\n    i = (i + 1) % ${v.N}\n    return sum(buf) / ${v.N}`),
+  rd:[['Delay',r3((v.N-1)/2)+' samples'],['Buffer (int16)',v.N*2+' bytes'],['Noise left',r3(pstd(y.map((q,i)=>q-Math.sin(2*PI*i/50)).slice(v.N)))]],note:'A bigger window removes more noise but adds delay and blunts fast changes.'}},
+ q:[
+ ()=>{const d=Array.from({length:6},()=>rint(10,30)),N=pick([3,4]);return{t:`Samples: ${d.join(', ')}. What is the ${N}-point moving average at the last sample?`,a:mean(d.slice(-N)),u:'',h:`Average the last ${N} values.`,s:`(${d.slice(-N).join(' + ')})/${N} = <b>${r3(mean(d.slice(-N)))}</b>`}},
+ ()=>{const N=pick([64,256,1000]),b=pick([2,4]);return{t:`A buffer stores ${N} samples of ${b} bytes each. How many bytes of RAM?`,a:N*b,u:'bytes',h:'N × bytes per sample',s:`<b>${N*b}</b>`}},
+ ()=>{const P=pick([5,20,50]),t=pick([2,10,60]);return{t:`An MCU draws ${P} mW for ${t} s. How much energy?`,a:P*t,u:'mJ',h:'E = P × t',s:`<b>${P*t} mJ</b>`}},
+ ()=>{const fs=pick([100,250,1000]);return{t:`Sampling at ${fs} Hz, what is the time between samples?`,a:1000/fs,u:'ms',h:'Δt = 1/fₛ',s:`<b>${r3(1000/fs)} ms</b>`}},
+ ()=>mc('A moving-average filter acts as a:','low-pass filter',['high-pass filter','band-stop filter','amplifier'],'It smooths fast wiggles.','Averaging removes fast changes (noise) and keeps slow trends: <b>low-pass</b>.')
+ ]}
+]});
+const MAT1=WORLDS.find(w=>w.id=='mat');
+WORLDS.push({id:'em2',alias:'mat',n:'Engineering Mathematics',code:'ELEC1702',cr:10,ic:'A',k:'Same topics as the first five ELEC1701 levels: logs, calculus, series, vectors, complex numbers',lv:MAT1.lv.slice(0,5)});
 const EXP={};
 /* ===== ELEC1701 Engineering Maths ===== */
 EXP['mat.0']={big:'Some quantities change by multiplying, not adding: a capacitor’s voltage, a signal getting weaker along a cable. Exponentials describe that. Logarithms undo exponentials. Decibels (dB) are a logarithm used to compare two powers or two voltages, so huge ratios become small, easy numbers.',
@@ -1324,9 +1435,67 @@ ex:{q:'2000 mAh battery; MCU 15 mA always on; motor 600 mA on 30% of the time. B
 oops:['Using peak instead of average motor current.','Building everything at once and testing at the end.','Ignoring regulator heat.'],
 chk:[['1000 mAh at 50 mA?','20 h'],['9 V → 5 V at 0.5 A: regulator loss?','2 W']],
 pt:[['requirements','requisitos'],['block diagram','diagrama de blocos'],['battery','bateria'],['presentation','apresentação']]};
+/* ===== ELEC1301 Computational Foundations of AI ===== */
+EXP['ai.0']={big:'Python is a programming language that reads almost like English. A program stores values in variables, keeps groups of values in lists, repeats work with loops, and packages work into functions. Good software design means small, clear pieces that each do one job.',
+pic:'A list is a row of numbered lockers. In Python the first locker is number 0, not 1.',
+terms:[['x = 5','store the value 5 in the variable x'],['[a, b, c]','a list; x[0] is the first item, x[-1] the last'],['range(a, b)','a, a+1, … up to b−1 (b is not included)'],['//  %','whole-number division and remainder'],['def f(x):','defines a function called f']],
+steps:['Write down every variable and its starting value.','For a loop, list the values the loop variable takes (remember range stops before the end).','Make a table: one row per pass, update the variables in order.','Watch indentation: only indented lines are inside the loop.','For indexing, count from 0; negative numbers count from the end.'],
+ex:{q:'total = 0; for i in range(1, 5): total += i. What is total?',s:['range(1, 5) gives 1, 2, 3, 4 (not 5).','After i = 1: 1. After 2: 3. After 3: 6. After 4: 10.','total = 10.'],a:'10'},
+oops:['Starting counting at 1 (MATLAB habit).','Expecting range(1, 5) to include 5.','Using / when you need a whole number (use //).'],
+chk:[['x = [4, 7, 9]; x[1]?','7'],['17 % 5?','2']],
+pt:[['variable','variável'],['list','lista'],['loop','ciclo'],['function','função']]};
+EXP['ai.1']={big:'Data analysis means turning a pile of numbers into a few useful facts: the typical value, how spread out the values are, and whether there are strange points. Python with NumPy does this in one line each.',
+pic:'Class test marks: the mean is the class average, the median is the middle student’s mark, and the standard deviation says whether everyone scored similarly or marks were all over the place.',
+terms:[['mean','sum ÷ count'],['median','middle value after sorting'],['std dev','typical distance from the mean'],['outlier','a value far from the rest'],['range','max − min']],
+steps:['Mean: add all values, divide by how many.','Median: sort; take the middle (or average the two middles).','Std dev (population): find the mean, square each difference from it, average those, take √.','Look for outliers before trusting the mean.'],
+ex:{q:'Find the mean, median and range of [4, 8, 6, 2, 10].',s:['Sum = 30, count = 5 → mean = 6.','Sorted: 2, 4, 6, 8, 10 → median = 6.','Range = 10 − 2 = 8.'],a:'mean 6, median 6, range 8'},
+oops:['Forgetting to sort before finding the median.','Dividing by the wrong count.','Trusting the mean when one value is a glitch.'],
+chk:[['Median of [1, 3, 5, 7]?','4'],['Mean of [2, 4, 9]?','5']],
+pt:[['mean','média'],['median','mediana'],['standard deviation','desvio padrão'],['outlier','valor atípico']]};
+EXP['ai.2']={big:'An algorithm is a recipe for solving a problem. Two recipes can give the same answer but take very different amounts of work. Big-O notation describes how the work grows as the input gets bigger.',
+pic:'Finding a name in a phone book: reading every page (linear search) versus opening the middle and halving each time (binary search). With 1000 pages, that is up to 1000 looks versus about 10.',
+terms:[['n','size of the input (how many items)'],['O(n)','work grows in step with n'],['O(n²)','work grows with n × n (nested loops)'],['O(log n)','work grows very slowly (halving each step)'],['binary search','repeatedly halve a sorted list']],
+steps:['Count how many times the most repeated line runs.','One loop over n → O(n). A loop inside a loop → O(n²).','Halving each step → O(log n).','To predict time: if O(n²) and n doubles, time ×4.','Binary search worst case: ⌊log₂n⌋ + 1 comparisons.'],
+ex:{q:'An O(n²) program takes 2 s for 1000 items. How long for 3000?',s:['n is 3 times bigger.','O(n²) means time × 3² = × 9.','2 s × 9 = 18 s.'],a:'18 s'},
+oops:['Thinking doubling n doubles the time for every algorithm.','Using binary search on unsorted data.','Counting only the outer loop of nested loops.'],
+chk:[['Binary search on 1000 items: max checks?','10'],['Two nested loops of 100: runs?','10 000']],
+pt:[['algorithm','algoritmo'],['complexity','complexidade'],['search','pesquisa'],['efficiency','eficiência']]};
+EXP['ai.3']={big:'A data structure is a way of organising data so the operations you need are fast. Stacks, queues and hash tables (Python dicts) are the everyday ones.',
+pic:'A stack is a pile of plates: you take the top one first. A queue is a line at the bank: first to arrive, first served. A hash table is a cloakroom: your ticket number tells the attendant exactly which hook to go to.',
+terms:[['stack','last in, first out (LIFO)'],['queue','first in, first out (FIFO)'],['hash','a number computed from a key'],['slot = key % m','where a key goes in a table of m slots'],['collision','two keys want the same slot'],['load factor','items ÷ slots']],
+steps:['Stack: track the top; push adds on top, pop removes the top.','Queue: add at the back, remove from the front.','Hash table: slot = key % table size.','If the slot is taken (linear probing), try the next one, wrapping round.','Load factor = items / slots; keep it under about 0.7.'],
+ex:{q:'Insert keys 15, 22 and 37 into a table of size 7 (slot = key % 7, linear probing).',s:['15 % 7 = 1 → slot 1.','22 % 7 = 1 → taken, try slot 2.','37 % 7 = 2 → taken, try slot 3.','Final: slot 1 = 15, slot 2 = 22, slot 3 = 37.'],a:'15 → 1, 22 → 2, 37 → 3'},
+oops:['Popping from the bottom of a stack.','Forgetting to wrap round to slot 0 at the end of the table.','Letting the table fill up (collisions explode).'],
+chk:[['Push 1, 2, 3; pop once: top?','2'],['Key 30, table size 11: slot?','8']],
+pt:[['stack','pilha'],['queue','fila'],['hash table','tabela de dispersão (hash)'],['key','chave']]};
+EXP['ai.4']={big:'Sorting puts items in order. Simple methods like bubble sort are easy but slow for big lists (O(n²)). Merge sort splits the list in half again and again, then merges, and is much faster (O(n log n)).',
+pic:'Bubble sort is like bubbles rising: big values swap their way to the end, one pass at a time. Merge sort is like sorting two half-piles of cards separately and then merging them by always taking the smaller top card.',
+terms:[['pass','one sweep through the list'],['swap','exchange two neighbouring items'],['n(n−1)/2','worst-case comparisons for bubble or insertion sort'],['log₂n','levels of splitting in merge sort']],
+steps:['Bubble pass: compare items 1 and 2, swap if out of order; then 2 and 3; continue to the end.','After pass k, the k largest items are in place at the end.','Insertion sort: take the next item and slide it left into the sorted part.','Merge sort: split until single items, then merge pairs in order.'],
+ex:{q:'One bubble-sort pass on [5, 1, 4, 2].',s:['5 > 1 → swap: [1, 5, 4, 2].','5 > 4 → swap: [1, 4, 5, 2].','5 > 2 → swap: [1, 4, 2, 5].','After one pass: [1, 4, 2, 5] (5 is in place).'],a:'[1, 4, 2, 5]'},
+oops:['Comparing non-neighbours in bubble sort.','Thinking one pass sorts the whole list.','Forgetting merge sort needs extra memory to merge.'],
+chk:[['Worst-case comparisons, bubble sort, 6 items?','15'],['Merge sort levels for 16 items?','4']],
+pt:[['sorting','ordenação'],['swap','troca'],['pass','passagem'],['merge','fusão (merge)']]};
+EXP['ai.5']={big:'A graph is a set of points (nodes) joined by lines (edges). Maps, networks and circuits are all graphs. Algorithms on graphs find routes, check connections and optimise costs; Dijkstra’s algorithm finds the cheapest route.',
+pic:'A city map: junctions are nodes, roads are edges, and each road’s travel time is its weight. Dijkstra is like spreading out from home, always finishing the nearest junction first.',
+terms:[['node / vertex','a point'],['edge','a connection between two nodes'],['weight','cost of an edge (distance, time)'],['degree','number of edges at a node'],['BFS / DFS','breadth-first / depth-first search']],
+steps:['Dijkstra: set start distance 0, others ∞.','Pick the unvisited node with the smallest distance; mark it done.','Update its neighbours: new distance = current + edge weight, if smaller.','Repeat until the destination is done.','Check edge count: Σ degrees = 2 × edges.'],
+ex:{q:'A–B = 4, B–C = 1, A–C = 7. Shortest A to C?',s:['Direct A–C costs 7.','Via B: 4 + 1 = 5.','5 < 7, so go via B.'],a:'5 (A → B → C)'},
+oops:['Picking the route with fewest edges instead of lowest total weight.','Using Dijkstra with negative weights.','Counting each edge twice when counting edges.'],
+chk:[['Complete graph on 5 nodes: edges?','10'],['BFS uses a stack or a queue?','Queue']],
+pt:[['graph','grafo'],['node','nó / vértice'],['edge','aresta'],['shortest path','caminho mais curto']]};
+EXP['ai.6']={big:'Sensors on a microcontroller produce a time series: a value every fixed interval. Real readings are noisy, so we filter them, often with a moving average. On a small MCU you must also think about memory and energy.',
+pic:'Watching a jumpy speedometer and mentally averaging the last few readings to get a calm, useful speed. A bigger average is calmer but reacts later.',
+terms:[['fₛ','sampling rate, samples per second'],['Δt','time between samples = 1/fₛ'],['N','moving-average window length'],['ring buffer','fixed array reused in a circle'],['E = P × t','energy from power and time']],
+steps:['Δt = 1/fₛ.','Moving average now = mean of the last N samples.','Delay ≈ (N − 1)/2 samples.','Memory = N × bytes per sample.','Energy = power × time; sleep between samples to save it.'],
+ex:{q:'Samples 10, 14, 12, 16. 3-point moving average at the last sample?',s:['Last 3 samples: 14, 12, 16.','Sum = 42.','42 / 3 = 14.'],a:'14'},
+oops:['Averaging all samples instead of the last N.','Forgetting the filter adds delay.','Ignoring RAM limits on small MCUs.'],
+chk:[['fₛ = 200 Hz: Δt?','5 ms'],['20 mW for 30 s: energy?','600 mJ']],
+pt:[['time series','série temporal'],['sample','amostra'],['filter','filtro'],['energy','energia']]};
+for(let i=0;i<5;i++)EXP['em2.'+i]=EXP['mat.'+i];
 /* ---------- plan & deadlines ---------- */
-const WCOL=new Proxy({},{get:()=>'var(--ink)'});
-const PLAN=[['mat','2026-12-21','2027-01-10'],['cir','2027-01-11','2027-01-31'],['phy','2027-02-01','2027-02-21'],['dig','2027-02-22','2027-03-07'],['com','2027-03-08','2027-03-21'],['num','2027-03-22','2027-03-31'],['des','2027-04-01','2027-04-11']];
+const _w=0;const WCOL=new Proxy({},{get:()=>'var(--ink)'});
+const PLAN=[['mat','2026-12-21','2027-01-10'],['cir','2027-01-11','2027-01-31'],['phy','2027-02-01','2027-02-21'],['dig','2027-02-22','2027-03-07'],['com','2027-03-08','2027-03-21'],['num','2027-03-22','2027-03-31'],['des','2027-04-01','2027-04-11'],['ai','2027-03-22','2027-04-11']];
 const START='2026-12-20',FINAL='2027-04-18',MOCK='2027-04-12';
 const MILES=[['2027-01-13','UCAS equal-consideration deadline (only if Leeds says you must apply as a new student)','admin'],[FINAL,'Year 1 final exam passed (12/15 or better)','final']];
 const D=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
@@ -1350,13 +1519,13 @@ let S;
 const fresh=()=>({xp:0,stars:{},hist:{},ticks:{},notes:{},all:false,view:'home',w:0,lv:0,tab:'notes',sim:{},run:null,ex:{}});
 const KEEP=['xp','stars','hist','ticks','notes','all','sim','lastBackup','rate'];
 function save(){try{localStorage.setItem('eee1-quest',JSON.stringify(Object.fromEntries(KEEP.map(k=>[k,S[k]]))))}catch(e){}}
-const WL=()=>WORLDS[S.w],LVL=()=>WL().lv[S.lv];
-function simVals(){const l=LVL(),o={};for(const c of l.ctr)o[c.id]=c.v;return Object.assign(o,S.sim[WL().id+'.'+S.lv]||{})}
+const WL=()=>WORLDS[S.w],LVL=()=>WL().lv[S.lv],wk=w=>WORLDS[w].alias||WORLDS[w].id,wkey=()=>wk(S.w);
+function simVals(){const l=LVL(),o={};for(const c of l.ctr)o[c.id]=c.v;return Object.assign(o,S.sim[wkey()+'.'+S.lv]||{})}
 const RANKS=[[0,'Breadboard novice'],[200,'Solder apprentice'],[600,'Circuit analyst'],[1200,'Lab demonstrator'],[2200,'Year 2 ready'],[3500,'Chartered engineer']];
 function hud(){$('#xpv').textContent=S.xp;let r=RANKS[0],nx=null;for(let i=0;i<RANKS.length;i++)if(S.xp>=RANKS[i][0]){r=RANKS[i];nx=RANKS[i+1]}$('#rank').textContent=r[1];$('#xpb').style.width=(nx?(S.xp-r[0])/(nx[0]-r[0])*100:100)+'%';
  document.querySelectorAll('.nav button').forEach(b=>b.setAttribute('aria-current',(b.dataset.act==S.view||(b.dataset.act=='home'&&['world','lvl'].includes(S.view)))?'page':'false'))}
 const starStr=n=>'★'.repeat(n||0)+'☆'.repeat(3-(n||0));
-const st=(w,i)=>S.stars[WORLDS[w].id+'.'+i]||0;
+const st=(w,i)=>S.stars[wk(w)+'.'+i]||0;
 const open=()=>true;
 const wdone=w=>WORLDS[w].lv.filter((_,i)=>st(w,i)>0).length;
 const exOpen=()=>true;
@@ -1382,10 +1551,10 @@ function render(){hush();hud();const app=$('#app');
  lvlV(app)}
 
 function homeV(app){const nt=nextTask(),t=today(),late=tasks().filter(x=>!done(x)&&x.d<t&&x.k!='admin').length;
- app.innerHTML=`<section class=hero><div><h2>Leeds EEE, Year 1</h2><p>Seven worlds, one for each compulsory first-year module. Read the notes, play with the lab, clear the challenge. Your plan covers the whole year in under four months, finishing on 18 April 2027, well before Leeds Term 1 on 27 September.</p></div>
+ app.innerHTML=`<section class=hero><div><h2>Leeds EEE, Year 1</h2><p>Nine worlds, one for each first-year module, including ELEC1301 and ELEC1702. Read the notes, play with the lab, clear the challenge. Your plan covers the whole year in under four months, finishing on 18 April 2027, well before Leeds Term 1 on 27 September.</p></div>
  ${nt?`<div class="pane next" style="--wc:${WCOL[nt.w]||'var(--cu)'}"><small>Next deadline · ${fmtD(nt.d)}${nt.d<t?' · overdue':''}</small><b>${nt.t}</b>${nt.w?`<button class=pri data-act=goto data-w="${nt.w}" data-i="${nt.i??''}" data-k="${nt.k}">Start</button>`:''}${late?`<small style="color:var(--bad)">${late} task${late>1?'s':''} overdue</small>`:''}</div>`:''}</section>
  <div class=intro><button data-act=plan>See the full plan</button><button data-act=revise>Quick revision (5 questions)</button><button data-act=gobackup>${!S.lastBackup||(D(today())-D(S.lastBackup))/864e5>=7?'Back up progress (due)':'Back up progress'}</button></div>
- <div class=map>${WORLDS.map((w,i)=>{const n=w.lv.length,dn=wdone(i);return`<button class=lv data-act=world data-w=${i} style="--wc:${WCOL[w.id]}">${icon(w.ic)}<h3>${w.n}</h3><small>${w.code} · ${w.cr} credits · ${w.k}</small><span class=prog><i style="width:${dn/n*100}%"></i></span><span class=stars>${dn}/${n} levels${S.stars[w.id+'.ex']!=null?' · exam '+S.stars[w.id+'.ex']+'/10':''}</span></button>`}).join('')}
+ <div class=map>${WORLDS.map((w,i)=>{const n=w.lv.length,dn=wdone(i);return`<button class=lv data-act=world data-w=${i} style="--wc:${WCOL[w.id]}">${icon(w.ic)}<h3>${w.n}</h3><small>${w.code} · ${w.cr} credits · ${w.k}</small><span class=prog><i style="width:${dn/n*100}%"></i></span><span class=stars>${dn}/${n} levels${S.stars[(w.alias||w.id)+'.ex']!=null?' · exam '+S.stars[(w.alias||w.id)+'.ex']+'/10':''}</span></button>`}).join('')}
  <button class="lv boss" data-act=final ${finOpen()?'':'disabled'}>${icon('A')}<h3>Year 1 final exam</h3><small>Fifteen questions from every module. Best taken after every module exam, in mock week.</small><span class=stars>${S.stars.final!=null?'Best: '+S.stars.final+'/15':''}</span></button></div>`}
 
 function planV(app){const T=tasks(),t=today(),a=D(START),b=D(addD(FINAL,1)),pc=s=>((D(s)-a)/(b-a)*100).toFixed(2);
@@ -1402,7 +1571,7 @@ function planV(app){const T=tasks(),t=today(),a=D(START),b=D(addD(FINAL,1)),pc=s
 function worldV(app){const w=WL(),wi=S.w;
  app.innerHTML=`<div class=top><button data-act=home>← Worlds</button><h2>${w.n}</h2><span class=sub>${w.code} · ${w.cr} credits</span></div>
  <div class=map>${w.lv.map((l,i)=>{const due=tasks().find(x=>x.k=='lvl'&&x.w==w.id&&x.i==i);return`<button class=lv data-act=lv data-i=${i} ${open(wi,i)?'':'disabled'} style="--wc:${WCOL[w.id]}">${icon(l.ic)}<h3>${l.n}</h3><small>${l.k}</small><span class=stars>${starStr(st(wi,i))}${due?` <em class=due>due ${fmtD(due.d).replace(/ \d{4}$/,'')}</em>`:''}</span></button>`}).join('')}
- <button class="lv boss" data-act=exam ${exOpen(wi)?'':'disabled'}>${icon('A')}<h3>${w.code} exam</h3><small>Ten mixed questions. Score 6 or more to pass. Best taken after the levels.</small><span class=stars>${S.stars[w.id+'.ex']!=null?'Best: '+S.stars[w.id+'.ex']+'/10':''}</span></button></div>`}
+ <button class="lv boss" data-act=exam ${exOpen(wi)?'':'disabled'}>${icon('A')}<h3>${w.code} exam</h3><small>Ten mixed questions. Score 6 or more to pass. Best taken after the levels.</small><span class=stars>${S.stars[wkey()+'.ex']!=null?'Best: '+S.stars[wkey()+'.ex']+'/10':''}</span></button></div>`}
 
 function lvlV(app){const l=LVL(),w=WL();
  app.innerHTML=`<div class=top><button data-act=world data-w=${S.w}>← ${w.code}</button><h2>${l.n}</h2><div class=tabs role=tablist>${[['notes','Notes'],['lab','Lab'],['ch','Challenge']].map(([k,t])=>`<button role=tab data-act=tab data-t=${k} aria-selected=${S.tab==k}>${t}</button>`).join('')}</div></div><div id=body></div>`;
@@ -1435,7 +1604,7 @@ function sayChunks(x){const L=[];L.push([0,'The big idea. '+x.big]);L.push([1,'P
  const bool=WL().id=='dig'&&[0,1].includes(S.lv);const out=L.map(([k,t])=>({k,t:speakify(t,bool),lang:'en'}));out.push({k:7,t:'Key words in Portuguese.',lang:'en'});for(const[e,p]of x.pt){out.push({k:7,t:e,lang:'en'},{k:7,t:p.replace(/\(.*?\)/g,''),lang:'pt'})}return out}
 function voice(lang){const vs=TTS.getVoices();const pref=lang=='pt'?['pt-PT','pt-BR','pt']:['en-GB','en-US','en'];for(const p of pref){const v=vs.find(v=>v.lang&&v.lang.replace('_','-').startsWith(p));if(v)return v}return null}
 function hl(k){document.querySelectorAll('.xs').forEach(e=>e.classList.toggle('speaking',e.dataset.sec==String(k)))}
-function sayFrom(k){const m=$('#saymsg');if(!TTS){if(m)m.textContent='Voiceover is not available in this browser.';return}const x=EXP[WL().id+'.'+S.lv];if(!x)return;TTS.cancel();
+function sayFrom(k){const m=$('#saymsg');if(!TTS){if(m)m.textContent='Voiceover is not available in this browser.';return}const x=EXP[wkey()+'.'+S.lv];if(!x)return;TTS.cancel();
  const ch=sayChunks(x).filter(c=>c.k>=k),rate=+(S.rate||0.8);if(m)m.textContent='';
  ch.forEach((c,i)=>{const u=new SpeechSynthesisUtterance(c.t);const v=voice(c.lang);if(v)u.voice=v;u.lang=c.lang=='pt'?(v?v.lang:'pt-PT'):(v?v.lang:'en-GB');u.rate=rate;
   u.onstart=()=>{hl(c.k);const el=document.querySelector(`.xs[data-sec="${c.k}"]`);if(el&&c.t.length>20)el.scrollIntoView({block:'nearest',behavior:'smooth'})};
@@ -1443,7 +1612,7 @@ function sayFrom(k){const m=$('#saymsg');if(!TTS){if(m)m.textContent='Voiceover 
 function hush(){if(TTS)TTS.cancel();hl(-1)}
 if(TTS&&TTS.onvoiceschanged!==undefined)TTS.onvoiceschanged=()=>{};
 
-function notesHTML(){const l=LVL(),key=WL().id+'.'+S.lv,n=S.notes[key]||{},ex=S.ex[key]||(S.ex[key]=[0,1].map(()=>{let q;for(let t=0;t<8;t++){q=pick(l.q)();if(!q.o)break}return q}));
+function notesHTML(){const l=LVL(),key=wkey()+'.'+S.lv,n=S.notes[key]||{},ex=S.ex[key]||(S.ex[key]=[0,1].map(()=>{let q;for(let t=0;t<8;t++){q=pick(l.q)();if(!q.o)break}return q}));
  return `<div class=grid><div class=pane style="grid-column:1/-1">${expHTML(EXP[key])}</div>
  <div class=pane><h3>Formula sheet</h3><ul class=ideas>${l.ideas.map(x=>`<li>${x}</li>`).join('')}</ul></div>
  <div class=pane><h3>Try these</h3>${ex.map((q,i)=>`<div class=wex><p><b>Practice ${i+1}.</b> ${q.t}</p>${q.svg||''}<details><summary>Show solution</summary><div>${q.o?'<b>'+q.o[q.a]+'</b><br>':''}${q.s}</div></details></div>`).join('')}<button data-act=newex>New questions</button></div>
@@ -1467,7 +1636,7 @@ function newRun(kind){let qs=[],title='',n=5;const take=(pool,k)=>{const o=[];co
  else if(kind=='exam'){qs=take(WL().lv.flatMap(l=>l.q),10);title=WL().code+' exam'}
  else if(kind=='final'){qs=take(WORLDS.flatMap(w=>w.lv.flatMap(l=>l.q)),15);title='Year 1 final exam'}
  else{const pool=[];WORLDS.forEach((w,wi)=>w.lv.forEach((l,i)=>{const s=st(wi,i);if(s>0)for(let k=0;k<4-s;k++)pool.push(...l.q)}));qs=take(pool.length?pool:WORLDS[0].lv[0].q,5);title='Quick revision'}
- S.run={kind,w:S.w,lv:S.lv,wid:WL().id,qs,res:[],fb:null,hint:false,done:false,i:0,title}}
+ S.run={kind,w:S.w,lv:S.lv,wid:wkey(),qs,res:[],fb:null,hint:false,done:false,i:0,title}}
 function renderQ(){const R=S.run,box=$('#qa');if(!box)return;const n=R.qs.length;
  const dots=`<div class=dots>${R.qs.map((_,k)=>`<i class="${R.res[k]==null?(k==R.i&&!R.done?'cur':''):R.res[k]?'ok':'no'}"></i>`).join('')}</div>`;
  if(R.done){const ok=R.res.filter(Boolean).length;let body;
@@ -1507,7 +1676,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
  else if(a=='opt'){const k=+d.k;mark(k==S.run.qs[S.run.i].a,k)}
  else if(a=='next')next();
  else if(a=='again'){newRun(S.run.kind);renderQ()}
- else if(a=='newex'){delete S.ex[WL().id+'.'+S.lv];render()}
+ else if(a=='newex'){delete S.ex[wkey()+'.'+S.lv];render()}
  else if(a=='gobackup'){S.view='plan';render();document.getElementById('backup').scrollIntoView()}
  else if(a=='bcopy'){const c=enc();S.lastBackup=today();S.showCode=true;save();const ta=$('#bcode');ta.hidden=false;ta.value=c;ta.select();
   const ok=()=>{$('#bmsg').textContent='Copied. Paste it somewhere safe.'},no=()=>{$('#bmsg').textContent='Copy was blocked: select the code below and copy it yourself.'};
@@ -1521,8 +1690,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
  else if(a=='tick'){S.ticks[d.key]=!S.ticks[d.key];save();render()}});
 document.addEventListener('submit',e=>{if(e.target.id=='af'){e.preventDefault();check()}});
 document.addEventListener('input',e=>{const t=e.target,id=t.id;
- if(id.startsWith('n_')){const k=WL().id+'.'+S.lv;S.notes[k]=S.notes[k]||{};S.notes[k][t.dataset.k]=t.value;save();return}
- if(!id.startsWith('s_')||S.view!='lvl')return;const k=id.slice(2),c=LVL().ctr.find(c=>c.id==k),key=WL().id+'.'+S.lv;S.sim[key]=S.sim[key]||{};S.sim[key][k]=c.sel?t.value:+t.value;updSim();save()});
+ if(id.startsWith('n_')){const k=wkey()+'.'+S.lv;S.notes[k]=S.notes[k]||{};S.notes[k][t.dataset.k]=t.value;save();return}
+ if(!id.startsWith('s_')||S.view!='lvl')return;const k=id.slice(2),c=LVL().ctr.find(c=>c.id==k),key=wkey()+'.'+S.lv;S.sim[key]=S.sim[key]||{};S.sim[key][k]=c.sel?t.value:+t.value;updSim();save()});
 document.addEventListener('change',e=>{if(e.target.id=='rate'){S.rate=e.target.value;save();return}if(e.target.tagName=='SELECT'&&e.target.id.startsWith('s_'))e.target.dispatchEvent(new Event('input',{bubbles:true}))});
 function start(d){let saved={};try{saved=JSON.parse(localStorage.getItem('eee1-quest')||'{}')}catch(e){}
  S=Object.assign(fresh(),saved,d&&d.view?d:{});if(!S.ex)S.ex={};window.claude?.hot?.snapshot?.(()=>S);render()}

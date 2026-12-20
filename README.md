@@ -1,6 +1,6 @@
 # UNIEEE: EEE Year 1 Quest
 
-A revision game and study planner for Year 1 of Electronic and Electrical Engineering at the University of Leeds. It covers all seven compulsory first-year modules:
+A revision game and study planner for Year 1 of Electronic and Electrical Engineering at the University of Leeds. It covers nine first-year modules:
 
 | Code | Module | Credits |
 |---|---|---|
@@ -11,8 +11,10 @@ A revision game and study planner for Year 1 of Electronic and Electrical Engine
 | ELEC1401 | Introduction to Communication Systems | 20 |
 | ELEC1703 | Algorithms and Numerical Mathematics | 10 |
 | ELEC1801 | Electronic Design Project | 10 |
+| ELEC1301 | Computational Foundations of Artificial Intelligence | 20 |
+| ELEC1702 | Engineering Mathematics (shares its topics with ELEC1701) | 10 |
 
-Each module is a "world" of levels (44 in total). Every level has:
+Each module is a "world" of levels (56 in total). Every level has:
 
 - **Notes**: a plain-English explanation (big idea, everyday picture, symbols, step-by-step method, worked example, common mistakes, self-check, English–Portuguese key words), a formula sheet, practice questions, a Cornell-style notes area, and a voiceover that reads each section aloud (uses the device's built-in voices)
 - **Lab**: an interactive simulation with sliders
@@ -36,8 +38,8 @@ The app is built from the files in `src/`:
 
 - `head.html`: page shell and styles
 - `lib.js`: shared helpers (circuit drawing, plots, formatting)
-- `w1.js` to `w7.js`: one file per module (levels, labs, question generators)
-- `x1.js`, `x2.js`: the detailed explanations shown in the Notes tab and the PDFs
+- `w1.js` to `w8.js`: one file per module (`w8.js` holds ELEC1301 and ELEC1702) (levels, labs, question generators)
+- `x1.js` to `x3.js`: the detailed explanations shown in the Notes tab and the PDFs
 - `app.js`: game logic, plan and deadlines, saving
 
 After editing, run `./build.sh` to regenerate `index.html`.

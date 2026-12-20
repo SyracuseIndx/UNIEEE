@@ -63,6 +63,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .oops li::marker{content:"✗  ";color:var(--bad)}.chk{border:1px solid var(--ln);border-radius:10px;padding:8px 12px;margin:6px 0}.chk summary{cursor:pointer;font-weight:600;min-height:28px}.chk p{margin:6px 0 0}
 .listen{display:flex;flex-wrap:wrap;gap:8px;align-items:center;position:sticky;top:0;z-index:2;background:var(--card);padding:8px 0 10px;border-bottom:1px solid var(--ln);margin-bottom:12px}.listen label{display:flex;gap:6px;align-items:center;font-size:14px;font-weight:600}.listen select{min-height:44px;border-radius:10px;border:2px solid var(--ln);background:var(--card);font-size:16px;padding:0 6px}
 .xs{border-radius:10px;padding:2px 10px;margin:0 -10px;transition:background .2s}.xs.speaking{background:var(--pcb);box-shadow:inset 4px 0 0 var(--ink)}.say1{min-height:32px;min-width:32px;padding:0 8px;font-size:12px;margin-left:6px;vertical-align:middle;border-width:1px}
+.sortbars{display:flex;gap:6px;align-items:flex-end;height:150px;margin:6px 0}.sortbars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center}.sortbars b{display:block;border-radius:4px 4px 0 0}.sortbars span{font:13px 'IBM Plex Mono',monospace}
 .pt{display:flex;flex-wrap:wrap;gap:8px}.pt span{background:var(--pcb);padding:4px 10px;border-radius:8px;font-size:15px}
 .backup{margin-top:16px}.backup textarea{width:100%;min-height:90px;border:2px solid var(--ln);border-radius:10px;background:var(--bg);padding:10px;font:13px/1.4 "IBM Plex Mono",monospace;margin:8px 0;overflow-wrap:anywhere}.brow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 </style>
@@ -78,7 +79,7 @@ header h1 button{all:unset;cursor:pointer}
 .bar i{display:block;height:100%;background:var(--cu)}
 </style>
 <header><div class="wrap">
-  <div><h1><button data-act="home">EEE Year 1 Quest</button></h1><div class="sub">Every Leeds first-year module, as a game with notes and a deadline plan</div></div><nav class="nav"><button data-act="home">Worlds</button><button data-act="plan">Plan &amp; deadlines</button></nav>
+  <div><h1><button data-act="home">EEE Year 1 Quest</button></h1><div class="sub">Leeds first-year modules as a game, with notes, voiceover and a deadline plan</div></div><nav class="nav"><button data-act="home">Worlds</button><button data-act="plan">Plan &amp; deadlines</button></nav>
   <div class="xp"><div><b id="xpv">0</b> <span>XP</span></div><div><div id="rank" style="font-size:13px;font-weight:600">Breadboard novice</div><div class="bar"><i id="xpb" style="width:0"></i></div></div></div>
 </div></header>
 
@@ -156,5 +157,5 @@ input[type=range]{width:100%;accent-color:var(--cu);height:32px}
 footer{color:var(--mu);font-size:13px;padding:0 16px 30px;max-width:1240px;margin:0 auto}
 footer a{color:var(--sig)}
 </style>
-<footer>Modules and topics follow the Leeds BEng/MEng Electronic and Electrical Engineering Year 1 list and the 2026/27 <a href="https://catalogue.leeds.ac.uk/">module catalogue</a> (ELEC1130, 1201, 1401, 1620, 1701, 1703, 1801). Plan dates use the <a href="https://secretariat.leeds.ac.uk/home/almanac/">Leeds almanac</a>: Term 1 of 2027/28 starts 27 September 2027. Challenge numbers are random; numeric answers are checked within ±2.5%. Your progress and notes stay in this browser.</footer>
+<footer>Modules and topics follow the Leeds BEng/MEng Electronic and Electrical Engineering Year 1 list and the 2026/27 <a href="https://catalogue.leeds.ac.uk/">module catalogue</a> (ELEC1130, 1201, 1301, 1401, 1620, 1701, 1702, 1703, 1801). Plan dates use the <a href="https://secretariat.leeds.ac.uk/home/almanac/">Leeds almanac</a>: Term 1 of 2027/28 starts 27 September 2027. Challenge numbers are random; numeric answers are checked within ±2.5%. Your progress and notes stay in this browser.</footer>
 
