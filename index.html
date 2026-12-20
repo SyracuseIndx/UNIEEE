@@ -57,6 +57,11 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .led{fill:var(--pcb);stroke:var(--ink);stroke-width:2}.led.on{fill:var(--cu)}.gb{fill:var(--card)}.sg{stroke:var(--ln)}.sg.on{stroke:var(--ink)}
 .pl .mkd{fill:var(--cu)}.pl .nz{fill:var(--sig);opacity:.45}.pl .dt{fill:var(--ink)}
 .pane p{margin-top:0}
+.xp1{max-width:780px}.xp1 h3{margin-top:18px}.xp1 h3:first-child{margin-top:0}.xp1 p{font-size:17px}
+.terms{border-collapse:collapse;width:100%}.terms th{text-align:left;white-space:nowrap;padding:6px 12px 6px 0;font-family:"IBM Plex Mono",monospace;font-size:15px;vertical-align:top}.terms td{padding:6px 0;border-bottom:1px solid var(--ln)}
+.xp1 ol li,.xp1 ul li{margin-bottom:6px}.wk{border-left:4px solid var(--ink);padding:6px 14px;background:var(--pcb);border-radius:0 10px 10px 0}.ans{font-weight:700}
+.oops li::marker{content:"✗  ";color:var(--bad)}.chk{border:1px solid var(--ln);border-radius:10px;padding:8px 12px;margin:6px 0}.chk summary{cursor:pointer;font-weight:600;min-height:28px}.chk p{margin:6px 0 0}
+.pt{display:flex;flex-wrap:wrap;gap:8px}.pt span{background:var(--pcb);padding:4px 10px;border-radius:8px;font-size:15px}
 .backup{margin-top:16px}.backup textarea{width:100%;min-height:90px;border:2px solid var(--ln);border-radius:10px;background:var(--bg);padding:10px;font:13px/1.4 "IBM Plex Mono",monospace;margin:8px 0;overflow-wrap:anywhere}.brow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 </style>
 <style>
@@ -957,6 +962,366 @@ WORLDS.push({id:'des',n:'Electronic Design Project',code:'ELEC1801',cr:10,ic:'T'
  ()=>mc('In a short technical presentation, what belongs on a results slide?','The key measurement against the requirement, with one clear graph',['Every line of code','All raw oscilloscope captures','The full parts list'],'One message per slide.','Show what was measured, how it compares with the spec, and what it means.')
  ]}
 ]});
+const EXP={};
+/* ===== ELEC1701 Engineering Maths ===== */
+EXP['mat.0']={big:'Some quantities change by multiplying, not adding: a capacitor’s voltage, a signal getting weaker along a cable. Exponentials describe that. Logarithms undo exponentials. Decibels (dB) are a logarithm used to compare two powers or two voltages, so huge ratios become small, easy numbers.',
+pic:'Think of a loudness dial. Going from a whisper to a jet engine is a factor of a trillion in power, but on a dB scale it is just 0 to 120. Each +10 dB means ×10 power.',
+terms:[['P₁, P₂','power in and power out, in watts (W)'],['V₁, V₂','voltage in and out, in volts (V)'],['log₁₀','“what power of 10 gives this?” e.g. log₁₀(100) = 2'],['ln','natural log, the same idea with e ≈ 2.718'],['dB','decibel: 10·log₁₀ of a power ratio']],
+steps:['Decide: is it a power ratio or a voltage ratio?','Power → dB = 10·log₁₀(P₂/P₁). Voltage → dB = 20·log₁₀(V₂/V₁).','Positive dB = gain (bigger). Negative dB = loss (smaller).','For several stages in a row, just add their dB values.','To go back from dB: power ratio = 10^(dB/10), voltage ratio = 10^(dB/20).'],
+ex:{q:'An amplifier turns 2 mW into 200 mW. What is its gain in dB?',s:['It is a power ratio: 200 ÷ 2 = 100.','dB = 10·log₁₀(100).','log₁₀(100) = 2, because 10² = 100.','dB = 10 × 2 = 20 dB.'],a:'20 dB'},
+oops:['Using 20·log for power (it is 10·log for power, 20·log for voltage).','Forgetting that a ratio below 1 gives a negative dB.','Multiplying dB values of stages instead of adding them.'],
+chk:[['A voltage doubles. How many dB?','20·log₁₀(2) ≈ +6 dB'],['A cable loses half its power. How many dB?','10·log₁₀(0.5) ≈ −3 dB']],
+pt:[['logarithm','logaritmo'],['gain','ganho'],['power','potência'],['ratio','razão']]};
+EXP['mat.1']={big:'Differentiation measures how fast something changes. The derivative of a function at a point is the slope of its graph there. In circuits this is everywhere: a capacitor’s current depends on how fast its voltage changes.',
+pic:'Driving a car: your position is f(t); your speed is the derivative f′(t). A flat graph means you are stopped (slope zero).',
+terms:[['f′(x) or dy/dx','the derivative: rate of change of y as x changes'],['stationary point','where f′(x) = 0: a peak, a dip, or a flat step'],['i = C·dv/dt','capacitor current equals capacitance times rate of change of voltage']],
+steps:['Write the function clearly; spot its parts (powers, sin, e^x, products).','Use the basic rules: xⁿ → n·xⁿ⁻¹, sin(ax) → a·cos(ax), e^(ax) → a·e^(ax).','Product of two parts (u·v)? Use u′v + uv′.','Function inside a function, like sin(3x²)? Chain rule: derivative of outside × derivative of inside.','To find a maximum or minimum, set f′(x) = 0 and solve for x.'],
+ex:{q:'Find the slope of y = 3x² + 2x at x = 2.',s:['Differentiate each term: 3x² → 6x, and 2x → 2.','So dy/dx = 6x + 2.','Put in x = 2: 6×2 + 2 = 14.','The slope at x = 2 is 14.'],a:'14'},
+oops:['Forgetting to lower the power by one (x³ → 3x², not 3x³).','Forgetting the inner derivative in the chain rule.','Treating a constant like 5 as if it had a derivative (its derivative is 0).'],
+chk:[['Derivative of x⁴?','4x³'],['Derivative of sin(2t)?','2cos(2t)']],
+pt:[['derivative','derivada'],['slope','declive / inclinação'],['maximum','máximo'],['chain rule','regra da cadeia']]};
+EXP['mat.2']={big:'A Taylor (Maclaurin) series rewrites a hard function, like sin x or eˣ, as a sum of simple powers of x. Integration is the reverse of differentiation: it adds up tiny pieces to find an area, a total charge, or an average value.',
+pic:'Integration is like counting how much water flowed into a tank: if you know the flow rate at every moment, the integral is the total that arrived.',
+terms:[['∫ f(x) dx','the integral: area under f(x)'],['∫ₐᵇ','definite integral from x = a to x = b'],['n!','factorial: n × (n−1) × … × 1, e.g. 3! = 6'],['Maclaurin series','a Taylor series built around x = 0']],
+steps:['For a definite integral, find the antiderivative F(x) (the function whose derivative is f).','Use the rules: xⁿ → xⁿ⁺¹/(n+1), sin x → −cos x, cos x → sin x, eˣ → eˣ.','Work out F(b) − F(a).','For a series estimate, write the first few terms (e.g. eˣ ≈ 1 + x + x²/2) and put in x.'],
+ex:{q:'Evaluate ∫₀² x² dx.',s:['Antiderivative of x² is x³/3.','At x = 2: 8/3. At x = 0: 0.','Answer = 8/3 − 0 = 2.667.'],a:'8/3 ≈ 2.667'},
+oops:['Forgetting to subtract the lower limit value.','Mixing up the sign: the integral of sin x is −cos x.','Using too few series terms when x is large: the series only works well for small x.'],
+chk:[['∫₀¹ 2x dx?','[x²]₀¹ = 1'],['Maclaurin for sin x, first two terms?','x − x³/6']],
+pt:[['integral','integral'],['area','área'],['series','série'],['factorial','fatorial']]};
+EXP['mat.3']={big:'A vector has a size and a direction (like a force or an electric field). A scalar has only a size (like voltage or energy). We write vectors as components, e.g. (3, 4), and combine them with special products.',
+pic:'Walking 3 m east then 4 m north: you end up 5 m from the start. That 5 is the magnitude of the vector (3, 4).',
+terms:[['|a|','magnitude (length) of vector a'],['a·b','dot product: gives a number; zero if the vectors are at 90°'],['a×b','cross product: gives a new vector at 90° to both'],['θ','angle between two vectors']],
+steps:['Write each vector as components: a = (aₓ, a_y, a_z).','Magnitude: |a| = √(aₓ² + a_y² + a_z²).','Dot product: multiply matching components and add.','Angle: cos θ = (a·b) / (|a||b|), then take cos⁻¹.','Cross product z-part: aₓb_y − a_yb_x.'],
+ex:{q:'a = (1, 2), b = (3, −1). Find a·b and say if they are perpendicular.',s:['Multiply matching parts: 1×3 = 3, and 2×(−1) = −2.','Add: 3 + (−2) = 1.','a·b = 1, which is not zero.','So they are not perpendicular.'],a:'a·b = 1, not perpendicular'},
+oops:['Adding magnitudes instead of components (3 + 4 ≠ 5 for a walk east then north).','Getting the cross product sign backwards (order matters: a×b = −b×a).','Leaving the angle in radians when degrees are asked.'],
+chk:[['|(6, 8)|?','10'],['(1,0)·(0,1)?','0, so they are at 90°']],
+pt:[['vector','vetor'],['magnitude','módulo'],['dot product','produto escalar'],['cross product','produto vetorial']]};
+EXP['mat.4']={big:'A complex number has a real part and an imaginary part: z = a + jb, where j² = −1. Engineers use j (not i, because i is current). Complex numbers make AC circuits easy: a resistor and a capacitor together become one complex impedance.',
+pic:'Picture a point on a map: a steps east (real) and b steps north (imaginary). Its distance from the start is the modulus; its compass angle is the argument.',
+terms:[['a + jb','Cartesian form'],['r∠θ','polar form: length r, angle θ'],['|z| = r','modulus: √(a² + b²)'],['arg z = θ','argument: the angle, tan⁻¹(b/a) adjusted for the quadrant']],
+steps:['Cartesian → polar: r = √(a² + b²), θ = atan2(b, a).','Polar → Cartesian: a = r cos θ, b = r sin θ.','To add or subtract, use Cartesian (add real parts, add imaginary parts).','To multiply or divide, use polar (multiply r’s, add angles).','Powers: (r∠θ)ⁿ = rⁿ∠nθ (De Moivre).'],
+ex:{q:'Write z = 3 + j4 in polar form.',s:['r = √(3² + 4²) = √25 = 5.','θ = tan⁻¹(4/3) = 53.1°.','z = 5∠53.1°.'],a:'5∠53.1°'},
+oops:['Getting the angle wrong when a is negative (use the quadrant: atan2).','Adding numbers in polar form directly (convert to Cartesian first).','Forgetting j² = −1 when multiplying out brackets.'],
+chk:[['|−5 + j0|?','5'],['(2∠30°) × (3∠60°)?','6∠90° = j6']],
+pt:[['complex number','número complexo'],['real part','parte real'],['imaginary part','parte imaginária'],['modulus','módulo']]};
+EXP['mat.5']={big:'A matrix is a grid of numbers. It lets you solve many equations at once, like the node equations of a circuit. The determinant tells you whether the equations have one clear answer.',
+pic:'A 2×2 matrix is like a machine that stretches and turns shapes. The determinant is how much it scales area. If it is zero, the shape is squashed flat and you cannot undo it.',
+terms:[['det A','determinant; for [a b; c d] it is ad − bc'],['A⁻¹','inverse: undoes A (exists only if det ≠ 0)'],['eigenvalue λ','a scale factor where A only stretches a direction, not turns it'],['Ax = b','matrix form of simultaneous equations']],
+steps:['Write the equations as a matrix: coefficients on the left, constants on the right.','Find det A. If 0, there is no unique solution.','For 2×2: A⁻¹ = (1/det)[d −b; −c a].','Solve x = A⁻¹b, or use row reduction (Gaussian elimination).','Eigenvalues of 2×2: solve λ² − (a + d)λ + (ad − bc) = 0.'],
+ex:{q:'Solve 2x + y = 5 and x − y = 1.',s:['Add the two equations: the y’s cancel, giving 3x = 6.','So x = 2.','Put x = 2 into x − y = 1: 2 − y = 1, so y = 1.','Check in the first: 2×2 + 1 = 5 ✓.'],a:'x = 2, y = 1'},
+oops:['Swapping b and c, or forgetting the minus signs, in the 2×2 inverse.','Multiplying matrices element by element (that is not matrix multiplication).','Forgetting to check det ≠ 0 first.'],
+chk:[['det [3 1; 2 4]?','12 − 2 = 10'],['Eigenvalues of [2 0; 0 5]?','2 and 5']],
+pt:[['matrix','matriz'],['determinant','determinante'],['inverse','inversa'],['eigenvalue','valor próprio']]};
+EXP['mat.6']={big:'A differential equation links a quantity to how fast it changes. RC and RLC circuits are exactly this. The Laplace transform turns these calculus problems into algebra in a new variable s, which is much easier to solve.',
+pic:'A spring with a damper: a first-order system just slides smoothly to rest; a second-order system can bounce (underdamped), settle fastest (critically damped) or creep (overdamped).',
+terms:[['τ','time constant (seconds): how quickly a first-order system settles'],['ωₙ','natural frequency (rad/s): how fast it would oscillate with no damping'],['ζ','damping ratio: below 1 bounces, 1 is critical, above 1 is sluggish'],['s','Laplace variable; a capacitor becomes 1/(sC), an inductor sL'],['pole','a value of s that makes the bottom of a transfer function zero']],
+steps:['First order: τ·dy/dt + y = x gives y = x(1 − e^(−t/τ)) from rest.','Second order: compare with s² + 2ζωₙs + ωₙ². Then ωₙ = √(constant term), ζ = (middle coefficient)/(2ωₙ).','Laplace table: 1 → 1/s, e^(−at) → 1/(s+a), sin ωt → ω/(s²+ω²).','Final value: y(∞) = limit of s·Y(s) as s → 0.','Stable if every pole has a negative real part.'],
+ex:{q:'For s² + 4s + 16, find ωₙ and ζ. Will it overshoot?',s:['ωₙ² = 16, so ωₙ = 4 rad/s.','2ζωₙ = 4, so ζ = 4 / (2×4) = 0.5.','ζ < 1, so it is underdamped.','Yes, it overshoots before settling.'],a:'ωₙ = 4 rad/s, ζ = 0.5, overshoots'},
+oops:['Using ζ = b/√c instead of b/(2√c).','Forgetting to multiply by s in the final value theorem.','Mixing up e^(−at) → 1/(s+a) with 1/(s−a).'],
+chk:[['L{1}?','1/s'],['Pole of 1/(s+5)?','s = −5 (stable)']],
+pt:[['differential equation','equação diferencial'],['damping','amortecimento'],['time constant','constante de tempo'],['transfer function','função de transferência']]};
+/* ===== ELEC1130 Circuit Analysis ===== */
+EXP['cir.0']={big:'Voltage is the push, current is the flow, resistance is how hard it is to flow. Ohm’s law links them: V = I·R. Kirchhoff’s two laws are bookkeeping: current is never lost at a junction, and voltage rises and drops around any loop always balance.',
+pic:'Water in pipes: the pump’s pressure is voltage, the water flow is current, a narrow pipe is a resistor. At a T-junction, water in = water out (KCL). Going round a loop and back to the start, you climb and descend the same height (KVL).',
+terms:[['V','voltage, in volts (V)'],['I','current, in amperes (A); 1 mA = 0.001 A'],['R','resistance, in ohms (Ω); 1 kΩ = 1000 Ω'],['P','power, in watts: P = V·I'],['KCL','Kirchhoff’s current law: in = out at a node'],['KVL','Kirchhoff’s voltage law: sum of voltages round a loop = 0']],
+steps:['Convert units first: kΩ → Ω, mA → A.','Combine resistors: series add (R1 + R2); parallel use R1·R2/(R1 + R2).','Find total current: I = V / R_total.','Find each voltage: V = I × R for that resistor.','Check with KVL: the voltages across the parts add up to the supply.'],
+ex:{q:'A 12 V battery feeds 1 kΩ and 2 kΩ in series. Find the current and the voltage across 2 kΩ.',s:['Series total: 1 kΩ + 2 kΩ = 3 kΩ = 3000 Ω.','I = 12 / 3000 = 0.004 A = 4 mA.','V across 2 kΩ = 0.004 × 2000 = 8 V.','Check: V across 1 kΩ = 4 V; 4 + 8 = 12 V ✓.'],a:'4 mA; 8 V'},
+oops:['Forgetting kΩ is 1000 Ω (answers 1000 times too big or small).','Adding parallel resistors as if they were in series.','Using the whole supply voltage across one resistor in a series chain.'],
+chk:[['Two 10 kΩ in parallel?','5 kΩ'],['5 mA through 2 kΩ: voltage?','10 V']],
+pt:[['voltage','tensão'],['current','corrente'],['resistance','resistência'],['node','nó'],['loop / mesh','malha']]};
+EXP['cir.1']={big:'Any messy network of sources and resistors, seen from two terminals, behaves exactly like one voltage source (Vth) in series with one resistor (Rth). That is Thévenin’s theorem. Norton’s is the same idea with a current source in parallel.',
+pic:'A real battery: inside it is an ideal voltage plus a small internal resistance. Thévenin says every circuit, seen from outside, is like a “battery” of that kind.',
+terms:[['Vth','Thévenin voltage: what you measure with nothing connected'],['Rth','Thévenin resistance: what you see looking in with sources turned off'],['In','Norton current: Vth / Rth, the short-circuit current'],['RL','load resistance connected to the terminals']],
+steps:['Remove the load. Find the open-circuit voltage at the terminals: that is Vth.','Turn sources off: voltage source → wire (short); current source → gap (open).','Look into the terminals and combine resistors: that is Rth.','Reconnect the load: I_L = Vth / (Rth + RL).','Maximum power when RL = Rth: P_max = Vth² / (4·Rth).'],
+ex:{q:'12 V, R1 = 1 kΩ, R2 = 1 kΩ (R2 across the terminals). Find Vth and Rth.',s:['Open circuit: R1 and R2 form a divider. Vth = 12 × 1k/(1k + 1k) = 6 V.','Turn off the source (short it).','Looking in: R1 and R2 are now in parallel: 1k ∥ 1k = 500 Ω.','So Vth = 6 V, Rth = 500 Ω.'],a:'Vth = 6 V, Rth = 500 Ω'},
+oops:['Leaving the voltage source in when finding Rth (it must become a short).','Forgetting that a series resistor after the divider adds to Rth.','Using the load when finding Vth (Vth is with the load removed).'],
+chk:[['Vth = 10 V, Rth = 2 kΩ: Norton current?','5 mA'],['Best load for max power with Rth = 470 Ω?','RL = 470 Ω']],
+pt:[['equivalent circuit','circuito equivalente'],['load','carga'],['open circuit','circuito aberto'],['short circuit','curto-circuito']]};
+EXP['cir.2']={big:'Capacitors store energy in an electric field; inductors store it in a magnetic field. Neither can change instantly: capacitor voltage and inductor current change smoothly. After a switch closes, they move toward their final value along an exponential curve set by the time constant τ.',
+pic:'Filling a bucket through a narrow hose: fast at first, then slower and slower as it nears full. After one τ it is 63% full; after five τ it is practically full.',
+terms:[['C','capacitance, in farads (F); 1 µF = 10⁻⁶ F'],['L','inductance, in henries (H); 1 mH = 10⁻³ H'],['τ','time constant: RC for a capacitor circuit, L/R for an inductor circuit'],['e','≈ 2.718; e^(−1) ≈ 0.37']],
+steps:['Find τ: RC (or L/R). Units: Ω × F = seconds.','Charging from zero: v(t) = V·(1 − e^(−t/τ)).','Discharging: v(t) = V₀·e^(−t/τ).','Inductor current builds the same way: i(t) = (V/R)(1 − e^(−t/τ)).','Energy stored: ½CV² or ½LI².'],
+ex:{q:'R = 10 kΩ, C = 100 µF, supply 10 V. What is the capacitor voltage 1 s after switching on?',s:['τ = 10 000 × 0.0001 = 1 s.','t = 1 s = 1τ.','v = 10 × (1 − e^(−1)) = 10 × 0.632.','v = 6.32 V.'],a:'6.32 V'},
+oops:['Leaving µF as a whole number (100 µF is 0.0001 F).','Using the charging formula for a discharging capacitor.','Thinking the capacitor voltage jumps when the switch closes (it cannot).'],
+chk:[['τ for 1 kΩ and 10 µF?','10 ms'],['Percent charged after 1τ?','63%']],
+pt:[['capacitor','condensador'],['inductor','bobina / indutor'],['time constant','constante de tempo'],['charge','carga']]};
+EXP['cir.3']={big:'In AC circuits voltages and currents are sine waves. Capacitors and inductors oppose AC with reactance, which depends on frequency. Combined with resistance it gives impedance Z. Voltage and current may also be out of step (a phase shift).',
+pic:'A capacitor is like a door that opens more easily the faster you push it back and forth (high frequency → low reactance). An inductor is the opposite: it resists fast changes.',
+terms:[['Vp','peak voltage'],['Vrms','effective value: Vp/√2 for a sine'],['f','frequency in hertz (Hz)'],['Xc','capacitive reactance = 1/(2πfC), in Ω'],['XL','inductive reactance = 2πfL, in Ω'],['Z','impedance = √(R² + X²) for series R and X'],['φ','phase angle between voltage and current']],
+steps:['Find the reactances at the given frequency.','Net reactance in series: X = XL − Xc.','Impedance: |Z| = √(R² + X²).','Current: I = V/|Z| (use rms for rms).','Phase: φ = tan⁻¹(X/R). Positive X: current lags; negative X: current leads.','Power (only R uses it): P = Irms²·R.'],
+ex:{q:'Series RC at 1 kHz: R = 1 kΩ, C = 0.1 µF. Find |Z|.',s:['Xc = 1/(2π × 1000 × 0.1×10⁻⁶) = 1592 Ω.','|Z| = √(1000² + 1592²).','= √(1 000 000 + 2 534 464) = √3 534 464.','|Z| ≈ 1880 Ω.'],a:'≈ 1.88 kΩ'},
+oops:['Adding R and X directly (they must be added like right-angle sides).','Forgetting the 2π in reactance.','Mixing peak and rms values in the same calculation.'],
+chk:[['Vp = 10 V: Vrms?','7.07 V'],['XL of 10 mH at 1 kHz?','62.8 Ω']],
+pt:[['impedance','impedância'],['reactance','reatância'],['phase','fase'],['frequency','frequência'],['rms value','valor eficaz']]};
+EXP['cir.4']={big:'In the lab you measure circuits with a multimeter and an oscilloscope. Meters must be connected the right way, and they can change the circuit slightly (loading). The oscilloscope draws voltage against time on a grid; you read it by counting squares.',
+pic:'A voltmeter is like a pressure gauge on the side of a pipe (parallel). An ammeter is like a flow meter inserted into the pipe (series).',
+terms:[['V/div','volts per vertical grid square'],['time/div','time per horizontal grid square'],['Vpp','peak-to-peak voltage: bottom to top'],['T, f','period (time of one cycle) and frequency = 1/T'],['Rm','meter input resistance (e.g. 10 MΩ)']],
+steps:['Voltage on the scope: count vertical squares × V/div.','Time: count horizontal squares for one full cycle × time/div = T.','Frequency: f = 1/T.','Sine rms: Vp/√2, where Vp = Vpp/2.','Meter loading: put Rm in parallel with the part you measure, then redo the divider.'],
+ex:{q:'A sine wave is 6 squares tall at 2 V/div, and one cycle is 4 squares at 0.5 ms/div. Find Vpp and f.',s:['Vpp = 6 × 2 V = 12 V.','T = 4 × 0.5 ms = 2 ms.','f = 1/0.002 s = 500 Hz.','(Vrms = 6/√2 = 4.24 V.)'],a:'Vpp = 12 V, f = 500 Hz'},
+oops:['Reading peak (centre to top) when peak-to-peak is asked.','Measuring half a cycle as a whole period.','Putting an ammeter across a supply (it is nearly a short circuit).'],
+chk:[['3 squares per cycle at 1 ms/div: f?','333 Hz'],['Voltmeter goes in series or parallel?','Parallel']],
+pt:[['oscilloscope','osciloscópio'],['multimeter','multímetro'],['measurement','medição'],['period','período']]};
+EXP['cir.5']={big:'A diode lets current flow one way only. A silicon diode needs about 0.7 V before it conducts. Rectifiers use diodes to turn AC into DC; a capacitor then smooths out the bumps, leaving a small ripple.',
+pic:'A diode is a one-way valve for current. The capacitor after it is like a water tank that keeps supplying between pump strokes.',
+terms:[['Vf','forward voltage drop, ≈ 0.7 V for silicon'],['half-wave','uses one diode; only every other half-cycle passes'],['bridge','four diodes; both half-cycles pass, two diodes drop 1.4 V'],['ripple ΔV','the dip in DC output between peaks']],
+steps:['Series diode + resistor: I = (V − 0.7)/R.','Peak DC out: half-wave Vp − 0.7, bridge Vp − 1.4 (Vp = Vrms × √2).','Ripple frequency: half-wave = f, bridge = 2f.','Ripple: ΔV ≈ I_load / (f_ripple × C), with I_load ≈ V_out/R_L.'],
+ex:{q:'A 12 V rms transformer feeds a bridge rectifier. Peak output?',s:['Vp = 12 × 1.414 = 16.97 V.','Bridge: two diodes conduct, drop 1.4 V.','Peak out = 16.97 − 1.4 = 15.57 V.'],a:'≈ 15.6 V'},
+oops:['Forgetting the √2 to go from rms to peak.','Subtracting only 0.7 V in a bridge (it is 1.4 V).','Using 50 Hz ripple for a bridge (it is 100 Hz).'],
+chk:[['5 V, diode, 430 Ω: current?','10 mA'],['Half-wave on 50 Hz mains: ripple frequency?','50 Hz']],
+pt:[['diode','díodo'],['rectifier','retificador'],['ripple','ondulação (ripple)'],['smoothing capacitor','condensador de filtragem']]};
+EXP['cir.6']={big:'A transistor is a valve controlled by a small signal. In a BJT, a small base current Ib controls a much bigger collector current Ic = β·Ib. Used correctly it becomes an amplifier or a switch.',
+pic:'A tap: a small twist of the handle (base) controls a big flow of water (collector current). Fully open is saturation (switch ON); fully closed is cut-off (switch OFF).',
+terms:[['Ib, Ic','base and collector currents'],['β','current gain, often 50–300'],['Vbe','≈ 0.7 V when the transistor is on'],['Vce','voltage between collector and emitter'],['gm','transconductance = Ic/25 mV'],['Av','voltage gain ≈ −gm·Rc']],
+steps:['Base loop: Ib = (Vbb − 0.7)/Rb.','Collector current: Ic = β·Ib.','Output loop: Vce = Vcc − Ic·Rc.','If Vce comes out below ~0.2 V, it is saturated (acting as a closed switch).','Small-signal: gm = Ic/0.025, gain Av = −gm·Rc.'],
+ex:{q:'Vbb = 2 V, Rb = 100 kΩ, β = 100, Vcc = 12 V, Rc = 2.2 kΩ. Find Vce.',s:['Ib = (2 − 0.7)/100 000 = 13 µA.','Ic = 100 × 13 µA = 1.3 mA.','Vce = 12 − 0.0013 × 2200 = 12 − 2.86.','Vce = 9.14 V (active region, good).'],a:'9.14 V'},
+oops:['Forgetting the 0.7 V base-emitter drop.','Not checking for saturation (negative Vce is impossible).','Forgetting the minus sign in the common-emitter gain.'],
+chk:[['Ic = 2 mA: gm?','80 mS'],['β = 150, Ib = 10 µA: Ic?','1.5 mA']],
+pt:[['transistor','transístor'],['gain','ganho'],['bias','polarização'],['saturation','saturação']]};
+EXP['cir.7']={big:'An op-amp is a very high-gain amplifier. With negative feedback (output connected back to the − input) it forces its two inputs to be equal. That one rule lets you design accurate amplifiers with just two resistors.',
+pic:'A thermostat: it keeps adjusting until the room (− input) matches the setting (+ input). The op-amp adjusts its output until both inputs match.',
+terms:[['V+, V−','non-inverting and inverting inputs'],['virtual ground','in an inverting amp, V− sits at 0 V without being connected to ground'],['Rf','feedback resistor (output to − input)'],['rails','supply voltages; the output cannot go beyond them']],
+steps:['Check for negative feedback. If yes: V+ = V−, and no current enters the inputs.','Inverting: Vout = −(Rf/Rin)·Vin.','Non-inverting: Vout = (1 + Rf/R1)·Vin.','Summing: Vout = −Rf·(V1/R1 + V2/R2).','Finally clip: Vout cannot exceed the supply rails.'],
+ex:{q:'Inverting amp, Rin = 10 kΩ, Rf = 47 kΩ, Vin = 0.5 V, rails ±12 V. Vout?',s:['Gain = −47k/10k = −4.7.','Vout = −4.7 × 0.5 = −2.35 V.','|−2.35| < 12 V, so no clipping.','Vout = −2.35 V.'],a:'−2.35 V'},
+oops:['Forgetting the minus sign for the inverting amp.','Forgetting the “1 +” in the non-inverting gain.','Ignoring the rails (output cannot be 30 V on a ±12 V supply).'],
+chk:[['Non-inverting, Rf = 9 kΩ, R1 = 1 kΩ: gain?','10'],['Inverting input voltage with feedback?','0 V (virtual ground)']],
+pt:[['operational amplifier','amplificador operacional'],['feedback','realimentação'],['inverting','inversor'],['supply rail','tensão de alimentação']]};
+/* ===== ELEC1201 Physics of Electronic Devices ===== */
+EXP['phy.0']={big:'Every material resists current to some degree. Resistivity ρ is a property of the material itself; resistance R depends on the material and on the shape of the piece: longer means more resistance, thicker means less.',
+pic:'A crowd walking through a corridor: a longer corridor slows them more; a wider corridor lets more through.',
+terms:[['ρ','resistivity, in Ω·m (copper 1.68×10⁻⁸)'],['σ','conductivity = 1/ρ, in S/m'],['L','length, in metres'],['A','cross-section area, in m²; for a round wire A = π(d/2)²']],
+steps:['Convert diameter to metres (1 mm = 0.001 m).','Area A = π × (d/2)².','R = ρ × L / A.','Conductivity σ = 1/ρ.'],
+ex:{q:'10 m of copper wire, 1 mm diameter. Resistance?',s:['d = 0.001 m, so radius = 0.0005 m.','A = π × 0.0005² = 7.85×10⁻⁷ m².','R = 1.68×10⁻⁸ × 10 / 7.85×10⁻⁷.','R = 0.214 Ω.'],a:'0.214 Ω'},
+oops:['Using diameter instead of radius in the area.','Leaving mm² instead of converting to m² (×10⁻⁶).','Thinking a thicker wire has more resistance.'],
+chk:[['Double the length: R becomes?','2×'],['Double the diameter: R becomes?','¼×']],
+pt:[['resistivity','resistividade'],['conductivity','condutividade'],['cross-section','secção transversal'],['insulator','isolador']]};
+EXP['phy.1']={big:'Charges create electric fields; a field pushes on other charges. Between two parallel plates the field is uniform: E = V/d. Those plates form a capacitor, which stores charge Q = CV.',
+pic:'A field is like a slope: a charge “rolls downhill” from high to low voltage. The steeper the slope (bigger V, smaller gap), the stronger the push.',
+terms:[['E','electric field, in V/m'],['d','gap between plates, in m'],['ε₀','8.85×10⁻¹² F/m (vacuum permittivity)'],['εr','relative permittivity of the material between plates'],['q','electron charge, 1.6×10⁻¹⁹ C']],
+steps:['Field between plates: E = V/d.','Force on a charge: F = qE.','Capacitance: C = ε₀·εr·A/d (A in m², d in m).','Charge: Q = CV. Energy: ½CV².'],
+ex:{q:'Plates 10 cm² in area, 1 mm apart, air. Capacitance?',s:['A = 10 cm² = 10×10⁻⁴ = 0.001 m².','d = 0.001 m, εr = 1.','C = 8.85×10⁻¹² × 1 × 0.001 / 0.001.','C = 8.85 pF.'],a:'8.85 pF'},
+oops:['Forgetting 1 cm² = 10⁻⁴ m².','Leaving d in mm.','Thinking a dielectric lowers capacitance (it raises it by εr).'],
+chk:[['100 V across 2 mm: E?','50 kV/m'],['C = 10 µF, V = 5 V: Q?','50 µC']],
+pt:[['electric field','campo elétrico'],['charge','carga'],['permittivity','permitividade'],['plates','placas']]};
+EXP['phy.2']={big:'Current creates a magnetic field. A coil (solenoid) concentrates it. When the magnetic flux through a coil changes, a voltage is induced: that is Faraday’s law, and it is how transformers, generators and inductors work.',
+pic:'Pushing a magnet into a coil makes the meter needle kick; stop moving and the needle returns to zero. Only change makes voltage.',
+terms:[['B','magnetic flux density, in tesla (T)'],['μ₀','4π×10⁻⁷ H/m'],['N','number of turns'],['Φ','flux = B × A, in webers (Wb)'],['emf','induced voltage']],
+steps:['Long wire: B = μ₀I/(2πr).','Solenoid: B = μ₀·μr·N·I/l.','Flux: Φ = B·A.','Faraday: emf = N × ΔΦ/Δt.','Force on a wire: F = B·I·L.'],
+ex:{q:'A 200-turn coil’s flux changes by 2 mWb in 20 ms. Induced emf?',s:['ΔΦ/Δt = 0.002 / 0.020 = 0.1 Wb/s.','emf = 200 × 0.1.','emf = 20 V.'],a:'20 V'},
+oops:['Forgetting to multiply by N turns.','Using length in cm instead of m.','Thinking a steady field induces voltage.'],
+chk:[['B 5 cm from a wire with 10 A?','40 µT'],['F on 0.2 m wire, 2 A, 0.5 T?','0.2 N']],
+pt:[['magnetic field','campo magnético'],['flux','fluxo'],['coil','bobina'],['induction','indução']]};
+EXP['phy.3']={big:'A transformer has two coils on one iron core. AC in the first coil makes a changing flux that induces voltage in the second. The ratio of turns sets the ratio of voltages. Motors and generators use the same physics with movement.',
+pic:'Gears: a small gear driving a big one trades speed for force. A transformer trades voltage for current: step voltage down and current goes up by the same ratio.',
+terms:[['Np, Ns','primary and secondary turns'],['Vp, Vs','primary and secondary voltages'],['Ip, Is','primary and secondary currents'],['ideal','no losses: power in = power out']],
+steps:['Voltage: Vs = Vp × Ns/Np.','Secondary current from the load: Is = Vs/RL.','Primary current: Ip = Is × Ns/Np.','Reflected load seen at the primary: (Np/Ns)² × RL.','Generator: emf = B·L·v. Motor force: F = N·B·I·L.'],
+ex:{q:'230 V to 12 V transformer, 12 Ω load. Primary current?',s:['Is = 12/12 = 1 A.','Power = 12 × 1 = 12 W.','Ip = 12 W / 230 V.','Ip = 52 mA.'],a:'52 mA'},
+oops:['Thinking a transformer works on DC.','Getting the current ratio upside-down (current goes the opposite way to voltage).','Forgetting to square the ratio for reflected load.'],
+chk:[['500:50 turns on 230 V: Vs?','23 V'],['10:1 transformer, 8 Ω speaker: reflected R?','800 Ω']],
+pt:[['transformer','transformador'],['turns','espiras'],['motor','motor'],['generator','gerador']]};
+EXP['phy.4']={big:'Semiconductors like silicon are in between conductors and insulators. Electrons must jump a band gap to conduct. Adding tiny amounts of other atoms (doping) gives many extra electrons (n-type) or holes (p-type), which controls conductivity precisely.',
+pic:'A car park with two floors: the lower floor (valence band) is full, the upper (conduction band) is empty. Cars can only move on a floor with space. Doping adds cars upstairs (n-type) or empty spaces downstairs (p-type, “holes”).',
+terms:[['Eg','band gap energy in eV (Si 1.12 eV)'],['n, p','electron and hole concentrations, per cm³'],['nᵢ','intrinsic concentration, 10¹⁰ cm⁻³ for Si'],['N_D, N_A','donor and acceptor doping'],['μ','mobility: how easily a carrier moves']],
+steps:['Majority carriers ≈ doping: n-type n ≈ N_D; p-type p ≈ N_A.','Minority carriers from n·p = nᵢ².','Conductivity σ = q(n·μn + p·μp).','Resistivity ρ = 1/σ.','Light absorbed if photon energy ≥ Eg: λ(nm) ≈ 1240/Eg(eV).'],
+ex:{q:'Si doped with N_D = 10¹⁶ cm⁻³. Hole density?',s:['n ≈ 10¹⁶.','p = nᵢ²/n = (10¹⁰)²/10¹⁶.','= 10²⁰/10¹⁶.','p = 10⁴ cm⁻³.'],a:'10⁴ cm⁻³'},
+oops:['Thinking more doping means more minority carriers (it means fewer).','Mixing m and cm units in σ.','Choosing boron for n-type (boron gives p-type).'],
+chk:[['Donor for n-type silicon?','Phosphorus'],['Band gap 1.42 eV: cut-off λ?','≈ 873 nm']],
+pt:[['semiconductor','semicondutor'],['band gap','banda proibida'],['doping','dopagem'],['hole','lacuna']]};
+EXP['phy.5']={big:'Join p-type and n-type silicon and you get a pn junction: a diode. At the boundary a depletion region forms with a built-in voltage. Forward bias shrinks it and current grows exponentially; reverse bias blocks.',
+pic:'A small dam: push from one side hard enough (about 0.7 V) and water rushes over; push from the other side and it stays blocked.',
+terms:[['Iₛ','saturation current, tiny (e.g. 10⁻¹⁴ A)'],['V_T','thermal voltage ≈ 25.9 mV at room temperature'],['n','ideality factor (1 to 2)'],['V_bi','built-in voltage of the junction'],['Schottky','metal–semiconductor diode, lower drop']],
+steps:['Diode equation: I = Iₛ(e^(V/nV_T) − 1).','For a current, invert: V = nV_T·ln(I/Iₛ).','Every +60 mV (n = 1) multiplies I by about 10.','Built-in voltage: V_bi = V_T·ln(N_A·N_D/nᵢ²).'],
+ex:{q:'Iₛ = 10⁻¹⁴ A. What V gives 1 mA?',s:['V = 0.0259 × ln(10⁻³ / 10⁻¹⁴).','= 0.0259 × ln(10¹¹).','ln(10¹¹) = 25.3.','V = 0.655 V.'],a:'0.655 V'},
+oops:['Using log₁₀ instead of ln.','Forgetting V_T is in volts (0.0259, not 25.9).','Thinking reverse current is zero (it is tiny, not zero).'],
+chk:[['+120 mV: current factor?','≈ 100×'],['Lower forward drop: Schottky or pn?','Schottky']],
+pt:[['junction','junção'],['depletion region','região de depleção'],['forward bias','polarização direta'],['reverse bias','polarização inversa']]};
+EXP['phy.6']={big:'Signals travel as electromagnetic waves. At high frequency the wavelength becomes short, comparable to the size of your circuit, and wires start acting as antennas and transmission lines. Currents also crowd at the surface of conductors (skin effect).',
+pic:'Ripples on a pond: if your boat is much smaller than the ripples, it just bobs; if it is as long as the ripples, it rocks and twists. A circuit as big as the wavelength “rocks”.',
+terms:[['λ','wavelength = c/f, in metres'],['c','3×10⁸ m/s'],['εr','permittivity of cable insulation; slows the wave'],['δ','skin depth: how deep the current flows'],['λ/4','length of a quarter-wave antenna']],
+steps:['λ = c/f in air.','In a cable: λ = c/(f·√εr).','Quarter-wave antenna = λ/4.','If the circuit is longer than about λ/10, treat wires as transmission lines.','Skin depth δ = √(ρ/(π f μ₀)).'],
+ex:{q:'Quarter-wave antenna for 433 MHz?',s:['λ = 3×10⁸ / 433×10⁶ = 0.693 m.','λ/4 = 0.173 m.','About 17.3 cm.'],a:'≈ 17.3 cm'},
+oops:['Forgetting MHz = 10⁶ Hz.','Using the free-space λ inside a cable.','Thinking polarisation follows the magnetic field (it follows the E-field).'],
+chk:[['λ at 100 MHz?','3 m'],['Higher f: skin depth bigger or smaller?','Smaller']],
+pt:[['wavelength','comprimento de onda'],['antenna','antena'],['skin effect','efeito pelicular'],['polarisation','polarização']]};
+/* ===== ELEC1620 Digital Electronics & Microcontrollers ===== */
+EXP['dig.0']={big:'Digital circuits work with only two values: 0 (low, off) and 1 (high, on). Logic gates take 0s and 1s in and give a 0 or 1 out, following a fixed rule. Every computer is built from millions of these gates.',
+pic:'Two light switches and a lamp. AND: the lamp lights only if both switches are on (switches in series). OR: it lights if either is on (switches in parallel).',
+terms:[['AND','1 only if all inputs are 1'],['OR','1 if at least one input is 1'],['NOT','flips the input'],['NAND / NOR','AND / OR followed by NOT'],['XOR','1 if the inputs are different'],['truth table','a list of every input combination and its output']],
+steps:['Write down the inputs.','Apply the gate’s rule (see the list above).','For NAND or NOR, work out AND or OR first, then flip the answer.','For gate chains, work from the inputs towards the output, one gate at a time.'],
+ex:{q:'A = 1, B = 0. Find the outputs of AND, OR, NAND and XOR.',s:['AND: both 1? No → 0.','OR: at least one 1? Yes → 1.','NAND: flip AND → 1.','XOR: different? Yes → 1.'],a:'AND 0, OR 1, NAND 1, XOR 1'},
+oops:['Confusing OR and XOR when both inputs are 1 (OR → 1, XOR → 0).','Forgetting the bubble (circle) on a symbol means NOT.','Missing rows in a truth table (n inputs need 2ⁿ rows).'],
+chk:[['NOR with A = 0, B = 0?','1'],['Rows for 3 inputs?','8']],
+pt:[['logic gate','porta lógica'],['truth table','tabela de verdade'],['input','entrada'],['output','saída']]};
+EXP['dig.1']={big:'Boolean algebra is the maths of 0 and 1. It lets you simplify a logic expression, so you need fewer gates. Karnaugh maps (K-maps) are a picture method for the same job.',
+pic:'Tidying a long sentence: “I will go if it is sunny, or if it is sunny and warm” simplifies to “I will go if it is sunny”. That is the law A + A·B = A.',
+terms:[['·','AND (like multiply)'],['+','OR (like add)'],['A̅','NOT A'],['minterm','one row where the output is 1'],['K-map','grid of the truth table arranged so neighbours differ by one bit']],
+steps:['To evaluate: put in the 0s and 1s and work out brackets and NOTs first, then AND, then OR.','To simplify, use: A + A·B = A, A + A̅·B = A + B, A·A̅ = 0, A + 1 = 1.','De Morgan: break the bar and swap the operator: (A·B)̅ = A̅ + B̅.','K-map: put 1s in the grid, circle groups of 1, 2, 4 or 8 neighbouring 1s, and write one term per group.'],
+ex:{q:'Simplify A + A̅·B.',s:['This matches the law A + A̅·B = A + B.','Check with a table: A = 0, B = 1 → 0 + 1·1 = 1, and A + B = 1 ✓.','A = 1, B = 0 → 1 + 0 = 1, and A + B = 1 ✓.','Answer: A + B.'],a:'A + B'},
+oops:['Doing OR before AND (AND comes first, like × before +).','Breaking a De Morgan bar but not changing · to + (or + to ·).','In a K-map, grouping 1s diagonally (groups must be side by side).'],
+chk:[['(A + B)̅ by De Morgan?','A̅·B̅'],['A·(A + B)?','A']],
+pt:[['Boolean algebra','álgebra de Boole'],['simplify','simplificar'],['Karnaugh map','mapa de Karnaugh'],['expression','expressão']]};
+EXP['dig.2']={big:'Computers store numbers in binary (base 2). Hexadecimal (base 16) is a short way to write binary. Negative numbers use two’s complement, and adding can overflow if the answer does not fit.',
+pic:'An odometer that only has digits 0 and 1. Each column is worth double the one to its right: 1, 2, 4, 8, 16, 32, 64, 128.',
+terms:[['bit','one binary digit (0 or 1)'],['byte','8 bits'],['0x','hexadecimal prefix; digits 0–9 then A–F (A = 10 … F = 15)'],['two’s complement','negative numbers: invert all bits and add 1'],['overflow','the result is too big for the number of bits']],
+steps:['Binary → decimal: add the place values where there is a 1.','Decimal → hex: divide by 16; the quotient is the first digit, the remainder the second.','Hex → binary: each hex digit becomes 4 bits.','8-bit two’s complement: if the first bit is 1, value = unsigned − 256.','Overflow (signed): two positives give a negative, or two negatives give a positive.'],
+ex:{q:'Convert 1011 0110 to decimal and hex.',s:['Place values with a 1: 128 + 32 + 16 + 4 + 2.','= 182.','Split into nibbles: 1011 = B, 0110 = 6.','Hex = 0xB6.'],a:'182 = 0xB6'},
+oops:['Reading place values from the left starting at 1 (start from the right).','Forgetting A–F in hex (0xC is 12).','Calling 11111111 “255” in signed 8-bit (it is −1).'],
+chk:[['0x3F in decimal?','63'],['Bits for 100 values?','7']],
+pt:[['binary','binário'],['hexadecimal','hexadecimal'],['two’s complement','complemento para dois'],['overflow','transbordo (overflow)']]};
+EXP['dig.3']={big:'Sequential circuits have memory: their output depends on the past, not just the present inputs. A flip-flop stores one bit and changes only on a clock edge. Chains of flip-flops make registers and counters.',
+pic:'A turnstile that only turns when the clock “ticks”. Between ticks it holds its position, whatever you do.',
+terms:[['clock','a square wave that tells flip-flops when to update'],['D flip-flop','copies D to Q on the clock edge'],['counter','flip-flops that step through 0, 1, 2, …'],['mod-N','counts 0 to N−1 then repeats'],['ALU','arithmetic logic unit: adds, subtracts, ANDs etc.']],
+steps:['An n-bit counter goes from 0 to 2ⁿ − 1.','Flip-flops needed for mod-N: the smallest n with 2ⁿ ≥ N.','Each stage of a ripple counter halves the frequency: f_out = f_clk/2ⁿ.','For a D flip-flop, Q becomes D only at the clock edge.'],
+ex:{q:'How many flip-flops for a counter that counts 0 to 9 (mod-10)?',s:['2³ = 8 is too small.','2⁴ = 16 is big enough.','So 4 flip-flops.'],a:'4'},
+oops:['Saying a 4-bit counter reaches 16 (it reaches 15).','Thinking a flip-flop changes as soon as D changes (only on the edge).','Setting S = R = 1 on an SR latch (not allowed).'],
+chk:[['8 MHz through 3 stages?','1 MHz'],['Max count of 6 bits?','63']],
+pt:[['flip-flop','flip-flop / báscula'],['clock','relógio'],['counter','contador'],['register','registo']]};
+EXP['dig.4']={big:'A microcontroller (MCU) is a small computer on one chip: processor, memory and peripherals like timers, PWM outputs, ADCs and serial ports. You program it to read sensors and drive outputs.',
+pic:'PWM is like flicking a light switch on and off very fast. If it is on 25% of the time, the room looks 25% bright.',
+terms:[['f_clk','clock frequency of the MCU'],['prescaler','divides the clock before the timer counts'],['PWM duty','percent of each period that the output is high'],['ADC','analogue-to-digital converter'],['LSB','smallest voltage step the ADC can see'],['baud','bits per second on a serial line']],
+steps:['Timer period = prescaler × (top + 1) / f_clk.','PWM average voltage = duty × supply.','ADC LSB = V_ref / 2ⁿ.','UART bytes per second = baud / 10 (start + 8 data + stop bits).','Never drive motors from a pin: use a transistor or driver.'],
+ex:{q:'16 MHz clock, prescaler 64, timer counts 0–249. Overflow period?',s:['Ticks per overflow = 249 + 1 = 250.','Time per tick = 64 / 16 000 000 = 4 µs.','Period = 250 × 4 µs.','= 1 ms.'],a:'1 ms'},
+oops:['Forgetting the +1 (counting 0 to 249 is 250 steps).','Using 2ⁿ − 1 vs 2ⁿ inconsistently: follow your lecturer’s convention.','Thinking PWM really outputs a lower voltage (it switches fully on and off).'],
+chk:[['5 V PWM at 40%: average?','2 V'],['10-bit ADC, 3.3 V: LSB?','≈ 3.2 mV']],
+pt:[['microcontroller','microcontrolador'],['timer','temporizador'],['duty cycle','ciclo de trabalho'],['converter','conversor']]};
+EXP['dig.5']={big:'Embedded C++ programs control hardware. You need variables, operators, if statements, loops and functions, plus bit operations to switch individual pins or register bits.',
+pic:'A register is a row of 8 light switches. Bit operations let you flip one switch without touching the others.',
+terms:[['&','AND each bit (keeps bits where the mask is 1)'],['|','OR each bit (sets bits)'],['^','XOR each bit (toggles bits)'],['<< / >>','shift bits left (×2) or right (÷2)'],['/ and %','integer division and remainder']],
+steps:['Write numbers in binary to see bit operations clearly.','Set bit n: reg |= (1 << n).','Clear bit n: reg &= ~(1 << n).','Toggle bit n: reg ^= (1 << n).','Trace a loop with a table: one row per pass, one column per variable.'],
+ex:{q:'x = 182 (1011 0110). What is x & 0x0F?',s:['0x0F = 0000 1111 keeps only the low 4 bits.','Low 4 bits of x are 0110.','0110 = 6.'],a:'6'},
+oops:['Using & when you mean && (bitwise vs logical).','Expecting 7/2 = 3.5 with integers (it is 3).','Off-by-one loops: i <= n runs one more time than i < n.'],
+chk:[['17 % 5?','2'],['1 << 3?','8']],
+pt:[['variable','variável'],['loop','ciclo'],['function','função'],['bitwise operation','operação bit a bit']]};
+/* ===== ELEC1401 Communication Systems ===== */
+EXP['com.0']={big:'The Internet moves data in packets through layers. Each layer has one job: the application makes the message, the transport layer (TCP or UDP) delivers it between programs, the network layer (IP) routes it, and the lower layers send bits over the wire.',
+pic:'Posting a letter: you write it (application), put it in an envelope with a tracking number (transport), the post office routes it by address (network), and vans and roads carry it (link and physical).',
+terms:[['packet','a chunk of data with a header'],['TCP','reliable, ordered delivery'],['UDP','fast, no guarantees'],['transmission delay','time to push all bits onto the link = bits/rate'],['propagation delay','time to travel the distance = distance/speed']],
+steps:['Convert bytes to bits (×8).','Transmission delay = bits / link rate.','Propagation delay = distance / (2×10⁸ m/s).','Store-and-forward over N links: N × transmission delay (plus propagation).'],
+ex:{q:'1500-byte packet on a 10 Mb/s link. Transmission delay?',s:['Bits = 1500 × 8 = 12 000.','Delay = 12 000 / 10 000 000.','= 0.0012 s = 1.2 ms.'],a:'1.2 ms'},
+oops:['Forgetting ×8 for bytes to bits.','Mixing transmission and propagation delay.','Putting IP in the transport layer (it is network).'],
+chk:[['Layer of HTTP?','Application'],['1000 km propagation?','5 ms']],
+pt:[['network','rede'],['packet','pacote'],['protocol','protocolo'],['delay','atraso']]};
+EXP['com.1']={big:'Signals are described by amplitude (size), frequency (how often it repeats) and phase (where it starts). Any repeating signal, like a square wave, can be built by adding sine waves at multiples of a base frequency, called harmonics.',
+pic:'A choir: one singer is a pure sine; add more voices at higher notes and you can build any sound shape.',
+terms:[['A','amplitude'],['f','frequency, Hz'],['T','period = 1/f'],['ω','angular frequency = 2πf, rad/s'],['φ','phase, degrees or radians'],['harmonic','a sine at n × f']],
+steps:['Period T = 1/f.','ω = 2πf.','Phase as time: Δt = (φ/360°) × T.','Square wave: odd harmonics only (f, 3f, 5f …) with amplitudes 1, 1/3, 1/5 ….'],
+ex:{q:'A 1 kHz signal is shifted 90°. What time delay is that?',s:['T = 1/1000 = 1 ms.','90° is a quarter of 360°.','Δt = ¼ × 1 ms = 0.25 ms = 250 µs.'],a:'250 µs'},
+oops:['Using degrees inside sin() when the calculator is in radians.','Including even harmonics for a square wave.','Confusing f and ω.'],
+chk:[['f = 50 Hz: T?','20 ms'],['5th harmonic of 2 kHz?','10 kHz']],
+pt:[['amplitude','amplitude'],['frequency','frequência'],['phase','fase'],['harmonic','harmónico']]};
+EXP['com.2']={big:'Filters let some frequencies through and block others. A simple RC low-pass passes slow signals and blocks fast ones; a high-pass does the opposite. The cut-off frequency is where the output drops to 70.7% (−3 dB).',
+pic:'A sieve for frequencies: a low-pass lets the “big slow” parts through and catches the “small fast” noise.',
+terms:[['f_c','cut-off = 1/(2πRC)'],['|H|','gain: output amplitude ÷ input amplitude'],['dB','20·log₁₀|H|'],['bandwidth','range of frequencies passed']],
+steps:['f_c = 1/(2πRC).','Low-pass gain: |H| = 1/√(1 + (f/f_c)²).','High-pass gain: |H| = (f/f_c)/√(1 + (f/f_c)²).','Convert to dB: 20·log₁₀|H|.','Band-pass bandwidth = f_high − f_low.'],
+ex:{q:'R = 1 kΩ, C = 100 nF. Cut-off?',s:['RC = 1000 × 100×10⁻⁹ = 10⁻⁴ s.','2πRC = 6.283×10⁻⁴.','f_c = 1/6.283×10⁻⁴ = 1592 Hz.'],a:'≈ 1.59 kHz'},
+oops:['Forgetting 2π.','Using 10·log for voltage gain (use 20·log).','Swapping low- and high-pass (look where the capacitor sits).'],
+chk:[['Low-pass gain at f = f_c?','0.707 (−3 dB)'],['10 × f_c on low-pass: dB?','≈ −20 dB']],
+pt:[['filter','filtro'],['low-pass','passa-baixo'],['cut-off frequency','frequência de corte'],['bandwidth','largura de banda']]};
+EXP['com.3']={big:'To make a signal digital you sample it (measure it at regular times) and quantise it (round to the nearest level). Sample at more than twice the highest frequency or you get aliasing. More bits mean smaller rounding error.',
+pic:'A film camera shooting a spinning wheel: too few frames per second and the wheel seems to spin backwards. That is aliasing.',
+terms:[['fₛ','sampling rate, samples per second'],['Nyquist rate','2 × f_max'],['n','ADC bits; 2ⁿ levels'],['step','range / 2ⁿ'],['SQNR','signal-to-quantisation-noise ratio ≈ 6.02n + 1.76 dB']],
+steps:['Minimum sampling rate: fₛ > 2·f_max.','Alias of a tone f: |f − k·fₛ| for the nearest whole k.','Step size = full range / 2ⁿ.','Bit rate = fₛ × n (per channel).','SQNR ≈ 6.02n + 1.76 dB.'],
+ex:{q:'Audio up to 20 kHz, 16-bit. Minimum sampling rate and bit rate at 44.1 kHz?',s:['Nyquist: 2 × 20 kHz = 40 kHz minimum.','44.1 kHz is above that ✓.','Bit rate = 44 100 × 16 = 705 600 b/s.','≈ 706 kb/s per channel.'],a:'40 kHz min; 706 kb/s'},
+oops:['Sampling at exactly 2f (you need more than 2f).','Forgetting bits per sample in the bit rate.','Thinking more bits removes aliasing (only a faster rate or a filter does).'],
+chk:[['8-bit ADC levels?','256'],['7 kHz sampled at 10 kHz: appears as?','3 kHz']],
+pt:[['sampling','amostragem'],['quantisation','quantização'],['aliasing','sobreposição espectral (aliasing)'],['converter','conversor']]};
+EXP['com.4']={big:'Modulation puts data onto a carrier wave. Digital schemes change the carrier’s phase (PSK) or amplitude and phase (QAM). Each change is a symbol; one symbol can carry several bits.',
+pic:'Flag signals: with 2 flag positions each wave sends 1 bit; with 4 positions each wave sends 2 bits. More positions send more, but are easier to misread.',
+terms:[['M','number of symbols (constellation points)'],['k','bits per symbol = log₂M'],['BPSK','2 phases, 1 bit/symbol'],['QPSK','4 phases, 2 bits/symbol'],['baud','symbols per second']],
+steps:['Bits per symbol k = log₂M.','Symbol rate = bit rate / k.','Bit rate = symbol rate × k.','More points → more bits per symbol, but they are closer together, so noise causes more errors.'],
+ex:{q:'10 kb/s using QPSK. Symbol rate?',s:['QPSK: M = 4, so k = log₂4 = 2.','Symbol rate = 10 000 / 2.','= 5000 symbols/s = 5 kBd.'],a:'5 kBd'},
+oops:['Using M instead of log₂M.','Mixing up bit rate and baud.','Thinking BPSK changes frequency (it changes phase).'],
+chk:[['16-QAM bits/symbol?','4'],['2 MBd with 64 points: bit rate?','12 Mb/s']],
+pt:[['modulation','modulação'],['carrier','portadora'],['symbol','símbolo'],['constellation','constelação']]};
+EXP['com.5']={big:'Noise flips bits. Error detection (parity) spots some mistakes; error correction (like a repetition code) can fix them, at the cost of sending extra bits. Compression does the opposite: it removes waste to send fewer bits.',
+pic:'Saying an important number three times on a bad phone line. If the listener hears 7, 7, 1, they go with 7 (majority vote).',
+terms:[['parity bit','extra bit making the count of 1s even (or odd)'],['repetition code','send each bit n times, decode by majority'],['code rate','data bits ÷ total bits sent'],['Hamming distance','number of positions where two codewords differ'],['compression ratio','original size ÷ compressed size']],
+steps:['Even parity: count the 1s; add 1 if the count is odd, else 0.','Repetition decode: majority of the copies.','Rep-3 error probability: 3p²(1−p) + p³.','Code rate = k/n.','Hamming distance: compare bit by bit and count differences.'],
+ex:{q:'Even parity bit for 1011001?',s:['Count the 1s: 1, 0, 1, 1, 0, 0, 1 → four 1s.','Four is already even.','Parity bit = 0.'],a:'0'},
+oops:['Adding a 1 when the count is already even.','Thinking parity can fix an error (it only detects one).','Code rate upside down (it is less than 1).'],
+chk:[['Rep-3 receives 101: decoded?','1'],['Distance between 1100 and 1010?','2']],
+pt:[['error correction','correção de erros'],['parity','paridade'],['compression','compressão'],['redundancy','redundância']]};
+/* ===== ELEC1703 Algorithms & Numerical Maths ===== */
+EXP['num.0']={big:'An algorithm is a step-by-step recipe. In MATLAB you build it with variables, arrays, if statements, for loops and functions. Remember: MATLAB counts arrays from 1, not 0.',
+pic:'A recipe card: ingredients (variables), repeated steps like “stir 5 times” (loops), and decisions like “if too thick, add water” (if statements).',
+terms:[['a:b:c','numbers from a to c in steps of b'],['x(k)','the kth element (first is k = 1)'],['.* and .^','element-by-element multiply and power'],['numel','number of elements'],['for … end','a loop']],
+steps:['Write down the variables and their starting values.','Make a table: one row per loop pass.','Update the values exactly as the code says, in order.','For a:b:c, count: (c − a)/b + 1 elements.','For logical indexing x(x > k), keep only elements that pass the test.'],
+ex:{q:'s = 0; for k = 1:4, s = s + k^2; end. What is s?',s:['k = 1: s = 0 + 1 = 1.','k = 2: s = 1 + 4 = 5.','k = 3: s = 5 + 9 = 14.','k = 4: s = 14 + 16 = 30.'],a:'30'},
+oops:['Starting the index at 0.','Using ^ instead of .^ on a vector.','Forgetting that the loop variable takes the last value too (1:4 includes 4).'],
+chk:[['numel(2:2:10)?','5'],['x = [5 6 7]; x(2)?','6']],
+pt:[['algorithm','algoritmo'],['array','vetor / matriz'],['loop','ciclo'],['index','índice']]};
+EXP['num.1']={big:'A Taylor series approximates a function with a few polynomial terms. Stopping early leaves a truncation error, roughly the size of the first term you left out. We measure accuracy with absolute and relative error.',
+pic:'Drawing a curve with straight rulers and gentle bends: near the starting point a few pieces are enough; far away you need many.',
+terms:[['truncation error','error from stopping a series early'],['absolute error','|true − approx|'],['relative error','absolute error ÷ |true| (often in %)'],['n!','factorial']],
+steps:['Write the series (e.g. eˣ = 1 + x + x²/2! + x³/3! + …).','Add the terms you are asked for.','Estimate the error with the next term.','Absolute error = |true − approx|; relative = that ÷ |true|.'],
+ex:{q:'Estimate e^0.2 with 3 terms. Error?',s:['1 + 0.2 + 0.2²/2 = 1 + 0.2 + 0.02 = 1.22.','True e^0.2 = 1.2214.','Absolute error = 0.0014.','Next term 0.2³/6 = 0.0013 (a good estimate).'],a:'1.22, error ≈ 0.0014'},
+oops:['Forgetting the factorial in the denominator.','Dividing by the approximation instead of the true value for relative error.','Expecting good accuracy far from the expansion point.'],
+chk:[['3! = ?','6'],['true 2.5, approx 2.4: relative error?','4%']],
+pt:[['approximation','aproximação'],['error','erro'],['series','série'],['truncation','truncatura']]};
+EXP['num.2']={big:'Root finding means solving f(x) = 0 when algebra cannot. Bisection keeps halving an interval where the sign changes: slow but safe. Newton–Raphson uses the slope to jump towards the root: very fast near it.',
+pic:'Bisection is the “higher or lower?” guessing game. Newton is sliding down the tangent line to where it hits zero.',
+terms:[['root','x where f(x) = 0'],['bracket','interval [a, b] with f(a) and f(b) of opposite sign'],['tolerance','how close is close enough'],['f′(x)','derivative (slope)']],
+steps:['Bisection: m = (a + b)/2. If f(a)·f(m) < 0 the root is in [a, m], else in [m, b]. Repeat.','Steps needed: n ≥ log₂((b − a)/tol).','Newton: x₁ = x₀ − f(x₀)/f′(x₀). Repeat with the new x.'],
+ex:{q:'One Newton step for f(x) = x² − 2 from x₀ = 1.',s:['f(1) = 1 − 2 = −1.','f′(x) = 2x, so f′(1) = 2.','x₁ = 1 − (−1)/2 = 1 + 0.5.','x₁ = 1.5 (true root √2 = 1.414).'],a:'1.5'},
+oops:['Sign error in Newton (it is minus f/f′).','Starting bisection on an interval without a sign change.','Using Newton where f′ ≈ 0 (it jumps far away).'],
+chk:[['Bisection midpoint of [1, 3]?','2'],['Steps to shrink width 1 below 0.001?','10']],
+pt:[['root','raiz'],['bisection','bisseção'],['iteration','iteração'],['convergence','convergência']]};
+EXP['num.3']={big:'Interpolation estimates values between known data points. Curve fitting finds the best simple curve (like a straight line) through noisy data, using least squares: it makes the total squared error as small as possible.',
+pic:'Drawing a straight line through a scatter of dots so it passes as close as possible to all of them, not exactly through each one.',
+terms:[['interpolation','estimating between known points'],['least squares','choose the curve that minimises Σ(error²)'],['slope m','gradient of the best-fit line'],['overfitting','a curve so wiggly it follows the noise']],
+steps:['Linear interpolation: y = y₁ + (x − x₁)(y₂ − y₁)/(x₂ − x₁).','Best-fit slope: m = (nΣxy − ΣxΣy)/(nΣx² − (Σx)²).','Intercept: c = (Σy − mΣx)/n.','Prefer a low-degree fit unless the physics needs more.'],
+ex:{q:'Interpolate between (2, 10) and (6, 30) at x = 3.',s:['Slope = (30 − 10)/(6 − 2) = 5.','x − x₁ = 3 − 2 = 1.','y = 10 + 1 × 5.','y = 15.'],a:'15'},
+oops:['Swapping x and y in the slope.','Forcing a high-degree polynomial through noisy data.','Extrapolating far beyond the data (unreliable).'],
+chk:[['Midpoint of (0, 0) and (4, 8) at x = 2?','4'],['Degree to pass exactly through 3 points?','2']],
+pt:[['interpolation','interpolação'],['curve fitting','ajuste de curvas'],['least squares','mínimos quadrados'],['data','dados']]};
+EXP['num.4']={big:'When you cannot integrate or differentiate exactly, approximate. The trapezium rule adds up trapezoids under the curve; Simpson’s rule uses curves and is more accurate. Finite differences estimate slopes from nearby points.',
+pic:'Measuring the area of a curved field by splitting it into strips and treating each strip as a simple shape.',
+terms:[['h','strip width = (b − a)/n'],['n','number of strips (Simpson needs n even)'],['forward difference','(f(x+h) − f(x))/h'],['central difference','(f(x+h) − f(x−h))/(2h), more accurate']],
+steps:['Trapezium: (h/2)[first + 2×(middle values) + last].','Simpson: (h/3)[first + 4,2,4,2,…,4 × middles + last].','Forward difference f′ ≈ (f(x+h) − f(x))/h.','Central difference f′ ≈ (f(x+h) − f(x−h))/(2h).','Halving h: trapezium error ÷4, Simpson ÷16.'],
+ex:{q:'Trapezium rule, 2 strips, ∫₀² x² dx.',s:['h = (2 − 0)/2 = 1. Points x = 0, 1, 2 → f = 0, 1, 4.','Sum = 0 + 2×1 + 4 = 6.','Estimate = (1/2) × 6 = 3.','Exact = 8/3 ≈ 2.667 (overestimate).'],a:'3'},
+oops:['Doubling the end values in the trapezium rule (only middles are doubled).','Using Simpson with an odd number of strips.','Dividing a central difference by h instead of 2h.'],
+chk:[['Simpson weights for n = 2?','1, 4, 1 (× h/3)'],['Halve h in trapezium: error?','About ¼']],
+pt:[['numerical integration','integração numérica'],['trapezium rule','regra dos trapézios'],['Simpson’s rule','regra de Simpson'],['finite difference','diferença finita']]};
+/* ===== ELEC1801 Electronic Design Project ===== */
+EXP['des.0']={big:'The 555 timer chip makes clean pulses. In astable mode it oscillates on its own (a clock or a blinking LED). In monostable mode it gives one pulse of fixed length when triggered.',
+pic:'A capacitor fills and empties like a bucket between two marks (⅓ and ⅔ full). Each fill-and-empty is one cycle of the output.',
+terms:[['R1, R2, C','the timing parts'],['f','frequency = 1.44/((R1 + 2R2)C)'],['duty','percent of time high = (R1 + R2)/(R1 + 2R2)'],['monostable','one pulse: t = 1.1RC']],
+steps:['Astable frequency: f = 1.44/((R1 + 2R2)C).','High time = 0.693(R1 + R2)C; low time = 0.693·R2·C.','Duty = high/(high + low).','Monostable pulse: t = 1.1·R·C.'],
+ex:{q:'R1 = 10 kΩ, R2 = 47 kΩ, C = 1 µF. Frequency?',s:['R1 + 2R2 = 10k + 94k = 104 kΩ.','× C = 104 000 × 10⁻⁶ = 0.104.','f = 1.44/0.104.','f ≈ 13.8 Hz.'],a:'≈ 13.8 Hz'},
+oops:['Using R1 + R2 instead of R1 + 2R2.','Leaving C in µF as a whole number.','Expecting exactly 50% duty from the basic circuit.'],
+chk:[['Monostable 100 kΩ, 10 µF?','1.1 s'],['Bigger C: higher or lower f?','Lower']],
+pt:[['timer','temporizador'],['pulse','impulso'],['oscillator','oscilador'],['duty cycle','ciclo de trabalho']]};
+EXP['des.1']={big:'An H-bridge is four switches around a motor. Turning on one diagonal pair drives the motor one way; the other pair reverses it. PWM on the switches controls speed.',
+pic:'An H shape: the motor is the bar in the middle. Close top-left and bottom-right and current crosses one way; close the other diagonal and it crosses back.',
+terms:[['Q1, Q3','high-side switches'],['Q2, Q4','low-side switches'],['shoot-through','both switches on one side ON: short circuit'],['flyback diode','gives motor current a safe path when switches turn off']],
+steps:['Forward: Q1 + Q4 on. Reverse: Q3 + Q2 on.','Brake: both low switches on (motor shorted).','Never Q1 + Q2 or Q3 + Q4 together.','Average motor voltage = duty × supply.','Switch losses: P = I²·R_on per conducting switch.'],
+ex:{q:'12 V bridge, 60% PWM. Average motor voltage?',s:['V_avg = 0.6 × 12.','= 7.2 V.'],a:'7.2 V'},
+oops:['Turning on both switches in one leg.','Leaving out flyback diodes.','Driving the motor straight from an MCU pin.'],
+chk:[['Which pair reverses the motor?','Q3 + Q2'],['2 A through two 0.1 Ω switches: loss?','0.8 W']],
+pt:[['H-bridge','ponte H'],['motor','motor'],['switch','interruptor'],['short circuit','curto-circuito']]};
+EXP['des.2']={big:'A datasheet tells you what a part can safely do. Stay inside the recommended operating range; never exceed absolute maximum ratings. Choose standard resistor values and check power and temperature.',
+pic:'A car’s speedometer may go to 260 km/h (absolute maximum), but you drive at the speed limit (recommended range).',
+terms:[['V_f','LED forward voltage (red ≈ 2.0 V, blue ≈ 3.1 V)'],['I_f','LED forward current (often 10–20 mA)'],['E12','standard resistor values: 1.0, 1.2, 1.5, 1.8, 2.2, 2.7, 3.3, 3.9, 4.7, 5.6, 6.8, 8.2'],['θ_JA','thermal resistance, °C per watt']],
+steps:['LED resistor: R = (V_s − V_f)/I_f.','Round up to the next E12 value.','Resistor power: P = I²R; choose a rating at least double.','Junction temperature: T_j = T_a + P·θ_JA.'],
+ex:{q:'Red LED (2.0 V) at 15 mA from 5 V. Resistor?',s:['R = (5 − 2.0)/0.015 = 200 Ω.','Next E12 up: 220 Ω.','Actual I = 3/220 = 13.6 mA ✓.','Power = 0.0136² × 220 = 41 mW (a ¼ W part is fine).'],a:'220 Ω'},
+oops:['Forgetting to subtract the LED voltage.','Rounding the resistor down (current goes too high).','Designing at the absolute maximum rating.'],
+chk:[['12 V, white LED 3.2 V, 20 mA: R?','440 Ω → 470 Ω'],['P = 1 W, θ_JA = 50, T_a = 25 °C: T_j?','75 °C']],
+pt:[['datasheet','folha de dados'],['rating','valor nominal'],['resistor','resistência'],['temperature','temperatura']]};
+EXP['des.3']={big:'Logic ICs package common functions. A decoder turns a binary code into one active output; an encoder does the reverse. A BCD-to-7-segment decoder lights the right segments to show a digit.',
+pic:'A hotel lift panel: press floor 3 (binary 011) and exactly one lamp, the one for floor 3, lights up. That is a decoder.',
+terms:[['n-to-2ⁿ decoder','n inputs, 2ⁿ outputs, one active'],['priority encoder','outputs the code of the highest active input'],['BCD','binary-coded decimal: 4 bits per digit 0–9'],['segments a–g','the seven bars of a display']],
+steps:['Decoder: convert the input to decimal → that output number is active.','Priority encoder: find the highest active input → output its number in binary.','BCD: write each decimal digit as 4 bits (weights 8 4 2 1).','Check if outputs are active-low (bar over the name).'],
+ex:{q:'A 3-to-8 decoder gets 101. Which output is active?',s:['101 in decimal = 4 + 0 + 1 = 5.','So output Y5 is active.'],a:'Y5'},
+oops:['Reading the input bits in the wrong order.','Forgetting active-low outputs are 0 when active.','Using BCD codes above 1001 (they are not valid digits).'],
+chk:[['BCD for 7?','0111'],['Segments lit for 1?','2 (b and c)']],
+pt:[['decoder','descodificador'],['encoder','codificador'],['display','mostrador (display)'],['digit','dígito']]};
+EXP['des.4']={big:'Good design starts at system level: agree what it must do, draw a block diagram, design and test each block, then join them. A power budget tells you how long a battery lasts. Present results clearly against the requirements.',
+pic:'Building a house: plans first (requirements), then rooms (blocks), then connect water and power (interfaces), and inspect each room before moving in.',
+terms:[['requirement','what the product must do, measurably'],['block diagram','boxes for functions, arrows for signals or power'],['average current','Σ(current × fraction of time on)'],['battery life','capacity (mAh) ÷ average current (mA)']],
+steps:['List requirements; draw blocks with clear interfaces.','Power budget: average current = sum of each load × its on-time fraction.','Battery life (hours) = mAh / mA.','Linear regulator heat: (V_in − V_out) × I.','Test each block alone, then integrate.'],
+ex:{q:'2000 mAh battery; MCU 15 mA always on; motor 600 mA on 30% of the time. Battery life?',s:['Motor average = 600 × 0.30 = 180 mA.','Total = 15 + 180 = 195 mA.','Life = 2000 / 195.','≈ 10.3 hours.'],a:'≈ 10 h'},
+oops:['Using peak instead of average motor current.','Building everything at once and testing at the end.','Ignoring regulator heat.'],
+chk:[['1000 mAh at 50 mA?','20 h'],['9 V → 5 V at 0.5 A: regulator loss?','2 W']],
+pt:[['requirements','requisitos'],['block diagram','diagrama de blocos'],['battery','bateria'],['presentation','apresentação']]};
 /* ---------- plan & deadlines ---------- */
 const WCOL=new Proxy({},{get:()=>'var(--ink)'});
 const PLAN=[['mat','2026-12-21','2027-01-10'],['cir','2027-01-11','2027-01-31'],['phy','2027-02-01','2027-02-21'],['dig','2027-02-22','2027-03-07'],['com','2027-03-08','2027-03-21'],['num','2027-03-22','2027-03-31'],['des','2027-04-01','2027-04-11']];
@@ -1044,9 +1409,17 @@ function lvlV(app){const l=LVL(),w=WL();
  else if(S.tab=='notes'){b.innerHTML=notesHTML()}
  else{b.innerHTML='<div id=qa></div>';if(!S.run||S.run.kind!='lvl'||S.run.w!=S.w||S.run.lv!=S.lv)newRun('lvl');renderQ()}}
 
+function expHTML(x){if(!x)return '';return `<div class=xp1><h3>The big idea</h3><p>${x.big}</p><h3>Picture it</h3><p>${x.pic}</p>
+ <h3>What the symbols mean</h3><table class=terms>${x.terms.map(([a,b])=>`<tr><th>${a}</th><td>${b}</td></tr>`).join('')}</table>
+ <h3>How to solve it, step by step</h3><ol>${x.steps.map(t=>`<li>${t}</li>`).join('')}</ol>
+ <h3>Worked example</h3><div class=wk><p><b>${x.ex.q}</b></p><ol>${x.ex.s.map(t=>`<li>${t}</li>`).join('')}</ol><p class=ans>Answer: ${x.ex.a}</p></div>
+ <h3>Common mistakes</h3><ul class=oops>${x.oops.map(t=>`<li>${t}</li>`).join('')}</ul>
+ <h3>Check yourself</h3>${x.chk.map(([q,a])=>`<details class=chk><summary>${q}</summary><p>${a}</p></details>`).join('')}
+ <h3>Key words: English → Português</h3><p class=pt>${x.pt.map(([e,p])=>`<span><b>${e}</b> → ${p}</span>`).join('')}</p></div>`}
 function notesHTML(){const l=LVL(),key=WL().id+'.'+S.lv,n=S.notes[key]||{},ex=S.ex[key]||(S.ex[key]=[0,1].map(()=>{let q;for(let t=0;t<8;t++){q=pick(l.q)();if(!q.o)break}return q}));
- return `<div class=grid><div class=pane><h3>In one line</h3><p>${l.k}.</p><h3>Key ideas</h3><ul class=ideas>${l.ideas.map(x=>`<li>${x}</li>`).join('')}</ul></div>
- <div class=pane><h3>Worked examples</h3>${ex.map((q,i)=>`<div class=wex><p><b>Example ${i+1}.</b> ${q.t}</p>${q.svg||''}<details><summary>Show solution</summary><div>${q.o?'<b>'+q.o[q.a]+'</b><br>':''}${q.s}</div></details></div>`).join('')}<button data-act=newex>New examples</button></div>
+ return `<div class=grid><div class=pane style="grid-column:1/-1">${expHTML(EXP[key])}</div>
+ <div class=pane><h3>Formula sheet</h3><ul class=ideas>${l.ideas.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+ <div class=pane><h3>Try these</h3>${ex.map((q,i)=>`<div class=wex><p><b>Practice ${i+1}.</b> ${q.t}</p>${q.svg||''}<details><summary>Show solution</summary><div>${q.o?'<b>'+q.o[q.a]+'</b><br>':''}${q.s}</div></details></div>`).join('')}<button data-act=newex>New questions</button></div>
  <div class="pane cornell"><h3>My notes (Cornell layout)</h3><div class=cg><label>Cues and questions<textarea id="n_c" data-k="c" placeholder="Key words, questions to test yourself">${n.c||''}</textarea></label><label>Notes<textarea id="n_n" data-k="n" placeholder="Your own explanation, diagrams in words, mistakes to avoid">${n.n||''}</textarea></label></div><label>Summary<textarea id="n_s" data-k="s" placeholder="Three sentences in your own words">${n.s||''}</textarea></label><small class=sub>Saved in this browser as you type.</small>
  <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button class=pri data-act=tab data-t=lab>Open the lab</button><button data-act=tab data-t=ch>Take the challenge</button></div></div></div>`}
 

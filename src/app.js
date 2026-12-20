@@ -85,9 +85,17 @@ function lvlV(app){const l=LVL(),w=WL();
  else if(S.tab=='notes'){b.innerHTML=notesHTML()}
  else{b.innerHTML='<div id=qa></div>';if(!S.run||S.run.kind!='lvl'||S.run.w!=S.w||S.run.lv!=S.lv)newRun('lvl');renderQ()}}
 
+function expHTML(x){if(!x)return '';return `<div class=xp1><h3>The big idea</h3><p>${x.big}</p><h3>Picture it</h3><p>${x.pic}</p>
+ <h3>What the symbols mean</h3><table class=terms>${x.terms.map(([a,b])=>`<tr><th>${a}</th><td>${b}</td></tr>`).join('')}</table>
+ <h3>How to solve it, step by step</h3><ol>${x.steps.map(t=>`<li>${t}</li>`).join('')}</ol>
+ <h3>Worked example</h3><div class=wk><p><b>${x.ex.q}</b></p><ol>${x.ex.s.map(t=>`<li>${t}</li>`).join('')}</ol><p class=ans>Answer: ${x.ex.a}</p></div>
+ <h3>Common mistakes</h3><ul class=oops>${x.oops.map(t=>`<li>${t}</li>`).join('')}</ul>
+ <h3>Check yourself</h3>${x.chk.map(([q,a])=>`<details class=chk><summary>${q}</summary><p>${a}</p></details>`).join('')}
+ <h3>Key words: English → Português</h3><p class=pt>${x.pt.map(([e,p])=>`<span><b>${e}</b> → ${p}</span>`).join('')}</p></div>`}
 function notesHTML(){const l=LVL(),key=WL().id+'.'+S.lv,n=S.notes[key]||{},ex=S.ex[key]||(S.ex[key]=[0,1].map(()=>{let q;for(let t=0;t<8;t++){q=pick(l.q)();if(!q.o)break}return q}));
- return `<div class=grid><div class=pane><h3>In one line</h3><p>${l.k}.</p><h3>Key ideas</h3><ul class=ideas>${l.ideas.map(x=>`<li>${x}</li>`).join('')}</ul></div>
- <div class=pane><h3>Worked examples</h3>${ex.map((q,i)=>`<div class=wex><p><b>Example ${i+1}.</b> ${q.t}</p>${q.svg||''}<details><summary>Show solution</summary><div>${q.o?'<b>'+q.o[q.a]+'</b><br>':''}${q.s}</div></details></div>`).join('')}<button data-act=newex>New examples</button></div>
+ return `<div class=grid><div class=pane style="grid-column:1/-1">${expHTML(EXP[key])}</div>
+ <div class=pane><h3>Formula sheet</h3><ul class=ideas>${l.ideas.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+ <div class=pane><h3>Try these</h3>${ex.map((q,i)=>`<div class=wex><p><b>Practice ${i+1}.</b> ${q.t}</p>${q.svg||''}<details><summary>Show solution</summary><div>${q.o?'<b>'+q.o[q.a]+'</b><br>':''}${q.s}</div></details></div>`).join('')}<button data-act=newex>New questions</button></div>
  <div class="pane cornell"><h3>My notes (Cornell layout)</h3><div class=cg><label>Cues and questions<textarea id="n_c" data-k="c" placeholder="Key words, questions to test yourself">${n.c||''}</textarea></label><label>Notes<textarea id="n_n" data-k="n" placeholder="Your own explanation, diagrams in words, mistakes to avoid">${n.n||''}</textarea></label></div><label>Summary<textarea id="n_s" data-k="s" placeholder="Three sentences in your own words">${n.s||''}</textarea></label><small class=sub>Saved in this browser as you type.</small>
  <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button class=pri data-act=tab data-t=lab>Open the lab</button><button data-act=tab data-t=ch>Take the challenge</button></div></div></div>`}
 

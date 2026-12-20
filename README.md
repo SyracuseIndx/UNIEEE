@@ -14,7 +14,7 @@ A revision game and study planner for Year 1 of Electronic and Electrical Engine
 
 Each module is a "world" of levels (44 in total). Every level has:
 
-- **Notes**: key ideas, worked examples and a Cornell-style notes area
+- **Notes**: a plain-English explanation (big idea, everyday picture, symbols, step-by-step method, worked example, common mistakes, self-check, English–Portuguese key words), a formula sheet, practice questions and a Cornell-style notes area
 - **Lab**: an interactive simulation with sliders
 - **Challenge**: five randomised questions with hints and worked solutions
 
@@ -37,6 +37,7 @@ The app is built from the files in `src/`:
 - `head.html`: page shell and styles
 - `lib.js`: shared helpers (circuit drawing, plots, formatting)
 - `w1.js` to `w7.js`: one file per module (levels, labs, question generators)
+- `x1.js`, `x2.js`: the detailed explanations shown in the Notes tab and the PDFs
 - `app.js`: game logic, plan and deadlines, saving
 
 After editing, run `./build.sh` to regenerate `index.html`.
