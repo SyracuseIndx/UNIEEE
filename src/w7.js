@@ -1,0 +1,76 @@
+const LEDS={red:['Red',2.0],grn:['Green',2.2],blu:['Blue',3.1],wht:['White',3.2]};
+const E12=[1,1.2,1.5,1.8,2.2,2.7,3.3,3.9,4.7,5.6,6.8,8.2];
+const e12up=r=>{const d=10**Math.floor(Math.log10(r));for(const m of [...E12,10])if(m*d>=r*.999)return m*d};
+const HB={fwd:['Forward (Q1 + Q4)',[1,0,0,1],1],rev:['Reverse (Q3 + Q2)',[0,1,1,0],-1],brk:['Brake (Q2 + Q4)',[0,1,0,1],0],off:['All off (coast)',[0,0,0,0],0],sht:['Q1 + Q2: shoot-through!',[1,1,0,0],0]};
+WORLDS.push({id:'des',n:'Electronic Design Project',code:'ELEC1801',cr:10,ic:'T',k:'555 timers, H-bridges, datasheets, logic ICs, system-level design',lv:[
+{n:'555 timer',k:'Astable and monostable 555 circuits',ic:'C',
+ ideas:['Astable: f = 1.44 / ((R1 + 2R2)C)','High time 0.693(R1 + R2)C; low time 0.693 R2 C','Duty = (R1 + R2)/(R1 + 2R2): always above 50% in the basic circuit','Monostable pulse width t = 1.1 RC','Output swings between ⅓ and ⅔ of Vcc on the capacitor'],
+ ctr:[{id:'R1',l:'R1',mn:1000,mx:100000,st:1000,v:10000,f:fR},{id:'R2',l:'R2',mn:1000,mx:100000,st:1000,v:47000,f:fR},{id:'C',l:'C',mn:.01,mx:10,st:.01,v:1,f:v=>eng(v*1e-6,'F')}],
+ sim(v){const C=v.C*1e-6,th=.693*(v.R1+v.R2)*C,tl=.693*v.R2*C,T=th+tl,f=1/T,p=[],cp=[];let t=0;for(let i=0;i<3;i++){p.push([t,0],[t,1],[t+th,1],[t+th,0]);t+=T}p.push([t,0]);
+  for(let i=0;i<3;i++){const t0=i*T;for(let k=0;k<=15;k++){const x=k/15*th;cp.push([t0+x,(1/3+(1/3)*(1-Math.exp(-x/((v.R1+v.R2)*C)))/(1-Math.exp(-.693)))*1-1.2])}for(let k=0;k<=15;k++){const x=k/15*tl;cp.push([t0+th+x,(2/3*Math.exp(-x/(v.R2*C)))-1.2])}}
+  return{ck:svg('<rect x=130 y=40 width=90 height=100 rx=6 fill="var(--card)" stroke="var(--ink)" stroke-width=2 />'+txt(175,95,'555')+el('R',80,20,80,70,'R1 '+fR(v.R1),-1)+el('R',80,70,80,120,'R2 '+fR(v.R2),-1)+el('C',80,120,80,170,'C '+eng(C,'F'),-1)+W(80,70,130,70)+W(80,120,130,110)+W(220,90,290,90)+term(290,90,'out','end')),
+  plot:'<h3>Output and capacitor</h3>'+plot([{c:'s2',p},{c:'s1',p:cp}],{xr:[0,3*T],yr:[-1.4,1.3],yt:[[1,'out'],[-.6,'v_C']],xl:'t'}),
+  rd:[['Frequency',eng(f,'Hz')],['Period',eng(T,'s')],['High time',eng(th,'s')],['Duty',r3(th/T*100)+'%']],note:'Make R2 much bigger than R1 to bring the duty cycle close to 50%.'}},
+ q:[
+ ()=>{const R1=pick([1e3,4.7e3,10e3]),R2=pick([10e3,47e3,100e3]),C=pick([.1,1,10]),f=1.44/((R1+2*R2)*C*1e-6);return{t:`A 555 astable has R1 = ${fR(R1)}, R2 = ${fR(R2)}, C = ${C} µF. What frequency does it run at?`,a:f,u:'Hz',h:'f = 1.44 / ((R1 + 2R2)C)',s:`<b>${eng(f,'Hz')}</b>`}},
+ ()=>{const R1=pick([1e3,10e3,22e3]),R2=pick([10e3,47e3]),d=(R1+R2)/(R1+2*R2)*100;return{t:`What is the duty cycle of a 555 astable with R1 = ${fR(R1)} and R2 = ${fR(R2)}?`,a:d,u:'%',h:'(R1 + R2)/(R1 + 2R2)',s:`<b>${r3(d)}%</b>`}},
+ ()=>{const R=pick([10e3,100e3,1e6]),C=pick([1,10,100]),t=1.1*R*C*1e-6;return{t:`A 555 monostable uses R = ${fR(R)} and C = ${C} µF. How long is the output pulse?`,a:t,u:'s',h:'t = 1.1 RC',s:`<b>${eng(t,'s')}</b>`}},
+ ()=>{const f=pick([1,2,5]),C=10e-6,R1=1e3,R2=(1.44/(f*C)-R1)/2;return{t:`With R1 = 1 kΩ and C = 10 µF, what R2 gives ${f} Hz?`,a:R2/1e3,u:'kΩ',h:'Rearrange f = 1.44/((R1 + 2R2)C) for R2.',s:`R2 = (1.44/(fC) − R1)/2 = <b>${fR(R2)}</b>`}},
+ ()=>mc('Why can the basic 555 astable not reach exactly 50% duty?','The capacitor charges through R1 + R2 but discharges through R2 only',['The output transistor is too slow','Vcc is too low','The threshold pin is grounded'],'Compare the charge and discharge paths.','Charging uses R1 + R2, discharging only R2, so high time is always longer than low time.')
+ ]},
+{n:'H-bridge & motors',k:'Transistor H-bridge, motor direction, PWM speed control',ic:'T',
+ ideas:['Q1 + Q4 on: current flows one way; Q3 + Q2 on: the other way','Both low switches on: motor shorted → braking','Never turn on both switches in one leg (shoot-through short circuit)','PWM on the bridge sets average motor voltage = duty × V','Flyback diodes carry the motor’s inductive current when switches turn off'],
+ ctr:[{id:'s',l:'Switch state',sel:Object.entries(HB).map(([k,v])=>[k,v[0]]),v:'fwd'},{id:'V',l:'Supply',mn:3,mx:24,st:.5,v:12,f:v=>eng(v,'V')},{id:'d',l:'PWM duty',mn:0,mx:100,st:1,v:60,f:v=>v+'%'}],
+ sim(v){const [n,[q1,q2,q3,q4],dir]=HB[v.s],sw=(x,y,on,l)=>`<rect x=${x-16} y=${y-14} width=32 height=28 rx=5 fill="${on?'var(--cu)':'var(--card)'}" stroke="var(--ink)" stroke-width=2 /><text x=${x} y=${y+4} text-anchor=middle>${l}</text>`;
+  const pathF=dir==1?W(170,20,90,20,90,50)+W(90,80,90,90,140,90)+W(200,90,250,90,250,110)+W(250,140,250,160,170,160):dir==-1?W(170,20,250,20,250,50)+W(250,80,250,90,200,90)+W(140,90,90,90,90,110)+W(90,140,90,160,170,160):'';
+  const sc=v.s=='sht'?`<path d="M90,20 V160" stroke="var(--bad)" stroke-width=5 />`+txt(170,178,'SHORT CIRCUIT across the supply'):'';
+  return{ck:svg(W(90,20,250,20)+W(90,160,250,160)+W(90,20,90,160)+W(250,20,250,160)+`<g class=live style="--sp:.6s">${pathF}</g>`+sc+sw(90,65,q1,'Q1')+sw(90,125,q2,'Q2')+sw(250,65,q3,'Q3')+sw(250,125,q4,'Q4')+`<circle cx=170 cy=90 r=22 fill="var(--card)" stroke="var(--ink)" stroke-width=2 />`+txt(170,95,'M')+(dir?`<path d="M${dir>0?150:190},62 A30,30 0 0 ${dir>0?1:0} ${dir>0?190:150},62" fill=none stroke="var(--cu)" stroke-width=2.5 />`:'')+txt(170,14,'+'+v.V+' V')),
+  plot:'<h3>Motor voltage</h3>'+hbars([['Average',Math.abs(dir*v.V*v.d/100),v.V,eng(dir*v.V*v.d/100,'V'),dir>=0?'--sig':'--cu']]),
+  rd:[['State',n],['Direction',dir>0?'forward':dir<0?'reverse':'stopped'],['Avg motor V',eng(dir*v.V*v.d/100,'V')]],note:v.s=='sht'?'Never do this. Real drivers add dead time between switching off one transistor and on the other.':'PWM the bridge to control speed; swap the diagonal pair to reverse.'}},
+ q:[
+ ()=>{const [k,ok]=pick([['fwd','Motor runs one way'],['rev','Motor runs the other way'],['brk','Motor brakes (terminals shorted)'],['sht','Supply short-circuited (shoot-through)']]);return mc(`In an H-bridge (Q1, Q3 high side; Q2, Q4 low side), switches ${['Q1','Q2','Q3','Q4'].filter((_,i)=>HB[k][1][i]).join(' + ')} are on. What happens?`,ok,['Motor runs one way','Motor runs the other way','Motor brakes (terminals shorted)','Supply short-circuited (shoot-through)'].filter(x=>x!=ok),'Trace the path from + to ground.',`<b>${ok}</b>`)},
+ ()=>{const V=pick([6,9,12,24]),d=pick([25,50,75]);return{t:`A ${V} V H-bridge is driven with ${d}% PWM. What average voltage does the motor see?`,a:V*d/100,u:'V',h:'V × duty',s:`<b>${r3(V*d/100)} V</b>`}},
+ ()=>{const V=pick([6,12]),R=pick([2,4,6]);return{t:`A stalled motor has winding resistance ${R} Ω on a ${V} V bridge. What current flows (ignore switch drops)?`,a:V/R,u:'A',h:'At stall there is no back-emf: I = V/R.',s:`<b>${r3(V/R)} A</b>`}},
+ ()=>{const I=pick([1,2,3]),Ron=pick([.05,.1,.2]);return{t:`Two MOSFETs, each R_on = ${Ron} Ω, conduct ${I} A of motor current. How much power do they dissipate together?`,a:2*I*I*Ron,u:'W',h:'P = I²R for each switch.',s:`2 × ${I}² × ${Ron} = <b>${r3(2*I*I*Ron)} W</b>`}},
+ ()=>mc('What are flyback diodes in an H-bridge for?','To carry the motor’s inductive current when switches turn off',['To make the motor reverse','To limit the supply voltage','To increase the PWM frequency'],'v = L di/dt.','When current through an inductor is cut, it forces a large voltage. The diodes give that current a safe path.')
+ ]},
+{n:'Datasheets & components',k:'Maximum ratings, test conditions, component choice, E-series',ic:'R',
+ ideas:['Never exceed absolute maximum ratings; design to the recommended range','LED series resistor R = (V_s − V_f)/I_f','Resistor power P = I²R; choose a rating with margin (×2)','Junction temperature T_j = T_a + P·θ_JA','E12 values: 1.0, 1.2, 1.5, 1.8, 2.2, 2.7, 3.3, 3.9, 4.7, 5.6, 6.8, 8.2'],
+ ctr:[{id:'Vs',l:'Supply',mn:3,mx:12,st:.1,v:5,f:v=>eng(v,'V')},{id:'c',l:'LED colour',sel:Object.entries(LEDS).map(([k,v])=>[k,v[0]+' ('+v[1]+' V)']),v:'red'},{id:'I',l:'LED current',mn:1,mx:30,st:1,v:10,f:v=>v+' mA'}],
+ sim(v){const Vf=LEDS[v.c][1],R=(v.Vs-Vf)/(v.I/1e3),Re=R>0?e12up(R):NaN,Ia=(v.Vs-Vf)/Re,P=Ia*Ia*Re,col={red:'#e5483b',grn:'#3cbf5c',blu:'#3d6fe0',wht:'#f2f2f2'}[v.c];
+  return{ck:svg(el('V',60,140,60,40,eng(v.Vs,'V'),-1)+el('R',60,40,290,40,fR(Re),-1)+el('D',290,40,290,140,'',1)+W(290,140,60,140)+`<circle cx=315 cy=90 r=12 fill="${col}" opacity=${Math.min(1,.2+Ia*40).toFixed(2)} />`),I:Ia,
+  plot:'<h3>Within ratings?</h3>'+hbars([['LED current',Ia*1e3,30,eng(Ia,'A'),Ia>.025?'--bad':'--ok'],['Resistor power',P*1e3,250,eng(P,'W'),P>.125?'--bad':'--ok']])+'<p style="font-size:13px;color:var(--mu)">Limits: 25 mA LED max, ¼ W resistor (use half for margin).</p>',
+  rd:[['Exact R',R>0?fR(R):'supply too low'],['Next E12 up',fR(Re)],['Actual current',eng(Ia,'A')],['Resistor power',eng(P,'W')]],note:'Always round the resistor up to the next standard value: the current then comes out a little lower, never higher.'}},
+ q:[
+ ()=>{const Vs=pick([5,9,12]),c=pick(Object.keys(LEDS)),I=pick([10,15,20]),R=(Vs-LEDS[c][1])/(I/1e3);return{t:`What series resistor sets a ${LEDS[c][0].toLowerCase()} LED (V_f = ${LEDS[c][1]} V) to ${I} mA from ${Vs} V?`,a:R,u:'Ω',h:'R = (V_s − V_f) / I',s:`(${Vs} − ${LEDS[c][1]}) / ${I} mA = <b>${fR(R)}</b>`}},
+ ()=>{const R=pick([100,220,470]),I=pick([20,50,100]),P=(I/1e3)**2*R;return{t:`A ${R} Ω resistor carries ${I} mA. How much power does it dissipate?`,a:P*1e3,u:'mW',h:'P = I²R',s:`<b>${eng(P,'W')}</b>`}},
+ ()=>{const r=pick([290,410,530,630,980,1600,3100]),ok=e12up(r);return mc(`You calculate ${r} Ω. Which E12 value should you fit to keep the current at or below target?`,fR(ok),[...new Set([fR(ok*.82),fR(ok*1.2),fR(ok/10)])].filter(x=>x!=fR(ok)).slice(0,3),'Round up to the next standard value.',`<b>${fR(ok)}</b>`)},
+ ()=>{const Ta=pick([25,40]),P=pick([.5,1,1.5]),th=pick([50,62,100]),Tj=Ta+P*th;return{t:`A regulator dissipates ${P} W with θ_JA = ${th} °C/W in ${Ta} °C air. What is its junction temperature?`,a:Tj,u:'°C',h:'T_j = T_a + P θ_JA',s:`<b>${Tj} °C</b>`}},
+ ()=>mc('A datasheet lists “Absolute maximum V_CC = 7 V; recommended 4.5 to 5.5 V”. What should you design for?','5 V, within the recommended range',['7 V, the absolute maximum','6.5 V, just under the maximum','Any value under 7 V'],'Absolute maximum means damage beyond, not normal operation.','Design inside the recommended operating range; absolute maximums are limits, not targets.')
+ ]},
+{n:'Logic ICs, encoders & decoders',k:'Encoder/decoder ICs, seven-segment displays, building from schematics',ic:'T',
+ ideas:['n-to-2ⁿ decoder: exactly one output active for each input code','Priority encoder: outputs the code of the highest active input','BCD uses 4 bits per decimal digit (0–9)','Seven-segment segments a–g; a BCD-to-7-segment decoder drives them','Check active-low outputs (shown with a bar) on datasheets'],
+ ctr:[{id:'d',l:'Digit',mn:0,mx:9,st:1,v:5,f:v=>v}],
+ sim(v){const on=SEG[v.d];return{ck:seg7(v.d),plot:'<h3>BCD input</h3>'+html(bitbox(v.d,4,'BCD')),rd:[['BCD',bin(v.d,4)],['Segments lit',on.length],['Which',on.split('').join(' ')]],note:'A 74HC4511 takes these four BCD bits and lights the segments for you.'}},
+ q:[
+ ()=>{const n=pick([2,3]),x=rint(0,2**n-1);return{t:`A ${n}-to-${2**n} decoder receives ${bin(x,n)}. Which output (Y0 … Y${2**n-1}) goes active? Enter its number.`,a:x,u:'',h:'Convert the input to decimal.',s:`${bin(x,n)} = <b>${x}</b> → Y${x}`}},
+ ()=>{const n=pick([3,4,5]);return{t:`How many outputs does a ${n}-input binary decoder have?`,a:2**n,u:'',h:'2ⁿ',s:`<b>${2**n}</b>`}},
+ ()=>{const d=rint(0,9);return{t:`How many segments are lit to show “${d}” on a seven-segment display?`,svg:seg7(8).replace(/sg on/g,'sg'),a:SEG[d].length,u:'',h:'Picture the digit: a top, b/c right, d bottom, e/f left, g middle.',s:`${d} uses ${SEG[d].split('').join(', ')} → <b>${SEG[d].length}</b>`}},
+ ()=>{const ins=shuf([0,1,2,3,4,5,6,7]).slice(0,3),h=Math.max(...ins);return{t:`An 8-to-3 priority encoder has inputs ${ins.sort((a,b)=>a-b).map(i=>'I'+i).join(', ')} active. What 3-bit code (as a decimal number) does it output?`,a:h,u:'',h:'The highest active input wins.',s:`I${h} → <b>${bin(h,3)} = ${h}</b>`}},
+ ()=>{const d=rint(0,9),ok=bin(d,4);return mc(`What is ${d} in BCD?`,ok,shuf([0,1,2,3,4,5,6,7,8,9].filter(x=>x!=d)).slice(0,3).map(x=>bin(x,4)),'4 bits, weights 8 4 2 1.',`<b>${ok}</b>`)}
+ ]},
+{n:'System design & presenting',k:'System-level approach, power budgets, teamwork, technical presentations',ic:'M',
+ ideas:['Start from requirements, then a block diagram, then each block','Power budget: average current = Σ (current × fraction of time on)','Battery life ≈ capacity (mAh) / average current (mA)','Linear regulator wastes (V_in − V_out) × I as heat','Test each block on its own before joining them; agree interfaces early in a team'],
+ ctr:[{id:'cap',l:'Battery',mn:200,mx:5000,st:50,v:2000,f:v=>v+' mAh'},{id:'mcu',l:'MCU current',mn:1,mx:50,st:1,v:15,f:v=>v+' mA'},{id:'mot',l:'Motor current',mn:0,mx:2000,st:10,v:600,f:v=>v+' mA'},{id:'duty',l:'Motor on-time',mn:0,mx:100,st:1,v:30,f:v=>v+'%'}],
+ sim(v){const avg=v.mcu+v.mot*v.duty/100,h=v.cap/avg,blk=(x,l)=>`<rect x=${x} y=70 width=70 height=40 rx=6 fill="var(--card)" stroke="var(--ink)" stroke-width=2 />`+txt(x+35,95,l);
+  return{ck:svg(blk(10,'Battery')+blk(100,'Regulator')+blk(190,'MCU')+blk(270,'H-bridge').replace('x=270 ','x=262 ')+W(80,90,100,90)+W(170,90,190,90)+W(260,90,262,90)+`<path d="M297,110 V150" stroke="var(--ink)" stroke-width=2 /><circle cx=297 cy=160 r=12 fill=none stroke="var(--ink)" stroke-width=2 />`+txt(297,164,'M')),I:avg/1e3,
+  plot:'<h3>Where the current goes</h3>'+hbars([['MCU',v.mcu,avg,v.mcu+' mA','--sig'],['Motor (avg)',v.mot*v.duty/100,avg,r3(v.mot*v.duty/100)+' mA','--cu']]),
+  rd:[['Average current',r3(avg)+' mA'],['Battery life',r3(h)+' h'],['Motor share',r3(v.mot*v.duty/100/avg*100)+'%']],note:'The motor dominates: cutting its on-time buys far more battery life than optimising the microcontroller.'}},
+ q:[
+ ()=>{const C=pick([1000,2000,2500]),I=pick([20,50,100]);return{t:`A ${C} mAh battery powers a ${I} mA load. Roughly how long will it last?`,a:C/I,u:'h',h:'life = capacity / current',s:`<b>${r3(C/I)} h</b>`}},
+ ()=>{const a=pick([10,20]),m=pick([500,800]),d=pick([10,25,50]),avg=a+m*d/100;return{t:`A robot’s MCU draws ${a} mA all the time and its motors ${m} mA for ${d}% of the time. What is the average current?`,a:avg,u:'mA',h:'Σ current × fraction on',s:`${a} + ${m} × ${d/100} = <b>${avg} mA</b>`}},
+ ()=>{const Vi=pick([9,12]),Vo=pick([3.3,5]),I=pick([.1,.25,.5]);return{t:`A linear regulator drops ${Vi} V to ${Vo} V at ${I} A. How much power does it waste?`,a:(Vi-Vo)*I,u:'W',h:'P = (V_in − V_out) × I',s:`<b>${r3((Vi-Vo)*I)} W</b>`}},
+ ()=>mc('What should a design team do first?','Agree the requirements and a block diagram with clear interfaces',['Order all components','Build the full circuit on stripboard','Write the final presentation'],'Think system level first.','Requirements → block diagram → interfaces → build and test each block → integrate.'),
+ ()=>mc('In a short technical presentation, what belongs on a results slide?','The key measurement against the requirement, with one clear graph',['Every line of code','All raw oscilloscope captures','The full parts list'],'One message per slide.','Show what was measured, how it compares with the spec, and what it means.')
+ ]}
+]});

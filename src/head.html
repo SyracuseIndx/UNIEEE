@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EEE Year 1 Quest</title>
+<meta name="claude:search" content="EEE Year 1 Quest is a revision game and study planner for a first-year electronic and electrical engineering degree, with one world per module: circuits, device physics, communications, digital electronics and microcontrollers, engineering maths, numerical methods and a design project. Each level has notes with worked examples and a Cornell-style notes area, a live interactive lab and a randomised challenge; module exams, a final exam and a dated revision plan with deadlines track progress. It looks like a printed circuit board.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#000000);--card:light-dark(#ffffff,#0b0b0b);--pcb:light-dark(#f1f1f1,#1b1b1b);--ink:light-dark(#111111,#f2f2f2);--mu:light-dark(#555555,#a8a8a8);--ln:light-dark(#d6d6d6,#363636);--cu:light-dark(#111111,#f2f2f2);--sig:light-dark(#8a8a8a,#8a8a8a);--ok:light-dark(#1f8a4c,#5fd48f);--bad:light-dark(#c23a30,#ff7d70)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Chakra Petch",system-ui,sans-serif;line-height:1.05;margin:0}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:10px;border:2px solid var(--ln);background:var(--card);padding:0 16px;font-weight:600}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--cu);outline-offset:2px}
+.pri{background:var(--cu);border-color:var(--cu);color:light-dark(#fff,#000)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+.num{font-family:"IBM Plex Mono",monospace}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.nav{display:flex;gap:6px}.nav button[aria-current=page]{border-color:var(--cu);box-shadow:inset 0 -3px 0 var(--cu)}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;align-items:center;margin-bottom:16px}
+.hero h2{font-size:clamp(30px,6vw,48px)}.hero p{color:var(--mu);max-width:60ch}
+.next{border-left:8px solid var(--wc);display:grid;gap:8px}.next small{color:var(--mu)}.next b{font-size:18px}.next button{justify-self:start}
+.lv{border-top:6px solid var(--wc,var(--ln))}
+.prog{display:block;height:8px;border-radius:4px;background:var(--ln);overflow:hidden}.prog i{display:block;height:100%;background:var(--wc)}
+.due{font-style:normal;color:var(--mu);font-size:12px;letter-spacing:0}
+.intro{justify-content:flex-start}
+.tl{position:relative;padding-top:24px}.months{position:relative;height:18px;margin-left:4.5em}.months span{position:absolute;font-size:12px;color:var(--mu);transform:translateX(-2px)}
+.tlrow{display:grid;grid-template-columns:4.5em 1fr;align-items:center;height:30px}.tlrow span{font-size:12px;font-weight:600}.tlrow div{position:relative;height:22px;background:var(--pcb);border-radius:4px}
+.tlrow b{position:absolute;top:0;bottom:0;border-radius:4px;color:var(--bg);font-size:11px;font-weight:600;overflow:hidden;white-space:nowrap;padding:3px 5px;text-overflow:ellipsis}
+.now{position:absolute;top:18px;bottom:0;width:2px;background:var(--bad)}
+.plan{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:16px;margin-top:16px}
+.plan section{background:var(--card);border:2px solid var(--ln);border-radius:14px;padding:14px}.plan h3{font-size:18px;margin-bottom:8px}
+.plan ul{list-style:none;margin:0;padding:0}.plan li{display:grid;grid-template-columns:6.5em 1fr auto;gap:8px;align-items:center;padding:6px 0 6px 10px;border-left:4px solid var(--wc);margin-bottom:6px;font-size:14px}
+.plan li time{font-weight:600;font-size:13px}.plan li em{font-style:normal;font-weight:600;color:var(--wc)}.plan li button{min-height:36px;padding:0 10px;font-size:13px}
+.plan li.ok{opacity:.55}.plan li.ok span{text-decoration:line-through}.plan li.late time{color:var(--bad)}
+.wex{border-bottom:1px solid var(--ln);padding-bottom:10px;margin-bottom:10px}.wex summary{cursor:pointer;font-weight:600;color:var(--cu);min-height:32px}
+.cornell textarea{width:100%;min-height:110px;border:2px solid var(--ln);border-radius:10px;background:var(--bg);padding:10px;font:16px/1.5 "IBM Plex Sans",sans-serif;margin-top:4px}
+.cornell label{display:block;font-weight:600;font-size:14px;margin-bottom:10px}.cg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:10px}@media(max-width:600px){.cg{grid-template-columns:1fr}}
+.opts{display:grid;gap:8px}.opts button{text-align:left;padding:10px 14px;font-weight:500}.opts .right{border-color:var(--ok);box-shadow:inset 4px 0 0 var(--ok)}.opts .wrong{border-color:var(--bad);box-shadow:inset 4px 0 0 var(--bad)}
+.code{background:var(--pcb);border-radius:10px;padding:10px 12px;font:14px/1.5 "IBM Plex Mono",monospace;overflow-x:auto;margin:10px 0}
+.qt pre{margin:10px 0}
+.bits{display:flex;gap:3px;align-items:center;margin:6px 0;flex-wrap:wrap}.bits span{width:4.5em;font-size:13px;font-weight:600}.bits i{font-style:normal;width:30px;height:34px;display:grid;place-items:center;border:2px solid var(--ln);border-radius:6px;font-family:"IBM Plex Mono",monospace}.bits i.on{background:var(--cu);border-color:var(--cu);color:light-dark(#fff,#000)}
+.hx{padding:6px 0}.hx hr{border:0;border-top:2px solid var(--ink);margin:6px 0}
+.hb div{display:grid;grid-template-columns:8em minmax(0,1fr) 6em;gap:8px;align-items:center;margin:6px 0;font-size:14px}.hb b{display:block;height:18px;border-radius:4px}.hb em{font-style:normal;font-family:"IBM Plex Mono",monospace;font-size:13px}
+.tt{border-collapse:collapse;margin:6px 0;font-family:"IBM Plex Mono",monospace;font-size:14px}.tt th,.tt td{border:1px solid var(--ln);padding:4px 10px;text-align:center}.tt tr.cur td{background:var(--pcb);font-weight:700}.km td.one{background:var(--cu);color:light-dark(#fff,#000)}
+.bigexpr{font:600 18px "IBM Plex Mono",monospace;margin:6px 0 10px;overflow-wrap:anywhere}
+.spec{display:flex;align-items:flex-end;gap:4px;height:120px;border-bottom:2px solid var(--ln)}.spec div{flex:1;background:var(--cu);border-radius:3px 3px 0 0;min-height:2px}
+.countrow{display:flex;flex-wrap:wrap;gap:6px}.countrow span{font-family:"IBM Plex Mono",monospace;background:var(--pcb);padding:3px 8px;border-radius:6px}
+.led{fill:var(--pcb);stroke:var(--ink);stroke-width:2}.led.on{fill:var(--cu)}.gb{fill:var(--card)}.sg{stroke:var(--ln)}.sg.on{stroke:var(--ink)}
+.pl .mkd{fill:var(--cu)}.pl .nz{fill:var(--sig);opacity:.45}.pl .dt{fill:var(--ink)}
+.pane p{margin-top:0}
+.backup{margin-top:16px}.backup textarea{width:100%;min-height:90px;border:2px solid var(--ln);border-radius:10px;background:var(--bg);padding:10px;font:13px/1.4 "IBM Plex Mono",monospace;margin:8px 0;overflow-wrap:anywhere}.brow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+</style>
+<style>
+header{background:var(--bg);border-bottom:2px solid var(--ink)}
+header .wrap{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding-block:14px}
+header h1{font-size:clamp(28px,6vw,44px)}
+header h1 button{all:unset;cursor:pointer}
+.sub{color:var(--mu);font-size:14px;margin-top:4px}
+.xp{display:flex;gap:14px;align-items:center;background:var(--card);border:2px solid var(--ln);border-radius:12px;padding:8px 14px}
+.xp b{font-family:"Chakra Petch";font-size:22px;color:var(--cu)}
+.bar{height:8px;border-radius:4px;background:var(--ln);overflow:hidden;width:120px}
+.bar i{display:block;height:100%;background:var(--cu)}
+</style>
+<header><div class="wrap">
+  <div><h1><button data-act="home">EEE Year 1 Quest</button></h1><div class="sub">Every Leeds first-year module, as a game with notes and a deadline plan</div></div><nav class="nav"><button data-act="home">Worlds</button><button data-act="plan">Plan &amp; deadlines</button></nav>
+  <div class="xp"><div><b id="xpv">0</b> <span>XP</span></div><div><div id="rank" style="font-size:13px;font-weight:600">Breadboard novice</div><div class="bar"><i id="xpb" style="width:0"></i></div></div></div>
+</div></header>
+
+<style>
+main{padding-block:20px 40px}
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px;position:relative}
+.lv{position:relative;text-align:left;display:grid;grid-template-columns:72px 1fr;gap:4px 14px;align-items:center;padding:14px;border-radius:14px;border:2px solid var(--ln);background:var(--card);min-height:120px}
+
+
+.lv svg{width:72px;height:72px;grid-row:span 3;background:var(--pcb);border-radius:10px}
+.lv h3{font-size:19px}
+.lv small{color:var(--mu);font-size:13px;line-height:1.35;display:block}
+.lv[disabled]{opacity:.45;cursor:not-allowed}
+.stars{color:var(--cu);letter-spacing:2px;font-size:15px}
+.lv.boss{border-color:var(--ink);background:var(--pcb)}
+.intro{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:end;margin-bottom:18px}
+.intro p{margin:0;max-width:62ch;color:var(--mu)}
+</style>
+<main class="wrap" id="app"></main>
+
+<style>
+.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.top h2{font-size:clamp(26px,5vw,38px);flex:1 1 260px}
+.tabs{display:flex;gap:6px;background:var(--pcb);padding:4px;border-radius:12px}
+.tabs button{border:0;background:transparent}
+.tabs button[aria-selected=true]{background:var(--card);box-shadow:0 0 0 2px var(--cu)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
+.pane{background:var(--card);border:2px solid var(--ln);border-radius:14px;padding:16px}
+.pane h3{font-size:18px;margin-bottom:10px}
+.ckt{width:100%;max-width:460px;display:block;margin:0 auto}
+.ckt text,.pl text{fill:var(--ink);font:12px "IBM Plex Sans",sans-serif}
+.w,.c{stroke:var(--ink);stroke-width:2;fill:none;stroke-linecap:round}
+.df{fill:var(--ink)}.j{fill:var(--ink)}.ah{fill:var(--cu)}.tm{fill:var(--card);stroke:var(--ink);stroke-width:2}
+.fl{stroke:var(--cu);stroke-width:3.5;stroke-dasharray:2 12;stroke-linecap:round;display:none}
+.live .fl{display:inline;animation:fl var(--sp,1s) linear infinite}
+@keyframes fl{to{stroke-dashoffset:-14}}
+.pl{width:100%;display:block}
+.pl .ax{stroke:var(--ln);stroke-width:1}
+.pl .s1{stroke:var(--sig);stroke-width:2.5;fill:none}
+.pl .s2{stroke:var(--cu);stroke-width:2.5;fill:none}
+.pl .s3{stroke:var(--mu);stroke-width:1.5;fill:none;stroke-dasharray:4 4}
+.pl .mk{fill:var(--cu);stroke:var(--card);stroke-width:2}
+.pl .tk{fill:var(--mu)!important;font-size:10px!important}
+.ct{display:grid;grid-template-columns:7.5em minmax(0,1fr) 6.5em;gap:10px;align-items:center;min-height:44px}
+.ct span{font-size:14px;font-weight:600}
+.ct output{font-family:"IBM Plex Mono",monospace;font-size:14px;text-align:right}
+.ct select{min-height:44px;border-radius:10px;border:2px solid var(--ln);background:var(--card);padding:0 8px;grid-column:span 2;font-size:16px}
+input[type=range]{width:100%;accent-color:var(--cu);height:32px}
+.rd{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:12px}
+.rd div{background:var(--pcb);border-radius:10px;padding:8px 10px}
+.rd small{display:block;color:var(--mu);font-size:13px}
+.rd b{font-family:"IBM Plex Mono",monospace;font-size:17px;font-weight:500}
+.note{margin-top:12px;padding:10px 12px;border-left:4px solid var(--cu);background:var(--pcb);border-radius:0 10px 10px 0;font-size:15px}
+.kvl{display:flex;height:34px;border-radius:8px;overflow:hidden;margin-top:8px;font-size:13px;font-weight:600}
+.kvl div{display:flex;align-items:center;justify-content:center;color:#fff;white-space:nowrap;overflow:hidden}
+.ideas{margin:0;padding-left:20px}.ideas li{margin-bottom:6px}
+.scope{background:#000;border-radius:10px;width:100%;display:block}
+</style>
+
+<style>
+.qhead{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.dots{display:flex;gap:6px}
+.dots i{width:14px;height:14px;border-radius:50%;background:var(--ln)}
+.dots i.ok{background:var(--ok)}.dots i.no{background:var(--bad)}.dots i.cur{box-shadow:0 0 0 3px var(--cu)}
+.qt{font-size:18px;margin:0 0 12px;max-width:62ch}
+.ans{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.ans input{width:10em;min-height:44px;border-radius:10px;border:2px solid var(--ln);background:var(--bg);padding:0 12px;font-size:18px;font-family:"IBM Plex Mono",monospace}
+.unit{font-weight:600;font-size:18px;margin-right:6px}
+.fb{margin-top:14px;padding:12px 14px;border-radius:10px;border:2px solid}
+.fb.ok{border-color:var(--ok)}.fb.no{border-color:var(--bad)}
+.fb h4{margin:0 0 6px;font-family:"Chakra Petch";font-size:18px}
+.hint{margin-top:10px;color:var(--mu);font-size:15px}
+.end{text-align:center;padding:24px 10px}
+.end .big{font-family:"Chakra Petch";font-size:52px;color:var(--cu);letter-spacing:6px}
+footer{color:var(--mu);font-size:13px;padding:0 16px 30px;max-width:1240px;margin:0 auto}
+footer a{color:var(--sig)}
+</style>
+<footer>Modules and topics follow the Leeds BEng/MEng Electronic and Electrical Engineering Year 1 list and the 2026/27 <a href="https://catalogue.leeds.ac.uk/">module catalogue</a> (ELEC1130, 1201, 1401, 1620, 1701, 1703, 1801). Plan dates use the <a href="https://secretariat.leeds.ac.uk/home/almanac/">Leeds almanac</a>: Term 1 of 2027/28 starts 27 September 2027. Challenge numbers are random; numeric answers are checked within ±2.5%. Your progress and notes stay in this browser.</footer>
+

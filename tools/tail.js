@@ -1,0 +1,13 @@
+const PLANS={mat:['21 Dec 2026','10 Jan 2027'],cir:['11 Jan','31 Jan 2027'],phy:['1 Feb','21 Feb 2027'],dig:['22 Feb','7 Mar 2027'],com:['8 Mar','21 Mar 2027'],num:['22 Mar','31 Mar 2027'],des:['1 Apr','11 Apr 2027']};
+const ORDER=['mat','cir','phy','dig','com','num','des'];
+const MODS=ORDER.map(id=>WORLDS.find(w=>w.id==id));
+const exs=l=>{const out=[];for(let t=0;t<30&&out.length<2;t++){const q=pick(l.q)();if(q.o||!isFinite(q.a))continue;if(out.some(o=>o.t==q.t))continue;out.push(q)}return out};
+const ONLY=location.hash.slice(1);
+let h=ONLY?'':`<section class=cover><h1>EEE Year 1 notes</h1><p class=lead>University of Leeds, Electronic and Electrical Engineering, Year 1. Seven modules, 44 topics, each with key ideas and two worked examples.</p>
+<table class=plan><tr><th>Module</th><th>Credits</th><th>Study block</th><th>Module exam</th></tr>${MODS.map(w=>`<tr><td><b>${w.code}</b> ${w.n}</td><td>${w.cr}</td><td>${PLANS[w.id][0]} – ${PLANS[w.id][1]}</td><td>${PLANS[w.id][1]}</td></tr>`).join('')}<tr><td colspan=2><b>Mock week and Year 1 final exam</b></td><td>12 – 18 Apr 2027</td><td>18 Apr 2027</td></tr></table>
+<p class=small>Leeds Term 1 (2027/28) starts Monday 27 September 2027. UCAS equal-consideration deadline 13 January 2027, 18:00 UK time, applies only if Leeds requires a new application. Practise each topic in the EEE Year 1 Quest game.</p>
+<h2>Contents</h2><ol class=toc>${MODS.map(w=>`<li><b>${w.code} ${w.n}</b><br><span>${w.lv.map(l=>l.n).join(' · ')}</span></li>`).join('')}</ol></section>`;
+for(const w of MODS.filter(m=>!ONLY||m.id==ONLY)){h+=`<section class="mod${ONLY?' solo':''}"><header><div class=code>${w.code} · ${w.cr} credits · study ${PLANS[w.id][0]} – ${PLANS[w.id][1]}</div><h1>${w.n}</h1><p class=lead>${w.k}.</p></header>`;
+ w.lv.forEach((l,i)=>{h+=`<article><h2>${i+1}. ${l.n}</h2><p class=one>${l.k}.</p><h3>Key ideas</h3><ul>${l.ideas.map(x=>`<li>${x}</li>`).join('')}</ul><h3>Worked examples</h3>${exs(l).map((q,k)=>`<div class=ex><p><b>Example ${k+1}.</b> ${q.t}</p>${q.svg?`<div class=fig>${q.svg}</div>`:''}<p class=sol><b>Solution.</b> ${q.s}</p></div>`).join('')}</article>`});
+ h+=`<article class=cornell><h2>My notes: ${w.code}</h2><div class=cg><div><b>Cues and questions</b></div><div><b>Notes</b></div></div><div class=sum><b>Summary</b></div></article></section>`}
+document.body.innerHTML=h;

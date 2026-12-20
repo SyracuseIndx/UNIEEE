@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EEE Year 1 Quest</title>
+<meta name="claude:search" content="EEE Year 1 Quest is a revision game and study planner for a first-year electronic and electrical engineering degree, with one world per module: circuits, device physics, communications, digital electronics and microcontrollers, engineering maths, numerical methods and a design project. Each level has notes with worked examples and a Cornell-style notes area, a live interactive lab and a randomised challenge; module exams, a final exam and a dated revision plan with deadlines track progress. It looks like a printed circuit board.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#000000);--card:light-dark(#ffffff,#0b0b0b);--pcb:light-dark(#f1f1f1,#1b1b1b);--ink:light-dark(#111111,#f2f2f2);--mu:light-dark(#555555,#a8a8a8);--ln:light-dark(#d6d6d6,#363636);--cu:light-dark(#111111,#f2f2f2);--sig:light-dark(#8a8a8a,#8a8a8a);--ok:light-dark(#1f8a4c,#5fd48f);--bad:light-dark(#c23a30,#ff7d70)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Chakra Petch",system-ui,sans-serif;line-height:1.05;margin:0}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:10px;border:2px solid var(--ln);background:var(--card);padding:0 16px;font-weight:600}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--cu);outline-offset:2px}
+.pri{background:var(--cu);border-color:var(--cu);color:light-dark(#fff,#000)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+.num{font-family:"IBM Plex Mono",monospace}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.nav{display:flex;gap:6px}.nav button[aria-current=page]{border-color:var(--cu);box-shadow:inset 0 -3px 0 var(--cu)}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;align-items:center;margin-bottom:16px}
+.hero h2{font-size:clamp(30px,6vw,48px)}.hero p{color:var(--mu);max-width:60ch}
+.next{border-left:8px solid var(--wc);display:grid;gap:8px}.next small{color:var(--mu)}.next b{font-size:18px}.next button{justify-self:start}
+.lv{border-top:6px solid var(--wc,var(--ln))}
+.prog{display:block;height:8px;border-radius:4px;background:var(--ln);overflow:hidden}.prog i{display:block;height:100%;background:var(--wc)}
+.due{font-style:normal;color:var(--mu);font-size:12px;letter-spacing:0}
+.intro{justify-content:flex-start}
+.tl{position:relative;padding-top:24px}.months{position:relative;height:18px;margin-left:4.5em}.months span{position:absolute;font-size:12px;color:var(--mu);transform:translateX(-2px)}
+.tlrow{display:grid;grid-template-columns:4.5em 1fr;align-items:center;height:30px}.tlrow span{font-size:12px;font-weight:600}.tlrow div{position:relative;height:22px;background:var(--pcb);border-radius:4px}
+.tlrow b{position:absolute;top:0;bottom:0;border-radius:4px;color:var(--bg);font-size:11px;font-weight:600;overflow:hidden;white-space:nowrap;padding:3px 5px;text-overflow:ellipsis}
+.now{position:absolute;top:18px;bottom:0;width:2px;background:var(--bad)}
+.plan{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:16px;margin-top:16px}
+.plan section{background:var(--card);border:2px solid var(--ln);border-radius:14px;padding:14px}.plan h3{font-size:18px;margin-bottom:8px}
+.plan ul{list-style:none;margin:0;padding:0}.plan li{display:grid;grid-template-columns:6.5em 1fr auto;gap:8px;align-items:center;padding:6px 0 6px 10px;border-left:4px solid var(--wc);margin-bottom:6px;font-size:14px}
+.plan li time{font-weight:600;font-size:13px}.plan li em{font-style:normal;font-weight:600;color:var(--wc)}.plan li button{min-height:36px;padding:0 10px;font-size:13px}
+.plan li.ok{opacity:.55}.plan li.ok span{text-decoration:line-through}.plan li.late time{color:var(--bad)}
+.wex{border-bottom:1px solid var(--ln);padding-bottom:10px;margin-bottom:10px}.wex summary{cursor:pointer;font-weight:600;color:var(--cu);min-height:32px}
+.cornell textarea{width:100%;min-height:110px;border:2px solid var(--ln);border-radius:10px;background:var(--bg);padding:10px;font:16px/1.5 "IBM Plex Sans",sans-serif;margin-top:4px}
+.cornell label{display:block;font-weight:600;font-size:14px;margin-bottom:10px}.cg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:10px}@media(max-width:600px){.cg{grid-template-columns:1fr}}
+.opts{display:grid;gap:8px}.opts button{text-align:left;padding:10px 14px;font-weight:500}.opts .right{border-color:var(--ok);box-shadow:inset 4px 0 0 var(--ok)}.opts .wrong{border-color:var(--bad);box-shadow:inset 4px 0 0 var(--bad)}
+.code{background:var(--pcb);border-radius:10px;padding:10px 12px;font:14px/1.5 "IBM Plex Mono",monospace;overflow-x:auto;margin:10px 0}
+.qt pre{margin:10px 0}
+.bits{display:flex;gap:3px;align-items:center;margin:6px 0;flex-wrap:wrap}.bits span{width:4.5em;font-size:13px;font-weight:600}.bits i{font-style:normal;width:30px;height:34px;display:grid;place-items:center;border:2px solid var(--ln);border-radius:6px;font-family:"IBM Plex Mono",monospace}.bits i.on{background:var(--cu);border-color:var(--cu);color:light-dark(#fff,#000)}
+.hx{padding:6px 0}.hx hr{border:0;border-top:2px solid var(--ink);margin:6px 0}
+.hb div{display:grid;grid-template-columns:8em minmax(0,1fr) 6em;gap:8px;align-items:center;margin:6px 0;font-size:14px}.hb b{display:block;height:18px;border-radius:4px}.hb em{font-style:normal;font-family:"IBM Plex Mono",monospace;font-size:13px}
+.tt{border-collapse:collapse;margin:6px 0;font-family:"IBM Plex Mono",monospace;font-size:14px}.tt th,.tt td{border:1px solid var(--ln);padding:4px 10px;text-align:center}.tt tr.cur td{background:var(--pcb);font-weight:700}.km td.one{background:var(--cu);color:light-dark(#fff,#000)}
+.bigexpr{font:600 18px "IBM Plex Mono",monospace;margin:6px 0 10px;overflow-wrap:anywhere}
+.spec{display:flex;align-items:flex-end;gap:4px;height:120px;border-bottom:2px solid var(--ln)}.spec div{flex:1;background:var(--cu);border-radius:3px 3px 0 0;min-height:2px}
+.countrow{display:flex;flex-wrap:wrap;gap:6px}.countrow span{font-family:"IBM Plex Mono",monospace;background:var(--pcb);padding:3px 8px;border-radius:6px}
+.led{fill:var(--pcb);stroke:var(--ink);stroke-width:2}.led.on{fill:var(--cu)}.gb{fill:var(--card)}.sg{stroke:var(--ln)}.sg.on{stroke:var(--ink)}
+.pl .mkd{fill:var(--cu)}.pl .nz{fill:var(--sig);opacity:.45}.pl .dt{fill:var(--ink)}
+.pane p{margin-top:0}
+.backup{margin-top:16px}.backup textarea{width:100%;min-height:90px;border:2px solid var(--ln);border-radius:10px;background:var(--bg);padding:10px;font:13px/1.4 "IBM Plex Mono",monospace;margin:8px 0;overflow-wrap:anywhere}.brow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+</style>
+<style>
+header{background:var(--bg);border-bottom:2px solid var(--ink)}
+header .wrap{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding-block:14px}
+header h1{font-size:clamp(28px,6vw,44px)}
+header h1 button{all:unset;cursor:pointer}
+.sub{color:var(--mu);font-size:14px;margin-top:4px}
+.xp{display:flex;gap:14px;align-items:center;background:var(--card);border:2px solid var(--ln);border-radius:12px;padding:8px 14px}
+.xp b{font-family:"Chakra Petch";font-size:22px;color:var(--cu)}
+.bar{height:8px;border-radius:4px;background:var(--ln);overflow:hidden;width:120px}
+.bar i{display:block;height:100%;background:var(--cu)}
+</style>
+<header><div class="wrap">
+  <div><h1><button data-act="home">EEE Year 1 Quest</button></h1><div class="sub">Every Leeds first-year module, as a game with notes and a deadline plan</div></div><nav class="nav"><button data-act="home">Worlds</button><button data-act="plan">Plan &amp; deadlines</button></nav>
+  <div class="xp"><div><b id="xpv">0</b> <span>XP</span></div><div><div id="rank" style="font-size:13px;font-weight:600">Breadboard novice</div><div class="bar"><i id="xpb" style="width:0"></i></div></div></div>
+</div></header>
+
+<style>
+main{padding-block:20px 40px}
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px;position:relative}
+.lv{position:relative;text-align:left;display:grid;grid-template-columns:72px 1fr;gap:4px 14px;align-items:center;padding:14px;border-radius:14px;border:2px solid var(--ln);background:var(--card);min-height:120px}
+
+
+.lv svg{width:72px;height:72px;grid-row:span 3;background:var(--pcb);border-radius:10px}
+.lv h3{font-size:19px}
+.lv small{color:var(--mu);font-size:13px;line-height:1.35;display:block}
+.lv[disabled]{opacity:.45;cursor:not-allowed}
+.stars{color:var(--cu);letter-spacing:2px;font-size:15px}
+.lv.boss{border-color:var(--ink);background:var(--pcb)}
+.intro{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:end;margin-bottom:18px}
+.intro p{margin:0;max-width:62ch;color:var(--mu)}
+</style>
+<main class="wrap" id="app"></main>
+
+<style>
+.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.top h2{font-size:clamp(26px,5vw,38px);flex:1 1 260px}
+.tabs{display:flex;gap:6px;background:var(--pcb);padding:4px;border-radius:12px}
+.tabs button{border:0;background:transparent}
+.tabs button[aria-selected=true]{background:var(--card);box-shadow:0 0 0 2px var(--cu)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
+.pane{background:var(--card);border:2px solid var(--ln);border-radius:14px;padding:16px}
+.pane h3{font-size:18px;margin-bottom:10px}
+.ckt{width:100%;max-width:460px;display:block;margin:0 auto}
+.ckt text,.pl text{fill:var(--ink);font:12px "IBM Plex Sans",sans-serif}
+.w,.c{stroke:var(--ink);stroke-width:2;fill:none;stroke-linecap:round}
+.df{fill:var(--ink)}.j{fill:var(--ink)}.ah{fill:var(--cu)}.tm{fill:var(--card);stroke:var(--ink);stroke-width:2}
+.fl{stroke:var(--cu);stroke-width:3.5;stroke-dasharray:2 12;stroke-linecap:round;display:none}
+.live .fl{display:inline;animation:fl var(--sp,1s) linear infinite}
+@keyframes fl{to{stroke-dashoffset:-14}}
+.pl{width:100%;display:block}
+.pl .ax{stroke:var(--ln);stroke-width:1}
+.pl .s1{stroke:var(--sig);stroke-width:2.5;fill:none}
+.pl .s2{stroke:var(--cu);stroke-width:2.5;fill:none}
+.pl .s3{stroke:var(--mu);stroke-width:1.5;fill:none;stroke-dasharray:4 4}
+.pl .mk{fill:var(--cu);stroke:var(--card);stroke-width:2}
+.pl .tk{fill:var(--mu)!important;font-size:10px!important}
+.ct{display:grid;grid-template-columns:7.5em minmax(0,1fr) 6.5em;gap:10px;align-items:center;min-height:44px}
+.ct span{font-size:14px;font-weight:600}
+.ct output{font-family:"IBM Plex Mono",monospace;font-size:14px;text-align:right}
+.ct select{min-height:44px;border-radius:10px;border:2px solid var(--ln);background:var(--card);padding:0 8px;grid-column:span 2;font-size:16px}
+input[type=range]{width:100%;accent-color:var(--cu);height:32px}
+.rd{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:12px}
+.rd div{background:var(--pcb);border-radius:10px;padding:8px 10px}
+.rd small{display:block;color:var(--mu);font-size:13px}
+.rd b{font-family:"IBM Plex Mono",monospace;font-size:17px;font-weight:500}
+.note{margin-top:12px;padding:10px 12px;border-left:4px solid var(--cu);background:var(--pcb);border-radius:0 10px 10px 0;font-size:15px}
+.kvl{display:flex;height:34px;border-radius:8px;overflow:hidden;margin-top:8px;font-size:13px;font-weight:600}
+.kvl div{display:flex;align-items:center;justify-content:center;color:#fff;white-space:nowrap;overflow:hidden}
+.ideas{margin:0;padding-left:20px}.ideas li{margin-bottom:6px}
+.scope{background:#000;border-radius:10px;width:100%;display:block}
+</style>
+
+<style>
+.qhead{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.dots{display:flex;gap:6px}
+.dots i{width:14px;height:14px;border-radius:50%;background:var(--ln)}
+.dots i.ok{background:var(--ok)}.dots i.no{background:var(--bad)}.dots i.cur{box-shadow:0 0 0 3px var(--cu)}
+.qt{font-size:18px;margin:0 0 12px;max-width:62ch}
+.ans{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.ans input{width:10em;min-height:44px;border-radius:10px;border:2px solid var(--ln);background:var(--bg);padding:0 12px;font-size:18px;font-family:"IBM Plex Mono",monospace}
+.unit{font-weight:600;font-size:18px;margin-right:6px}
+.fb{margin-top:14px;padding:12px 14px;border-radius:10px;border:2px solid}
+.fb.ok{border-color:var(--ok)}.fb.no{border-color:var(--bad)}
+.fb h4{margin:0 0 6px;font-family:"Chakra Petch";font-size:18px}
+.hint{margin-top:10px;color:var(--mu);font-size:15px}
+.end{text-align:center;padding:24px 10px}
+.end .big{font-family:"Chakra Petch";font-size:52px;color:var(--cu);letter-spacing:6px}
+footer{color:var(--mu);font-size:13px;padding:0 16px 30px;max-width:1240px;margin:0 auto}
+footer a{color:var(--sig)}
+</style>
+<footer>Modules and topics follow the Leeds BEng/MEng Electronic and Electrical Engineering Year 1 list and the 2026/27 <a href="https://catalogue.leeds.ac.uk/">module catalogue</a> (ELEC1130, 1201, 1401, 1620, 1701, 1703, 1801). Plan dates use the <a href="https://secretariat.leeds.ac.uk/home/almanac/">Leeds almanac</a>: Term 1 of 2027/28 starts 27 September 2027. Challenge numbers are random; numeric answers are checked within ±2.5%. Your progress and notes stay in this browser.</footer>
+
+<script>
+{
+const PI=Math.PI,$=s=>document.querySelector(s);
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const RV=[100,150,220,330,470,680,1000,1500,2200,3300,4700,6800,10000];
+const PRE=[[1e9,'G'],[1e6,'M'],[1e3,'k'],[1,''],[1e-3,'m'],[1e-6,'µ'],[1e-9,'n'],[1e-12,'p']];
+function eng(v,u='',d=3){if(!isFinite(v))return '—';if(Math.abs(v)<1e-15)return '0 '+u;const a=Math.abs(v);for(const[m,p]of PRE){if(a>=m*0.9995)return +(v/m).toPrecision(d)+' '+p+u}return +(v/1e-12).toPrecision(d)+' p'+u}
+const fR=r=>eng(r,'Ω'),r3=x=>+x.toPrecision(3);
+
+/* ---------- circuit drawing ---------- */
+const GAP={R:20,C:4,L:20,V:3,A:14,D:8,I:14,M:13};
+const SYM={
+R:'<polyline class=c points="-20,0 -15,-7 -9,7 -3,-7 3,7 9,-7 15,7 20,0"/>',
+C:'<line class=c x1=-4 y1=-11 x2=-4 y2=11 /><line class=c x1=4 y1=-11 x2=4 y2=11 />',
+L:'<path class=c d="M-20,0 a5,5 0 0,1 10,0 a5,5 0 0,1 10,0 a5,5 0 0,1 10,0 a5,5 0 0,1 10,0"/>',
+V:'<line class=c x1=-3 y1=-6 x2=-3 y2=6 /><line class=c x1=3 y1=-13 x2=3 y2=13 />',
+A:'<circle class=c r=14 /><path class=c d="M-8,0 q4,-9 8,0 t8,0"/>',
+D:'<path class=df d="M-8,-9 L-8,9 L8,0Z"/><line class=c x1=8 y1=-10 x2=8 y2=10 />',
+I:'<circle class=c r=14 /><path class=c d="M-8,0 H6 M1,-5 L7,0 L1,5"/>',
+M:'<circle class=c r=13 />'};
+const seg=(a,b,c,d)=>`<line class=w x1=${a} y1=${b} x2=${c} y2=${d} /><line class=fl x1=${a} y1=${b} x2=${c} y2=${d} />`;
+function W(...p){let s='';for(let i=0;i<p.length-2;i+=2)s+=seg(p[i],p[i+1],p[i+2],p[i+3]);return s}
+function el(t,x1,y1,x2,y2,lab='',s=1){
+  const dx=x2-x1,dy=y2-y1,len=Math.hypot(dx,dy),a=Math.atan2(dy,dx)*180/PI,mx=(x1+x2)/2,my=(y1+y2)/2,g=GAP[t],h=len/2;
+  let o=`<g transform="translate(${mx},${my}) rotate(${a})">${seg(-h,0,-g,0)}${seg(g,0,h,0)}${SYM[t]}</g>`;
+  if(t=='M')o+=`<text x=${mx} y=${my+4} text-anchor=middle>V</text>`;
+  if(lab){const nx=-dy/len*s,ny=dx/len*s,off=(t=='R'||t=='L')?16:24;const lx=mx+nx*off,ly=my+ny*(off+4)+4;
+    o+=`<text x=${lx.toFixed(1)} y=${ly.toFixed(1)} text-anchor=${nx>.5?'start':nx<-.5?'end':'middle'}>${lab}</text>`}
+  return o}
+const dot=(x,y)=>`<circle class=j cx=${x} cy=${y} r=3.5 />`;
+const term=(x,y,l,a='start')=>`<circle class=tm cx=${x} cy=${y} r=4.5 /><text x=${x+(a=='start'?10:-10)} y=${y+4} text-anchor=${a}>${l}</text>`;
+const gnd=(x,y)=>`<line class=c x1=${x} y1=${y} x2=${x} y2=${y+8} /><line class=c x1=${x-11} y1=${y+8} x2=${x+11} y2=${y+8} /><line class=c x1=${x-7} y1=${y+12} x2=${x+7} y2=${y+12} /><line class=c x1=${x-3} y1=${y+16} x2=${x+3} y2=${y+16} />`;
+const txt=(x,y,t,a='middle')=>`<text x=${x} y=${y} text-anchor=${a}>${t}</text>`;
+const svg=(i,vb='0 0 340 180')=>`<svg class=ckt viewBox="${vb}" role=img aria-label="circuit diagram">${i}</svg>`;
+function arrow(x1,y1,x2,y2,lab){const a=Math.atan2(y2-y1,x2-x1)*180/PI,mx=(x1+x2)/2,my=(y1+y2)/2;
+  return seg(x1,y1,x2,y2)+`<path class=ah transform="translate(${mx},${my}) rotate(${a})" d="M-7,-6 L6,0 L-7,6Z"/>`+txt(mx+(y1==y2?0:14),my+(y1==y2?-10:4),lab,y1==y2?'middle':'start')}
+
+const CK={
+series:(V,a,b,t='R')=>svg(el('V',60,140,60,40,V,-1)+el('R',60,40,290,40,a,-1)+el(t,290,40,290,140,b,1)+W(290,140,60,140)),
+sp:(V,a,b,c)=>svg(el('V',60,140,60,40,V,-1)+el('R',60,40,190,40,a,-1)+W(190,40,290,40)+el('R',190,40,190,140,b,1)+el('R',290,40,290,140,c,1)+W(290,140,60,140)+dot(190,40)+dot(190,140)),
+sup:(v1,v2,a,b,c)=>svg(el('V',50,140,50,40,v1,-1)+el('R',50,40,170,40,a,-1)+el('R',170,40,170,140,c,-1)+el('V',290,140,290,40,v2,1)+el('R',290,40,170,40,b,1)+W(170,140,50,140)+W(290,140,170,140)+dot(170,40)+dot(170,140)+txt(170,64,'')),
+kcl:(i1,i2,i3)=>svg(`<circle class=j cx=170 cy=90 r=6 />`+arrow(50,90,164,90,i1)+arrow(170,165,170,96,i2)+arrow(176,90,290,90,i3)+arrow(170,84,170,15,'I₄ = ?')),
+thev:(V,a,b,c,load)=>svg(el('V',50,140,50,40,V,-1)+el('R',50,40,160,40,a,-1)+el('R',160,40,160,140,b,1)+(c?el('R',160,40,260,40,c,-1):W(160,40,260,40))+(load?el('R',260,40,260,140,load,-1):term(260,40,'a')+term(260,140,'b'))+W(260,140,50,140)+dot(160,40)+dot(160,140)),
+rlc:(V,r,l,c)=>svg(el('A',60,140,60,40,V,-1)+el('R',60,40,170,40,r,-1)+el('L',170,40,290,40,l,-1)+el('C',290,40,290,140,c,1)+W(290,140,60,140)),
+rcac:(V,r,c,t='C')=>svg(el('A',60,140,60,40,V,-1)+el('R',60,40,290,40,r,-1)+el(t,290,40,290,140,c,1)+W(290,140,60,140)),
+diode:(V,r)=>svg(el('V',60,140,60,40,V,-1)+el('D',60,40,290,40,'D (0.7 V)',-1)+el('R',290,40,290,140,r,1)+W(290,140,60,140)),
+rect:(V,c,r,full)=>svg(el('A',50,140,50,40,V,-1)+el('D',50,40,190,40,full?'bridge (2 diodes conduct)':'D',-1)+el('C',190,40,190,140,c,1)+W(190,40,290,40)+el('R',290,40,290,140,r,1)+W(290,140,190,140,50,140)+dot(190,40)+dot(190,140)),
+meter:(V,a,b,m)=>svg(el('V',60,140,60,40,V,-1)+el('R',60,40,190,40,a,-1)+el('R',190,40,190,140,b,1)+W(190,40,290,40)+el('M',290,40,290,140,m,1)+W(290,140,60,140)+dot(190,40)+dot(190,140)),
+bjt:(vbb,rb,rc,vcc)=>svg(txt(240,14,'V<tspan dy=3 font-size=9>CC</tspan><tspan dy=-3> = '+vcc+'</tspan>')+el('R',240,22,240,66,rc,-1)+W(240,66,240,74,221,88)+`<line class=c x1=220 y1=80 x2=220 y2=110 /><circle class=c cx=228 cy=95 r=24 />`+W(221,102,240,116,240,160)+`<path class=ah transform="translate(234,111.6) rotate(36)" d="M-7,-6 L6,0 L-7,6Z"/>`+el('R',100,95,220,95,rb,-1)+el('V',100,160,100,95,vbb,-1)+W(100,160,240,160)+gnd(240,160)+txt(252,76,'C','start')+txt(252,122,'E','start')+txt(206,88,'B','end'),'0 0 340 185'),
+opamp:(mode,a,b,vin)=>{const tri='<path class=c d="M170,55 L170,135 L245,95Z"/>'+txt(180,79,'−')+txt(180,119,'+')+W(245,95,295,95)+term(295,95,'Vout','end').replace(/x=285/,'x=300')+dot(265,95);
+  let o=tri+W(265,95,265,30);
+  if(mode=='inv')o+=term(40,75,vin)+el('R',40,75,130,75,a,-1)+W(130,75,170,75)+W(130,75,130,30)+el('R',130,30,265,30,b,-1)+W(170,115,150,115,150,140)+gnd(150,140)+dot(130,75);
+  else if(mode=='non')o+=term(40,115,vin)+W(40,115,170,115)+W(170,75,130,75)+el('R',130,75,130,150,a,1)+gnd(130,150)+W(130,75,130,30)+el('R',130,30,265,30,b,-1)+dot(130,75);
+  else o+=term(30,55,vin[0])+el('R',30,55,115,55,a[0],-1)+W(115,55,130,55,130,75)+term(30,105,vin[1])+el('R',30,105,115,105,a[1],1)+W(115,105,130,105,130,75)+W(130,75,170,75,)+W(130,75,130,30)+el('R',130,30,265,30,b,-1)+W(170,115,150,115,150,150)+gnd(150,150)+dot(130,75);
+  return svg(o,'0 0 340 175')},
+hpf:(r,c)=>svg(term(40,40,'Vin')+el('C',40,40,190,40,c,-1)+W(190,40,290,40)+el('R',190,40,190,140,r,1)+term(290,40,'Vout','end')+W(40,140,290,140)+term(40,140,'')+term(290,140,'','end')+dot(190,40)+dot(190,140)),
+lpf:(r,c)=>svg(term(40,40,'Vin')+el('R',40,40,190,40,r,-1)+W(190,40,290,40)+el('C',190,40,190,140,c,1)+term(290,40,'Vout','end')+W(40,140,290,140)+term(40,140,'')+term(290,140,'','end')+dot(190,40)+dot(190,140))
+};
+
+/* ---------- plots ---------- */
+function plot(series,o){const Wd=320,H=o.h||180,L=40,R=10,T=20,B=26,xr=o.xr,yr=o.yr;
+  const X=x=>L+(x-xr[0])/(xr[1]-xr[0])*(Wd-L-R),Y=y=>T+(1-(y-yr[0])/(yr[1]-yr[0]))*(H-T-B);
+  let s='';const xt=o.xt||[0,1,2,3,4].map(i=>{const v=xr[0]+i*(xr[1]-xr[0])/4;return[v,r3(v)]});const yt=o.yt||[0,1,2,3,4].map(i=>{const v=yr[0]+i*(yr[1]-yr[0])/4;return[v,r3(v)]});
+  for(const[v,l]of xt)s+=`<line class=ax x1=${X(v)} y1=${T} x2=${X(v)} y2=${H-B} /><text class=tk x=${X(v)} y=${H-B+13} text-anchor=middle>${l}</text>`;
+  for(const[v,l]of yt)s+=`<line class=ax x1=${L} y1=${Y(v)} x2=${Wd-R} y2=${Y(v)} /><text class=tk x=${L-4} y=${Y(v)+3} text-anchor=end>${l}</text>`;
+  for(const h of o.hl||[])s+=`<line class=s3 x1=${L} y1=${Y(h[0])} x2=${Wd-R} y2=${Y(h[0])} /><text class=tk x=${Wd-R-2} y=${Y(h[0])-4} text-anchor=end>${h[1]}</text>`;
+  for(const sr of series)s+=`<polyline class=${sr.c} points="${sr.p.map(([x,y])=>X(x).toFixed(1)+','+Y(Math.max(yr[0],Math.min(yr[1],y))).toFixed(1)).join(' ')}"/>`;
+  for(const d of o.dots||[])s+=`<circle class=${d[2]||'dt'} cx=${X(d[0]).toFixed(1)} cy=${Y(d[1]).toFixed(1)} r=${d[3]||3} />`;
+  for(const m of o.mk||[])s+=`<circle class=mk cx=${X(m[0])} cy=${Y(m[1])} r=6 />`+(m[2]?`<text x=${X(m[0])+9} y=${Y(m[1])-8}>${m[2]}</text>`:'');
+  s+=`<text class=tk x=${Wd-R} y=${H-2} text-anchor=end>${o.xl||''}</text><text class=tk x=4 y=11 text-anchor=start>${o.yl||''}</text>`;
+  return `<svg class=pl viewBox="0 0 ${Wd} ${H}">${s}</svg>`}
+const legend=l=>`<div style="display:flex;gap:14px;font-size:13px;color:var(--mu);margin-top:4px">${l.map(([c,t])=>`<span><i style="display:inline-block;width:14px;height:3px;background:var(${c});vertical-align:middle;margin-right:5px"></i>${t}</span>`).join('')}</div>`;
+function scope(fn,vdiv,tdiv){const g=32,w=320,h=256;let s='';
+  for(let i=0;i<=10;i++)s+=`<line x1=${i*g} y1=0 x2=${i*g} y2=${h} stroke="#444" stroke-width=${i==5?1.6:.8} />`;
+  for(let j=0;j<=8;j++)s+=`<line x1=0 y1=${j*g} x2=${w} y2=${j*g} stroke="#444" stroke-width=${j==4?1.6:.8} />`;
+  const p=[];for(let k=0;k<=400;k++){const t=k/400*10*tdiv;const y=h/2-fn(t)/vdiv*g;p.push((k/400*w).toFixed(1)+','+Math.max(-4,Math.min(h+4,y)).toFixed(1))}
+  s+=`<polyline points="${p.join(' ')}" fill=none stroke="#ffffff" stroke-width=2.2 />`;
+  s+=`<text x=6 y=${h-8} fill="#ffffff" font-size=12 font-family="IBM Plex Mono">${eng(vdiv,'V')}/div   ${eng(tdiv,'s')}/div</text>`;
+  return `<svg class=scope viewBox="0 0 ${w} ${h}" role=img aria-label="oscilloscope screen">${s}</svg>`}
+const sine=(A,T,n=2,ph=0)=>{const p=[];for(let k=0;k<=200;k++){const t=k/200*n*T;p.push([t,A*Math.sin(2*PI*t/T-ph)])}return p};
+
+const rint=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function mc(t,ok,bad,h,s,svg){const o=shuf([ok,...bad]);return{t,o,a:o.indexOf(ok),u:'',h,s,svg}}
+const code=c=>`<pre class=code>${c.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</pre>`;
+const bin=(v,n=8)=>((v>>>0)&((1<<n)-1)).toString(2).padStart(n,'0');
+const bitbox=(v,n=8,lab='')=>`<div class=bits>${lab?`<span>${lab}</span>`:''}${bin(v,n).split('').map(b=>`<i class=${b=='1'?'on':''}>${b}</i>`).join('')}</div>`;
+const html=h=>`<div class=hx>${h}</div>`;
+const hbars=rows=>`<div class=hb>${rows.map(([l,v,mx,t,c])=>`<div><span>${l}</span><b style="width:${Math.max(1,Math.min(100,v/mx*100))}%;background:var(${c||'--cu'})"></b><em>${t}</em></div>`).join('')}</div>`;
+/* logic gates */
+function gate(g,a,b,y){const one=g=='NOT',bub=/^N/.test(g)&&g!='NOT'||g=='NOT';let o='';
+ const ins=one?[[90,a]]:[[62,a],[118,b]];
+ for(const[yy,v]of ins)o+=`<line class=w x1=40 y1=${yy} x2=150 y2=${yy} /><text x=24 y=${yy+5} text-anchor=middle>${v}</text>`;
+ const body=g.replace(/^N(?!OT)/,'');let end=220;
+ if(one){o+='<path class="c gb" d="M140,50 L140,130 L210,90Z"/>';end=210}
+ else if(body=='AND')o+='<path class="c gb" d="M140,48 H180 A42,42 0 0 1 180,132 H140 Z"/>';
+ else{o+='<path class="c gb" d="M132,48 Q200,48 224,90 Q200,132 132,132 Q160,90 132,48Z"/>';end=224;if(body=='XOR')o+='<path class=c d="M120,48 Q148,90 120,132"/>'}
+ if(bub){o+=`<circle class="c gb" cx=${end+7} cy=90 r=7 />`;end+=14}
+ o+=`<line class=w x1=${end} y1=90 x2=290 y2=90 /><circle cx=305 cy=90 r=13 class="led ${y===1?'on':''}"/><text x=305 y=124 text-anchor=middle>${y}</text><text x=180 y=164 text-anchor=middle>${g}</text>`;
+ return svg(o)}
+const GATES={AND:(a,b)=>a&b,OR:(a,b)=>a|b,NAND:(a,b)=>1-(a&b),NOR:(a,b)=>1-(a|b),XOR:(a,b)=>a^b,XNOR:(a,b)=>1-(a^b),NOT:a=>1-a};
+/* seven segment */
+const SEG=['abcdef','bc','abdeg','abcdg','bcfg','acdfg','acdefg','abc','abcdefg','abcdfg'];
+function seg7(d){const on=SEG[d]||'',P={a:'M110,20 H170',b:'M178,28 V82',c:'M178,98 V152',d:'M110,160 H170',e:'M102,98 V152',f:'M102,28 V82',g:'M110,90 H170'};
+ return svg(Object.entries(P).map(([k,p])=>`<path d="${p}" stroke-width=12 stroke-linecap=round class="sg ${on.includes(k)?'on':''}"/><text x=${k=='b'||k=='c'?196:k=='e'||k=='f'?84:140} y=${{a:14,b:58,c:128,d:182,e:128,f:58,g:84}[k]} text-anchor=middle class=tk>${k}</text>`).join(''),'0 0 280 190')}
+let seed=1;const srand=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const gauss=()=>{let u=0,v=0;while(!u)u=srand();v=srand();return Math.sqrt(-2*Math.log(u))*Math.cos(2*PI*v)};
+const logT=(a,b,u='')=>{const t=[];for(let k=Math.ceil(a);k<=b;k++)t.push([k,eng(10**k,u,2).replace(/ /,'')]);return t};
+const sci=x=>{if(!(x>0))return '0';const e=Math.floor(Math.log10(x)+1e-9);return +(x/10**e).toFixed(2)+'×10^'+e};
+const WORLDS=[];
+const ICON={T:'<line class=c x1=-6 y1=-12 x2=-6 y2=12 /><circle class=c cx=0 cy=0 r=15 /><path class=c d="M-6,-5 L10,-14 M-6,5 L10,14 M-26,0 H-6"/>',O:'<path class=c d="M-12,-15 L-12,15 L16,0Z M-26,-7 H-12 M-26,7 H-12 M16,0 H26"/>'};
+function icon(k){return `<svg viewBox="-34 -34 68 68" aria-hidden=true>${ICON[k]||el(k,-30,0,30,0)}</svg>`}
+WORLDS.push({id:"cir",n:"Circuit Analysis and Design",code:"ELEC1130",cr:20,ic:"R",k:"Kirchhoff to op-amps: analysis, transients, AC, diodes, transistors",lv:[
+{n:'Ohm & Kirchhoff',k:'KCL, KVL, Ohm’s law, resistor networks, dividers, superposition',ic:'R',
+ ideas:['V = I R; power P = V I = I²R = V²/R','KVL: voltages round any loop sum to zero','KCL: currents into a node equal currents out','Series: R = R1 + R2. Parallel: 1/R = 1/R1 + 1/R2','Divider: Vout = V·R2/(R1+R2)','Superposition: switch off all but one source (V→short, I→open), add the results'],
+ ctr:[{id:'V',l:'Supply V',mn:0,mx:24,st:.5,v:12,f:v=>eng(v,'V')},{id:'R1',l:'R1',mn:100,mx:10000,st:100,v:1000,f:fR},{id:'R2',l:'R2',mn:100,mx:10000,st:100,v:2200,f:fR}],
+ sim(v){const I=v.V/(v.R1+v.R2),V1=I*v.R1,V2=I*v.R2;const p=v.V?V1/v.V*100:50;
+  return{ck:CK.series(eng(v.V,'V'),'R1 '+fR(v.R1),'R2 '+fR(v.R2)),I,plot:`<h3>KVL: the loop adds up</h3><div class=kvl><div style="width:${p}%;background:var(--sig)">V₁ ${eng(V1,'V')}</div><div style="width:${100-p}%;background:var(--cu)">V₂ ${eng(V2,'V')}</div></div><div style="font-size:14px;color:var(--mu);margin-top:6px">V₁ + V₂ = ${eng(V1+V2,'V')} = supply</div>`,
+  rd:[['Current I',eng(I,'A')],['V across R1',eng(V1,'V')],['V across R2',eng(V2,'V')],['Total power',eng(v.V*I,'W')],['R total',fR(v.R1+v.R2)]],note:'Make R2 ten times R1 and watch nearly all of the supply appear across R2. That is the potential divider.'}},
+ q:[
+ ()=>{const V=pick([5,9,12,15,24]),a=pick(RV),b=pick(RV),I=V/(a+b);return{t:`A ${V} V battery drives R1 = ${fR(a)} and R2 = ${fR(b)} in series. What current flows?`,svg:CK.series(V+' V','R1 '+fR(a),'R2 '+fR(b)),a:I*1e3,u:'mA',h:'Series resistances add, then I = V / R.',s:`R = ${fR(a)} + ${fR(b)} = ${fR(a+b)}<br>I = ${V} V ÷ ${fR(a+b)} = <b>${eng(I,'A')}</b>`}},
+ ()=>{const V=pick([5,9,12,15,24]),a=pick(RV),b=pick(RV),vo=V*b/(a+b);return{t:`What is the voltage across R2 in this potential divider?`,svg:CK.series(V+' V','R1 '+fR(a),'R2 '+fR(b)),a:vo,u:'V',h:'Vout = V × R2 / (R1 + R2)',s:`V₂ = ${V} × ${fR(b)} / ${fR(a+b)} = <b>${eng(vo,'V')}</b>`}},
+ ()=>{const V=pick([6,9,12,18]),a=pick(RV),b=pick(RV),c=pick(RV),p=b*c/(b+c),I=V/(a+p);return{t:`R2 and R3 are in parallel, and that pair is in series with R1. Find the current drawn from the supply.`,svg:CK.sp(V+' V','R1 '+fR(a),'R2 '+fR(b),'R3 '+fR(c)),a:I*1e3,u:'mA',h:'Combine R2 ∥ R3 = R2R3/(R2+R3) first, then add R1.',s:`R2∥R3 = ${fR(p)}<br>R = ${fR(a)} + ${fR(p)} = ${fR(a+p)}<br>I = ${V} / ${fR(a+p)} = <b>${eng(I,'A')}</b>`}},
+ ()=>{const i1=pick([12,15,20,25]),i2=pick([4,6,8,10]),i3=pick([3,5,7,9]),i4=i1+i2-i3;return{t:`At this node, I₁ = ${i1} mA and I₂ = ${i2} mA flow in; I₃ = ${i3} mA flows out. How much flows out as I₄?`,svg:CK.kcl('I₁ = '+i1+' mA','I₂ = '+i2+' mA','I₃ = '+i3+' mA'),a:i4,u:'mA',h:'KCL: total in = total out.',s:`${i1} + ${i2} = ${i3} + I₄ → I₄ = <b>${i4} mA</b>`}},
+ ()=>{const v1=pick([5,10,12]),v2=pick([3,6,9]),a=pick([1000,2200,4700]),b=pick([1000,2200,4700]),c=pick([1000,2200,4700]);const vx=(v1/a+v2/b)/(1/a+1/b+1/c);const A=v1*(b*c/(b+c))/(a+b*c/(b+c)),B=v2*(a*c/(a+c))/(b+a*c/(a+c));return{t:`Use superposition to find the voltage across R3 (the middle resistor).`,svg:CK.sup(v1+' V',v2+' V','R1 '+fR(a),'R2 '+fR(b),'R3 '+fR(c)),a:vx,u:'V',h:'Short V2 and find V across R3 from V1 alone (a divider with R2∥R3). Repeat with V1 shorted. Add.',s:`From V1 alone: ${eng(A,'V')}<br>From V2 alone: ${eng(B,'V')}<br>Total = <b>${eng(vx,'V')}</b>`}}
+ ]},
+{n:'Thévenin & Norton',k:'Ideal and real sources, loads, equivalent circuits, maximum power',ic:'I',
+ ideas:['Vth = open-circuit voltage at the terminals','Rth = resistance seen with every source switched off','Norton: In = Vth/Rth, with Rn = Rth in parallel','A real source = ideal source + internal resistance','Maximum power when RL = Rth: Pmax = Vth²/(4Rth)'],
+ ctr:[{id:'Vs',l:'Source Vs',mn:0,mx:20,st:.5,v:12,f:v=>eng(v,'V')},{id:'R1',l:'R1',mn:100,mx:10000,st:100,v:1000,f:fR},{id:'R2',l:'R2',mn:100,mx:10000,st:100,v:1000,f:fR},{id:'RL',l:'Load RL',mn:10,mx:10000,st:10,v:470,f:fR}],
+ sim(v){const Vt=v.Vs*v.R2/(v.R1+v.R2),Rt=v.R1*v.R2/(v.R1+v.R2),IL=Vt/(Rt+v.RL),PL=IL*IL*v.RL,Pm=Vt*Vt/(4*Rt);const pts=[];for(let k=0;k<=120;k++){const lg=1+k/120*4,r=10**lg;pts.push([lg,Vt*Vt*r/(Rt+r)**2*1e3])}
+  return{ck:CK.thev(eng(v.Vs,'V'),'R1 '+fR(v.R1),'R2 '+fR(v.R2),0,'RL '+fR(v.RL)),I:v.Vs/(v.R1+v.R2*v.RL/(v.R2+v.RL)),plot:`<h3>Load power against RL</h3>`+plot([{c:'s2',p:pts}],{xr:[1,5],yr:[0,Math.max(Pm*1e3*1.15,1e-6)],xt:[[1,'10'],[2,'100'],[3,'1k'],[4,'10k'],[5,'100k']],xl:'RL (Ω, log)',yl:'P (mW)',mk:[[Math.log10(v.RL),PL*1e3,'you'],[Math.log10(Rt),Pm*1e3,'max']]}),
+  rd:[['Vth',eng(Vt,'V')],['Rth',fR(Rt)],['Norton In',eng(Vt/Rt,'A')],['Load current',eng(IL,'A')],['Load power',eng(PL,'W')],['Max possible',eng(Pm,'W')]],note:'Drag RL until the copper dot sits on the peak. It happens exactly when RL = Rth.'}},
+ q:[
+ ()=>{const V=pick([10,12,15,20]),a=pick(RV),b=pick(RV),vt=V*b/(a+b);return{t:`Find the Thévenin voltage at terminals a–b.`,svg:CK.thev(V+' V','R1 '+fR(a),'R2 '+fR(b)),a:vt,u:'V',h:'With a–b open no current leaves, so Vth is the divider voltage across R2.',s:`Vth = ${V} × ${fR(b)} / ${fR(a+b)} = <b>${eng(vt,'V')}</b>`}},
+ ()=>{const V=pick([10,12,15]),a=pick(RV),b=pick(RV),c=pick(RV),rt=a*b/(a+b)+c;return{t:`Find the Thévenin resistance seen at terminals a–b.`,svg:CK.thev(V+' V','R1 '+fR(a),'R2 '+fR(b),'R3 '+fR(c)),a:rt/1e3,u:'kΩ',h:'Replace the voltage source with a short. Then R1 ∥ R2, in series with R3.',s:`R1∥R2 = ${fR(a*b/(a+b))}<br>Rth = ${fR(a*b/(a+b))} + ${fR(c)} = <b>${fR(rt)}</b>`}},
+ ()=>{const V=pick([10,12,15]),a=pick(RV),b=pick(RV),c=pick(RV),vt=V*b/(a+b),rt=a*b/(a+b)+c,In=vt/rt;return{t:`What is the Norton current of this network (current that flows if a–b is shorted)?`,svg:CK.thev(V+' V','R1 '+fR(a),'R2 '+fR(b),'R3 '+fR(c)),a:In*1e3,u:'mA',h:'In = Vth / Rth.',s:`Vth = ${eng(vt,'V')}, Rth = ${fR(rt)}<br>In = <b>${eng(In,'A')}</b>`}},
+ ()=>{const V=pick([10,12,20]),a=pick(RV),b=pick(RV),vt=V*b/(a+b),rt=a*b/(a+b),P=vt*vt/(4*rt);return{t:`What is the maximum power this network can deliver to a load placed across a–b?`,svg:CK.thev(V+' V','R1 '+fR(a),'R2 '+fR(b)),a:P*1e3,u:'mW',h:'Find Vth and Rth, then Pmax = Vth² / (4 Rth) when RL = Rth.',s:`Vth = ${eng(vt,'V')}, Rth = ${fR(rt)}<br>Pmax = <b>${eng(P,'W')}</b>`}},
+ ()=>{const V=pick([10,12,15]),a=pick(RV),b=pick(RV),L=pick(RV),vt=V*b/(a+b),rt=a*b/(a+b),I=vt/(rt+L);return{t:`Using a Thévenin equivalent, find the current through the load RL.`,svg:CK.thev(V+' V','R1 '+fR(a),'R2 '+fR(b),0,'RL '+fR(L)),a:I*1e3,u:'mA',h:'Reduce everything left of RL to Vth in series with Rth, then I = Vth/(Rth + RL).',s:`Vth = ${eng(vt,'V')}, Rth = ${fR(rt)}<br>I = ${eng(vt,'V')} / ${fR(rt+L)} = <b>${eng(I,'A')}</b>`}}
+ ]},
+{n:'Capacitors & inductors',k:'Transient response, time constants, stored energy',ic:'C',
+ ideas:['Capacitor: i = C dv/dt; inductor: v = L di/dt','RC: τ = RC. RL: τ = L/R','Charging: v(t) = V(1 − e^(−t/τ)); discharging: v(t) = V₀e^(−t/τ)','After 1τ: 63%. After 5τ: effectively finished','Energy: ½CV² in a capacitor, ½LI² in an inductor'],
+ ctr:[{id:'V',l:'Supply V',mn:1,mx:20,st:.5,v:10,f:v=>eng(v,'V')},{id:'R',l:'R',mn:100,mx:10000,st:100,v:1000,f:fR},{id:'C',l:'C',mn:1,mx:100,st:1,v:10,f:v=>eng(v*1e-6,'F')},{id:'t',l:'Time (×τ)',mn:0,mx:5,st:.05,v:1,f:v=>v.toFixed(2)+' τ'},{id:'m',l:'Mode',sel:[['ch','Charging'],['dis','Discharging']],v:'ch'}],
+ sim(v){const tau=v.R*v.C*1e-6,ch=v.m=='ch',vc=t=>ch?v.V*(1-Math.exp(-t)):v.V*Math.exp(-t);const pts=[],ip=[];for(let k=0;k<=100;k++){const x=k/20;pts.push([x*tau*1e3,vc(x)]);ip.push([x*tau*1e3,v.V*Math.exp(-x)])}const t=v.t,i=v.V/v.R*Math.exp(-t);
+  return{ck:CK.series(eng(v.V,'V'),'R '+fR(v.R),'C '+eng(v.C*1e-6,'F'),'C'),I:i,plot:`<h3>Capacitor voltage over time</h3>`+plot([{c:'s3',p:ip},{c:'s1',p:pts}],{xr:[0,5*tau*1e3],yr:[0,v.V*1.05],xl:'t (ms)',yl:'v (V)',hl:[[v.V*(ch?.632:.368),(ch?'63%':'37%')+' at 1τ']],mk:[[t*tau*1e3,vc(t),'t = '+t.toFixed(2)+'τ']]})+legend([['--sig','v_C'],['--mu','i·R (current shape)']]),
+  rd:[['τ = RC',eng(tau,'s')],['v_C(t)',eng(vc(t),'V')],['i(t)',eng(i,'A')],['Energy now',eng(.5*v.C*1e-6*vc(t)**2,'J')],['5τ settles in',eng(5*tau,'s')]],note:'Slide time to 1τ: the capacitor is at 63% while charging, 37% while discharging. Current is largest at the instant of switching.'}},
+ q:[
+ ()=>{const R=pick(RV.slice(4)),C=pick([1,2.2,4.7,10,22,47,100]),t=R*C*1e-6;return{t:`What is the time constant of R = ${fR(R)} in series with C = ${C} µF?`,svg:CK.series('10 V','R '+fR(R),'C '+C+' µF','C'),a:t*1e3,u:'ms',h:'τ = R × C (ohms × farads = seconds).',s:`τ = ${fR(R)} × ${C} µF = <b>${eng(t,'s')}</b>`}},
+ ()=>{const V=pick([5,10,12]),R=pick(RV.slice(4)),C=pick([10,22,47,100]),k=pick([.5,1,2,3]),v=V*(1-Math.exp(-k));return{t:`The uncharged capacitor is switched onto the ${V} V supply at t = 0. What is its voltage after ${k}τ?`,svg:CK.series(V+' V','R '+fR(R),'C '+C+' µF','C'),a:v,u:'V',h:'v(t) = V (1 − e^(−t/τ))',s:`v = ${V}(1 − e^(−${k})) = <b>${eng(v,'V')}</b>`}},
+ ()=>{const V0=pick([5,10,12,20]),R=pick(RV.slice(5)),C=pick([10,47,100]),tau=R*C*1e-6,t=pick([.5,1,1.5,2])*tau,v=V0*Math.exp(-t/tau);return{t:`A capacitor charged to ${V0} V discharges through ${fR(R)} (C = ${C} µF). What is its voltage after ${eng(t,'s')}?`,svg:CK.series('switch off','R '+fR(R),'C '+C+' µF','C'),a:v,u:'V',h:'Find τ = RC, then v = V₀ e^(−t/τ).',s:`τ = ${eng(tau,'s')}<br>v = ${V0} e^(−${r3(t/tau)}) = <b>${eng(v,'V')}</b>`}},
+ ()=>{const V=pick([5,10,12]),R=pick([10,22,47,100,220]),L=pick([10,22,47,100]),k=pick([1,2]),I=V/R*(1-Math.exp(-k));return{t:`An RL circuit: ${V} V, R = ${fR(R)}, L = ${L} mH. What is the current after ${k}τ (τ = L/R)?`,svg:CK.series(V+' V','R '+fR(R),'L '+L+' mH','L'),a:I*1e3,u:'mA',h:'Final current is V/R; i(t) = (V/R)(1 − e^(−t/τ)).',s:`Final current = ${eng(V/R,'A')}<br>i = ${eng(V/R,'A')} × (1 − e^(−${k})) = <b>${eng(I,'A')}</b>`}},
+ ()=>{const C=pick([10,47,100,470,1000]),V=pick([5,12,24,50]),E=.5*C*1e-6*V*V;return{t:`How much energy is stored in a ${C} µF capacitor charged to ${V} V?`,a:E*1e3,u:'mJ',h:'E = ½ C V²',s:`E = ½ × ${C} µF × ${V}² = <b>${eng(E,'J')}</b>`}},
+ ()=>{const R=pick(RV.slice(4)),C=pick([10,22,47,100]),t=R*C*1e-6*Math.LN2;return{t:`How long does it take R = ${fR(R)}, C = ${C} µF to charge to half the supply voltage?`,svg:CK.series('V','R '+fR(R),'C '+C+' µF','C'),a:t*1e3,u:'ms',h:'Set 1 − e^(−t/τ) = 0.5, so t = τ ln 2.',s:`τ = ${eng(R*C*1e-6,'s')}; t = 0.693 τ = <b>${eng(t,'s')}</b>`}}
+ ]},
+{n:'AC circuits',k:'rms values, reactance, impedance, phase, resonance, AC power',ic:'A',
+ ideas:['Sine rms: Vrms = Vp/√2','Xc = 1/(2πfC); XL = 2πfL','Series: Z = R + j(XL − Xc); |Z| = √(R² + X²)','Phase φ = tan⁻¹(X/R); current leads in RC, lags in RL','Resonance f₀ = 1/(2π√LC): X = 0, |Z| = R','Average power P = Irms² R'],
+ ctr:[{id:'Vp',l:'Peak Vp',mn:1,mx:20,st:.5,v:10,f:v=>eng(v,'V')},{id:'f',l:'Frequency',mn:1,mx:5,st:.01,v:3,f:v=>eng(10**v,'Hz')},{id:'R',l:'R',mn:10,mx:1000,st:10,v:100,f:fR},{id:'L',l:'L',mn:1,mx:100,st:1,v:10,f:v=>eng(v*1e-3,'H')},{id:'C',l:'C',mn:.1,mx:10,st:.1,v:1,f:v=>eng(v*1e-6,'F')}],
+ sim(v){const f=10**v.f,w=2*PI*f,XL=w*v.L*1e-3,XC=1/(w*v.C*1e-6),X=XL-XC,Z=Math.hypot(v.R,X),ph=Math.atan2(X,v.R),Ip=v.Vp/Z,T=1e3/f,f0=1/(2*PI*Math.sqrt(v.L*1e-3*v.C*1e-6));
+  return{ck:CK.rlc(eng(v.Vp,'V')+' pk','R '+fR(v.R),'L '+eng(v.L*1e-3,'H'),'C '+eng(v.C*1e-6,'F')),I:Ip/Math.SQRT2,plot:`<h3>Voltage and current (normalised)</h3>`+plot([{c:'s1',p:sine(1,T)},{c:'s2',p:sine(1,T,2,ph)}],{xr:[0,2*T],yr:[-1.1,1.1],xl:'t (ms)',yt:[[-1,'−1'],[0,'0'],[1,'1']]})+legend([['--sig','v(t)'],['--cu','i(t)']]),
+  rd:[['XL',fR(XL)],['XC',fR(XC)],['|Z|',fR(Z)],['Phase φ',(ph*180/PI).toFixed(1)+'° '+(X>0?'(i lags)':X<0?'(i leads)':'')],['I rms',eng(Ip/Math.SQRT2,'A')],['Power',eng((Ip/Math.SQRT2)**2*v.R,'W')],['Resonance f₀',eng(f0,'Hz')]],note:'Sweep frequency to f₀: the two waves line up, |Z| falls to R and the current peaks.'}},
+ q:[
+ ()=>{const p=pick([10,12,15,24,325]);return{t:`A sine wave has a peak of ${p} V. What is its rms value?`,svg:plot([{c:'s1',p:sine(p,1)}],{xr:[0,2],yr:[-p*1.1,p*1.1],xl:'cycles',yl:'V'}),a:p/Math.SQRT2,u:'V',h:'Vrms = Vp / √2',s:`${p} / 1.414 = <b>${eng(p/Math.SQRT2,'V')}</b>`}},
+ ()=>{const f=pick([50,100,1000,5000]),C=pick([0.1,0.47,1,2.2,10]),X=1/(2*PI*f*C*1e-6);return{t:`What is the reactance of a ${C} µF capacitor at ${eng(f,'Hz')}?`,a:X,u:'Ω',h:'Xc = 1 / (2π f C)',s:`Xc = 1/(2π × ${f} × ${C}×10⁻⁶) = <b>${fR(X)}</b>`}},
+ ()=>{const f=pick([50,1000,10000]),L=pick([1,10,47,100]),X=2*PI*f*L*1e-3;return{t:`What is the reactance of a ${L} mH inductor at ${eng(f,'Hz')}?`,a:X,u:'Ω',h:'XL = 2π f L',s:`XL = 2π × ${f} × ${L}×10⁻³ = <b>${fR(X)}</b>`}},
+ ()=>{const f=pick([100,1000]),R=pick([100,220,470,1000]),C=pick([0.47,1,2.2]),X=1/(2*PI*f*C*1e-6),Z=Math.hypot(R,X);return{t:`Series RC at ${eng(f,'Hz')}: R = ${fR(R)}, C = ${C} µF. What is |Z|?`,svg:CK.rcac(f+' Hz','R '+fR(R),'C '+C+' µF'),a:Z,u:'Ω',h:'Find Xc, then |Z| = √(R² + Xc²).',s:`Xc = ${fR(X)}<br>|Z| = √(${R}² + ${r3(X)}²) = <b>${fR(Z)}</b>`}},
+ ()=>{const f=pick([100,1000]),R=pick([100,220,470,1000]),C=pick([0.47,1,2.2]),X=1/(2*PI*f*C*1e-6),ph=Math.atan(X/R)*180/PI;return{t:`In the same kind of series RC circuit (f = ${eng(f,'Hz')}, R = ${fR(R)}, C = ${C} µF), by how many degrees does the current lead the voltage?`,svg:CK.rcac(f+' Hz','R '+fR(R),'C '+C+' µF'),a:ph,u:'°',h:'φ = tan⁻¹(Xc / R)',s:`Xc = ${fR(X)}; φ = tan⁻¹(${r3(X)}/${R}) = <b>${ph.toFixed(1)}°</b>`}},
+ ()=>{const L=pick([1,10,47,100]),C=pick([10,47,100,470]),f0=1/(2*PI*Math.sqrt(L*1e-3*C*1e-9));return{t:`At what frequency does a series circuit with L = ${L} mH and C = ${C} nF resonate?`,svg:CK.rlc('~','R','L '+L+' mH','C '+C+' nF'),a:f0/1e3,u:'kHz',h:'f₀ = 1 / (2π √(LC))',s:`f₀ = 1/(2π√(${L}×10⁻³ × ${C}×10⁻⁹)) = <b>${eng(f0,'Hz')}</b>`}},
+ ()=>{const Vr=pick([10,12,24]),R=pick([100,220,470]),X=pick([100,150,330]),Z=Math.hypot(R,X),P=(Vr/Z)**2*R;return{t:`A ${Vr} V rms supply feeds R = ${fR(R)} in series with an inductor of reactance ${fR(X)}. What average power is dissipated?`,svg:CK.rcac(Vr+' V rms','R '+fR(R),'XL '+fR(X),'L'),a:P*1e3,u:'mW',h:'Only R dissipates power: Irms = Vrms/|Z|, P = Irms² R.',s:`|Z| = ${fR(Z)}, Irms = ${eng(Vr/Z,'A')}<br>P = <b>${eng(P,'W')}</b>`}}
+ ]},
+{n:'Test & measurement',k:'Lab safety, multimeters, oscilloscopes, meter loading, simulation',ic:'M',
+ ideas:['Voltmeters go in parallel; ammeters go in series (never across a supply)','A voltmeter has finite input resistance and loads high-resistance circuits','Scope: volts = divisions × V/div; time = divisions × time/div; f = 1/T','rms: sine A/√2, square A, triangle A/√3','Isolate and switch off before changing a circuit; check probe ground leads'],
+ ctr:[{id:'w',l:'Waveform',sel:[['sin','Sine'],['sq','Square'],['tri','Triangle']],v:'sin'},{id:'A',l:'Amplitude',mn:.5,mx:10,st:.1,v:3,f:v=>eng(v,'V')},{id:'f',l:'Frequency',mn:1,mx:4,st:.01,v:3,f:v=>eng(10**v,'Hz')},{id:'vd',l:'V/div',sel:[['0.5','0.5 V'],['1','1 V'],['2','2 V'],['5','5 V']],v:'1'},{id:'td',l:'Time/div',sel:[['0.0001','0.1 ms'],['0.0002','0.2 ms'],['0.0005','0.5 ms'],['0.001','1 ms'],['0.005','5 ms']],v:'0.0002'}],
+ sim(v){const f=10**v.f,A=v.A,fn=t=>{const ph=(t*f)%1;return v.w=='sin'?A*Math.sin(2*PI*ph):v.w=='sq'?(ph<.5?A:-A):A*(ph<.25?4*ph:ph<.75?2-4*ph:4*ph-4)};const rms=v.w=='sin'?A/Math.SQRT2:v.w=='sq'?A:A/Math.sqrt(3);
+  return{ck:scope(fn,+v.vd,+v.td),I:0,plot:`<h3>What the screen should tell you</h3><div class=rd style="margin-top:0"><div><small>Vpp on screen</small><b>${r3(2*A/v.vd)} div</b></div><div><small>One period</small><b>${r3(1/f/v.td)} div</b></div></div>`,
+  rd:[['Vpp',eng(2*A,'V')],['Period T',eng(1/f,'s')],['Frequency',eng(f,'Hz')],['Vrms',eng(rms,'V')]],note:'Pick V/div and time/div so the wave fills most of the screen and shows two or three cycles. Then count divisions and multiply.'}},
+ q:[
+ ()=>{const vd=pick([.5,1,2,5]),A=pick([1.5,2,2.5,3]),P=pick([2,2.5,4,5]),td=pick([.1,.2,.5,1])*1e-3,f=1/(P*td);return{t:`Read the peak-to-peak voltage from this scope trace.`,svg:scope(t=>A*vd*Math.sin(2*PI*t*f),vd,td),a:2*A*vd,u:'V',h:'Count divisions from the bottom of the wave to the top, then multiply by V/div.',s:`${2*A} div × ${eng(vd,'V')}/div = <b>${eng(2*A*vd,'V')}</b>`}},
+ ()=>{const vd=pick([.5,1,2]),A=pick([2,2.5,3]),P=pick([2,2.5,4,5]),td=pick([.1,.2,.5,1])*1e-3,f=1/(P*td);return{t:`What is the frequency of this signal?`,svg:scope(t=>A*vd*Math.sin(2*PI*t*f),vd,td),a:f/1e3,u:'kHz',h:'Measure one full cycle in divisions, multiply by time/div to get T, then f = 1/T.',s:`T = ${P} div × ${eng(td,'s')} = ${eng(P*td,'s')}<br>f = 1/T = <b>${eng(f,'Hz')}</b>`}},
+ ()=>{const vd=pick([1,2,5]),A=pick([2,2.5,3]),P=pick([2.5,4,5]),td=.2e-3,f=1/(P*td),Ap=A*vd;return{t:`This trace is a sine wave. What is its rms voltage?`,svg:scope(t=>Ap*Math.sin(2*PI*t*f),vd,td),a:Ap/Math.SQRT2,u:'V',h:'Peak = divisions from centre to top × V/div. Then Vrms = Vp/√2.',s:`Vp = ${A} div × ${eng(vd,'V')} = ${eng(Ap,'V')}<br>Vrms = <b>${eng(Ap/Math.SQRT2,'V')}</b>`}},
+ ()=>{const V=pick([10,12]),R=pick([100e3,470e3,1e6]),Rm=pick([1e6,10e6]),p=R*Rm/(R+Rm),vm=V*p/(R+p);return{t:`Two equal ${fR(R)} resistors divide ${V} V. A voltmeter with input resistance ${fR(Rm)} is placed across the lower one. What does it read?`,svg:CK.meter(V+' V','R1 '+fR(R),'R2 '+fR(R),fR(Rm)),a:vm,u:'V',h:'The meter is in parallel with R2: use R2 ∥ Rm in the divider.',s:`R2∥Rm = ${fR(p)}<br>V = ${V} × ${fR(p)} / ${fR(R+p)} = <b>${eng(vm,'V')}</b> (ideal reading ${V/2} V)`}},
+ ()=>{const A=pick([2,3,4,5]);return{t:`A square wave swings between +${A} V and −${A} V. What rms value should a true-rms meter show?`,svg:scope(t=>(t*1000%1)<.5?A:-A,A>=4?2:1,.2e-3),a:A,u:'V',h:'A square wave sits at ±A all the time, so its square is always A².',s:`Vrms = √(A²) = <b>${A} V</b>`}}
+ ]},
+{n:'Diodes & rectifiers',k:'I–V characteristics, load lines, half- and full-wave rectification, smoothing',ic:'D',
+ ideas:['Silicon diode conducts at about 0.7 V forward; blocks in reverse','Load line: from (Vs, 0) to (0, Vs/R); the operating point is where it meets the diode curve','Half-wave: Vout peak = Vp − 0.7 V, ripple at f','Bridge: two diodes conduct, Vout peak = Vp − 1.4 V, ripple at 2f','Ripple ΔV ≈ I_load / (f_ripple · C)'],
+ ctr:[{id:'m',l:'Rectifier',sel:[['half','Half-wave'],['full','Bridge (full-wave)']],v:'half'},{id:'Vp',l:'Peak in',mn:2,mx:30,st:.5,v:12,f:v=>eng(v,'V')},{id:'C',l:'Smoothing C',mn:0,mx:2200,st:10,v:470,f:v=>v?eng(v*1e-6,'F'):'none'},{id:'RL',l:'Load RL',mn:50,mx:5000,st:10,v:1000,f:fR}],
+ sim(v){const full=v.m=='full',dr=full?1.4:.7,f=50,dt=5e-5,RC=v.RL*Math.max(v.C,1e-3)*1e-6;let vo=0;const pi=[],po=[];let mx=-1,mn=1e9,sum=0,n=0;
+  for(let k=0;k<=1200;k++){const t=k*dt,vs=v.Vp*Math.sin(2*PI*f*t),vr=Math.max((full?Math.abs(vs):vs)-dr,0);if(v.C==0)vo=vr;else vo=vr>vo?vr:vo*Math.exp(-dt/RC);if(k%6==0){pi.push([t*1e3,vs]);po.push([t*1e3,vo])}if(t>=0.04){mx=Math.max(mx,vo);mn=Math.min(mn,vo);sum+=vo;n++}}
+  const Vpk=Math.max(v.Vp-dr,0),est=v.C?Vpk/(v.RL*(full?2*f:f)*v.C*1e-6):NaN;
+  return{ck:CK.rect(eng(v.Vp,'V')+' pk',v.C?'C '+eng(v.C*1e-6,'F'):'no C','RL '+fR(v.RL),full),I:sum/n/v.RL,plot:`<h3>Input and output, 50 Hz</h3>`+plot([{c:'s3',p:pi},{c:'s2',p:po}],{xr:[0,60],yr:[-v.Vp*1.1,v.Vp*1.1],xl:'t (ms)',yl:'V'})+legend([['--mu','mains input'],['--cu','DC output']]),
+  rd:[['Output peak',eng(Vpk,'V')],['Ripple (sim)',eng(mx-mn,'V')],['Ripple formula',isNaN(est)?'—':eng(est,'V')],['Average DC',eng(sum/n,'V')],['Ripple freq',(full?100:50)+' Hz']],note:'Add capacitance and the dips fill in. Lower RL draws more current and the ripple grows: ΔV ≈ I/(fC).'}},
+ q:[
+ ()=>{const V=pick([5,9,12]),R=pick(RV.slice(3)),I=(V-.7)/R;return{t:`A silicon diode (0.7 V drop) is in series with ${fR(R)} across ${V} V. What current flows?`,svg:CK.diode(V+' V','R '+fR(R)),a:I*1e3,u:'mA',h:'The resistor sees the supply minus the diode drop.',s:`I = (${V} − 0.7) / ${fR(R)} = <b>${eng(I,'A')}</b>`}},
+ ()=>{const Vr=pick([6,9,12,15]),vp=Vr*Math.SQRT2-.7;return{t:`A ${Vr} V rms transformer secondary feeds a half-wave rectifier. What is the peak output voltage?`,svg:CK.rect(Vr+' V rms','—','RL',false),a:vp,u:'V',h:'Vp = Vrms × √2, then subtract one diode drop.',s:`${Vr} × 1.414 − 0.7 = <b>${eng(vp,'V')}</b>`}},
+ ()=>{const Vr=pick([6,9,12,15]),vp=Vr*Math.SQRT2-1.4;return{t:`The same ${Vr} V rms secondary now feeds a bridge rectifier. What is the peak output voltage?`,svg:CK.rect(Vr+' V rms','—','RL',true),a:vp,u:'V',h:'In a bridge, two diodes conduct on each half cycle.',s:`${Vr} × 1.414 − 1.4 = <b>${eng(vp,'V')}</b>`}},
+ ()=>{const full=Math.random()<.5,Vp=pick([10,12,15]),RL=pick([470,1000,2200]),C=pick([220,470,1000]),fr=full?100:50,dV=Vp/(RL*fr*C*1e-6);return{t:`A ${full?'full-wave (bridge)':'half-wave'} rectifier on 50 Hz mains gives a ${Vp} V peak into RL = ${fR(RL)} with C = ${C} µF. Estimate the ripple voltage.`,svg:CK.rect('50 Hz','C '+C+' µF','RL '+fR(RL),full),a:dV,u:'V',h:`ΔV ≈ I/(f C) with I ≈ Vp/RL and ripple frequency ${fr} Hz.`,s:`I ≈ ${eng(Vp/RL,'A')}; ΔV = I / (${fr} × ${C} µF) = <b>${eng(dV,'V')}</b>`}},
+ ()=>{const V=pick([5,10,12]),R=pick([220,470,1000]);return{t:`Draw the load line for a ${V} V source and ${fR(R)} resistor driving a diode. Where does it cross the current axis (diode voltage = 0)?`,svg:CK.diode(V+' V','R '+fR(R)),a:V/R*1e3,u:'mA',h:'With the diode shorted, all the supply is across R.',s:`I = ${V} / ${fR(R)} = <b>${eng(V/R,'A')}</b>`}}
+ ]},
+{n:'Transistors',k:'BJT and FET operation, biasing, load lines, small-signal models, amplifiers',ic:'T',
+ ideas:['BJT active region: Vbe ≈ 0.7 V, Ic = β Ib','Vce = Vcc − Ic Rc; saturation when Vce ≈ 0.2 V','Load line: (Vcc, 0) to (0, Vcc/Rc); the Q-point sits on it','Small-signal: gm = Ic/V_T (V_T = 25 mV); CE gain Av ≈ −gm Rc','MOSFET saturation: Id = ½k(Vgs − Vt)²'],
+ ctr:[{id:'Vcc',l:'Vcc',mn:5,mx:20,st:.5,v:12,f:v=>eng(v,'V')},{id:'Vbb',l:'Base supply',mn:0,mx:5,st:.05,v:2,f:v=>eng(v,'V')},{id:'Rb',l:'Rb',mn:10000,mx:500000,st:1000,v:100000,f:fR},{id:'Rc',l:'Rc',mn:100,mx:10000,st:100,v:2200,f:fR},{id:'b',l:'β (gain)',mn:50,mx:300,st:5,v:100,f:v=>v}],
+ sim(v){const Ib=Math.max(0,(v.Vbb-.7)/v.Rb),Isat=(v.Vcc-.2)/v.Rc,Ia=v.b*Ib,Ic=Math.min(Ia,Isat),Vce=v.Vcc-Ic*v.Rc,reg=Ib==0?'cut-off':Ia>=Isat?'saturation':'active';const Im=v.Vcc/v.Rc*1e3*1.3,cur=[];
+  for(let j=1;j<=5;j++){const ib=j/5*1.2*Isat/v.b,p=[];for(let k=0;k<=60;k++){const x=k/60*v.Vcc;p.push([x,v.b*ib*(1-Math.exp(-x/.15))*1e3])}cur.push({c:'s3',p})}
+  const gm=Ic/.025;
+  return{ck:CK.bjt(eng(v.Vbb,'V'),'Rb '+fR(v.Rb),'Rc '+fR(v.Rc),eng(v.Vcc,'V')),I:Ic,plot:`<h3>Output characteristics and load line</h3>`+plot([...cur,{c:'s2',p:[[0,v.Vcc/v.Rc*1e3],[v.Vcc,0]]}],{xr:[0,v.Vcc],yr:[0,Im],xl:'Vce (V)',yl:'Ic (mA)',mk:[[Vce,Ic*1e3,'Q']]})+legend([['--cu','load line'],['--mu','Ib curves']]),
+  rd:[['Ib',eng(Ib,'A')],['Ic',eng(Ic,'A')],['Vce',eng(Vce,'V')],['Region',reg],['gm',reg=='active'?eng(gm,'S'):'—'],['Gain Av',reg=='active'?r3(-gm*v.Rc):'—']],note:'For a good amplifier put Q near the middle of the load line (Vce ≈ Vcc/2) so the output can swing both ways.'}},
+ q:[
+ ()=>{let o;do{const vbb=pick([2,3,5]),rb=pick([47e3,100e3,220e3]),b=pick([50,100,150,200]),ib=(vbb-.7)/rb;o={t:`Find the base current Ib.`,svg:CK.bjt(vbb+' V','Rb '+fR(rb),'Rc 1 kΩ','12 V'),a:ib*1e6,u:'µA',h:'Vbe ≈ 0.7 V, so Ib = (Vbb − 0.7)/Rb.',s:`Ib = (${vbb} − 0.7) / ${fR(rb)} = <b>${eng(ib,'A')}</b>`}}while(0);return o},
+ ()=>{let vbb,rb,rc,b,ic,vce;do{vbb=pick([2,3,5]);rb=pick([100e3,220e3,470e3]);rc=pick([1000,2200,3300,4700]);b=pick([50,100,150]);ic=b*(vbb-.7)/rb;vce=12-ic*rc}while(vce<1);return{t:`With β = ${b} and Vcc = 12 V, what is Vce? (The transistor is in its active region.)`,svg:CK.bjt(vbb+' V','Rb '+fR(rb),'Rc '+fR(rc),'12 V'),a:vce,u:'V',h:'Ib from the base loop, Ic = β Ib, then Vce = Vcc − Ic Rc.',s:`Ib = ${eng((vbb-.7)/rb,'A')}, Ic = ${eng(ic,'A')}<br>Vce = 12 − ${eng(ic,'A')} × ${fR(rc)} = <b>${eng(vce,'V')}</b>`}},
+ ()=>{const ic=pick([.5,1,2,4]);return{t:`A BJT is biased at Ic = ${ic} mA. What is its transconductance gm?`,a:ic*40,u:'mS',h:'gm = Ic / V_T with V_T = 25 mV.',s:`gm = ${ic} mA / 25 mV = <b>${ic*40} mS</b>`}},
+ ()=>{const ic=pick([.5,1,2]),rc=pick([1000,2200,4700]),av=-ic/25*rc;return{t:`A common-emitter stage has Ic = ${ic} mA and Rc = ${fR(rc)}. What is its small-signal voltage gain (include the sign)?`,a:av,u:'V/V',h:'Av ≈ −gm Rc, with gm = Ic/25 mV.',s:`gm = ${eng(ic/25,'S')}<br>Av = −${eng(ic/25,'S')} × ${fR(rc)} = <b>${r3(av)}</b>`}},
+ ()=>{const k=pick([1,2,4]),vt=pick([1,1.5,2]),vgs=vt+pick([1,1.5,2,2.5]),id=.5*k*(vgs-vt)**2;return{t:`An n-channel MOSFET in saturation has k = ${k} mA/V² and Vt = ${vt} V. Find Id at Vgs = ${vgs} V.`,a:id,u:'mA',h:'Id = ½ k (Vgs − Vt)²',s:`Id = ½ × ${k} × (${vgs} − ${vt})² = <b>${r3(id)} mA</b>`}}
+ ]},
+{n:'Operational amplifiers',k:'Virtual ground, negative feedback, inverting and non-inverting amplifiers, simple filters',ic:'O',
+ ideas:['Ideal op-amp: no input current; with negative feedback V+ = V−','Inverting: Av = −Rf/Rin; the − input is a virtual ground','Non-inverting: Av = 1 + Rf/R1','Summing: Vout = −Rf(V1/R1 + V2/R2)','Output cannot pass the supply rails: it clips','RC low-pass corner: fc = 1/(2πRC)'],
+ ctr:[{id:'m',l:'Circuit',sel:[['inv','Inverting'],['non','Non-inverting']],v:'inv'},{id:'Ri',l:'Rin / R1',mn:1000,mx:100000,st:1000,v:10000,f:fR},{id:'Rf',l:'Rf',mn:1000,mx:200000,st:1000,v:47000,f:fR},{id:'A',l:'Vin peak',mn:.1,mx:5,st:.05,v:1,f:v=>eng(v,'V')},{id:'rail',l:'Rails ±',mn:5,mx:15,st:.5,v:12,f:v=>eng(v,'V')}],
+ sim(v){const inv=v.m=='inv',G=inv?-v.Rf/v.Ri:1+v.Rf/v.Ri,pi=sine(v.A,1),po=pi.map(([t,x])=>[t,Math.max(-v.rail,Math.min(v.rail,G*x))]),cl=Math.abs(G*v.A)>v.rail;const top=Math.max(v.rail,v.A)*1.1;
+  return{ck:CK.opamp(v.m,'Rin '+fR(v.Ri),'Rf '+fR(v.Rf),'Vin'),I:inv?v.A/v.Ri:v.A/v.Ri*0+v.A*G/(v.Ri+v.Rf),plot:`<h3>Input and output</h3>`+plot([{c:'s1',p:pi},{c:'s2',p:po}],{xr:[0,2],yr:[-top,top],xl:'cycles',yl:'V',hl:[[v.rail,'+rail'],[-v.rail,'−rail']]})+legend([['--sig','Vin'],['--cu','Vout']]),
+  rd:[['Gain',r3(G)+' V/V'],['Vout peak',eng(Math.min(Math.abs(G*v.A),v.rail),'V')],['Clipping',cl?'yes':'no'],['Input current',inv?eng(v.A/v.Ri,'A'):'≈ 0 A']],note:cl?'The output wants to go past the supply rails, so it flattens. Lower the gain or the input.':'Inverting flips the wave upside down; non-inverting keeps its phase and always has gain ≥ 1.'}},
+ q:[
+ ()=>{const ri=pick([1e3,2.2e3,4.7e3,10e3]),rf=pick([10e3,22e3,47e3,100e3]),vi=pick([.1,.2,.5]),vo=-rf/ri*vi;return{t:`Inverting amplifier with Rin = ${fR(ri)}, Rf = ${fR(rf)}. What is Vout for Vin = ${vi} V? (Rails ±15 V)`,svg:CK.opamp('inv','Rin '+fR(ri),'Rf '+fR(rf),vi+' V'),a:Math.max(-15,vo),u:'V',h:'Vout = −(Rf/Rin) Vin; keep the sign and check the rails.',s:`Gain = −${r3(rf/ri)}<br>Vout = <b>${eng(Math.max(-15,vo),'V')}</b>${vo<-15?' (clipped at −15 V)':''}`}},
+ ()=>{const r1=pick([1e3,2.2e3,10e3]),rf=pick([10e3,22e3,47e3,100e3]),g=1+rf/r1;return{t:`What is the voltage gain of this non-inverting amplifier?`,svg:CK.opamp('non','R1 '+fR(r1),'Rf '+fR(rf),'Vin'),a:g,u:'V/V',h:'Av = 1 + Rf/R1',s:`1 + ${fR(rf)}/${fR(r1)} = <b>${r3(g)}</b>`}},
+ ()=>{const v1=pick([.5,1,2]),v2=pick([.2,.5,1]),r1=10e3,r2=pick([10e3,20e3]),rf=pick([10e3,22e3]),vo=-rf*(v1/r1+v2/r2);return{t:`Summing amplifier: V1 = ${v1} V through 10 kΩ, V2 = ${v2} V through ${fR(r2)}, Rf = ${fR(rf)}. Find Vout.`,svg:CK.opamp('sum',['10 kΩ',fR(r2)],'Rf '+fR(rf),[v1+' V',v2+' V']),a:vo,u:'V',h:'Each input pushes current into the virtual ground; Vout = −Rf(V1/R1 + V2/R2).',s:`Vout = −${fR(rf)} × (${eng(v1/r1,'A')} + ${eng(v2/r2,'A')}) = <b>${eng(vo,'V')}</b>`}},
+ ()=>{const ri=pick([1e3,2.2e3]),rf=pick([47e3,100e3]),vi=pick([.5,1]),g=rf/ri;return{t:`An inverting amplifier with gain −${r3(g)} runs from ±12 V rails. Vin = −${vi} V. What is Vout?`,svg:CK.opamp('inv','Rin '+fR(ri),'Rf '+fR(rf),'−'+vi+' V'),a:Math.min(12,g*vi),u:'V',h:'Work out −G × Vin, then remember the output cannot exceed the rails.',s:`−(−${r3(g)}) × ${vi} = ${r3(g*vi)} V → <b>${eng(Math.min(12,g*vi),'V')}</b>${g*vi>12?' (clipped at the rail)':''}`}},
+ ()=>{const R=pick([1e3,4.7e3,10e3]),C=pick([10,22,100]),fc=1/(2*PI*R*C*1e-9);return{t:`What is the −3 dB cutoff frequency of this RC low-pass filter?`,svg:CK.lpf('R '+fR(R),'C '+C+' nF'),a:fc,u:'Hz',h:'fc = 1 / (2π R C)',s:`fc = 1/(2π × ${fR(R)} × ${C} nF) = <b>${eng(fc,'Hz')}</b>`}},
+ ()=>{const ri=pick([1e3,4.7e3,10e3]),vi=pick([1,2,5]);return{t:`In an inverting amplifier, Vin = ${vi} V and Rin = ${fR(ri)}. What current flows through Rin?`,svg:CK.opamp('inv','Rin '+fR(ri),'Rf','+'+vi+' V'),a:vi/ri*1e3,u:'mA',h:'The − input sits at virtual ground (0 V).',s:`I = ${vi} V / ${fR(ri)} = <b>${eng(vi/ri,'A')}</b> (and all of it flows on through Rf)`}}
+ ]}
+]});
+const E0=8.854e-12,MU0=4*PI*1e-7,QE=1.602e-19,VT=0.02585,C0=3e8,NI=1e10;
+const MAT={cu:['Copper',1.68e-8],al:['Aluminium',2.65e-8],ni:['Nichrome',1.10e-6],c:['Carbon',3.5e-5]};
+WORLDS.push({id:'phy',n:'Physics of Electronic Devices',code:'ELEC1201',cr:20,ic:'L',k:'Materials, fields, magnetism, machines, semiconductors, junctions, waves',lv:[
+{n:'Materials & resistivity',k:'Resistivity, conductivity, metals, insulators, semiconductors',ic:'R',
+ ideas:['R = ρL/A, and conductivity σ = 1/ρ','Metals ρ ≈ 10⁻⁸ Ω·m; semiconductors 10⁻⁵ to 10³; insulators above 10¹⁰','Doubling length doubles R; doubling diameter quarters it','Metal resistance rises with temperature; a pure semiconductor’s falls'],
+ ctr:[{id:'m',l:'Material',sel:Object.entries(MAT).map(([k,v])=>[k,v[0]]),v:'cu'},{id:'L',l:'Length',mn:.1,mx:100,st:.1,v:10,f:v=>eng(v,'m')},{id:'d',l:'Diameter',mn:.1,mx:3,st:.05,v:.5,f:v=>eng(v*1e-3,'m')}],
+ sim(v){const r=MAT[v.m][1],A=PI*(v.d*1e-3/2)**2,R=r*v.L/A,w=Math.min(120,40+v.L);
+  return{ck:svg(`<rect x=60 y=${90-v.d*12} width=${w*1.8} height=${v.d*24} rx=4 fill="var(--cu)" opacity=.85 /><ellipse cx=${60+w*1.8} cy=90 rx=${3+v.d*3} ry=${v.d*12} fill="var(--cu)" stroke="var(--ink)"/>`+txt(170,40,MAT[v.m][0]+' wire, ρ = '+eng(r,'Ω·m'))+txt(170,160,'L = '+eng(v.L,'m')+'   d = '+eng(v.d*1e-3,'m'))),
+  plot:'<h3>Resistance against length</h3>'+plot([{c:'s2',p:[[0,0],[100,r*100/A]]}],{xr:[0,100],yr:[0,r*100/A*1.05],xl:'L (m)',yl:'R (Ω)',mk:[[v.L,R]]}),
+  rd:[['Cross-section A',eng(A,'m²')],['Resistance',fR(R)],['Conductivity σ',eng(1/r,'S/m')],['Drop at 1 A',eng(R,'V')]],note:'Swap copper for nichrome: same wire, about 65 times the resistance. That is why heating elements use it.'}},
+ q:[
+ ()=>{const L=pick([5,10,20,50,100]),d=pick([.5,1,1.5,2]),A=PI*(d*1e-3/2)**2,R=1.68e-8*L/A;return{t:`A copper wire (ρ = 1.68×10⁻⁸ Ω·m) is ${L} m long with diameter ${d} mm. What is its resistance?`,a:R,u:'Ω',h:'A = π(d/2)², then R = ρL/A. Keep metres throughout.',s:`A = ${eng(A,'m²')}<br>R = 1.68×10⁻⁸ × ${L} / ${eng(A,'m²')} = <b>${fR(R)}</b>`}},
+ ()=>{const L=pick([1,2,5]),A=pick([.5,1,2]),R=pick([.02,.05,.1,.5]),r=R*A*1e-6/L;return{t:`A ${L} m sample with cross-section ${A} mm² measures ${R} Ω. Find its resistivity (in units of 10⁻⁸ Ω·m).`,a:r*1e8,u:'×10⁻⁸ Ω·m',h:'ρ = R A / L, with A in m² (1 mm² = 10⁻⁶ m²).',s:`ρ = ${R} × ${A}×10⁻⁶ / ${L} = <b>${eng(r,'Ω·m')}</b>`}},
+ ()=>{const k=pick(Object.keys(MAT)),r=MAT[k][1];return{t:`${MAT[k][0]} has ρ = ${eng(r,'Ω·m')}. What is its conductivity in MS/m?`,a:1/r/1e6,u:'MS/m',h:'σ = 1/ρ',s:`σ = 1/${eng(r,'Ω·m')} = <b>${eng(1/r,'S/m')}</b>`}},
+ ()=>mc('A wire is replaced by one twice as long and twice the diameter, same metal. Its resistance becomes:','half',['the same','double','four times'],'R ∝ L / d²','L doubles (×2) and area rises ×4, so R × 2/4 = <b>half</b>.'),
+ ()=>mc('Which list runs from lowest to highest resistivity?','copper, silicon, glass',['silicon, copper, glass','glass, silicon, copper','copper, glass, silicon'],'Metals conduct best; insulators worst; semiconductors sit between.','Metals ~10⁻⁸, silicon ~10³ (pure), glass ~10¹² Ω·m.'),
+ ()=>mc('As temperature rises, the resistance of a pure semiconductor:','falls, because more carriers are freed',['rises, because lattice vibration increases','stays constant','rises, because electrons slow down'],'Think about how many carriers exist, not just how they scatter.','Thermal energy lifts electrons across the band gap; carrier numbers grow fast, so resistance <b>falls</b>.')
+ ]},
+{n:'Electric fields & capacitance',k:'Potential, field, charges in fields, parallel-plate capacitor, permittivity',ic:'C',
+ ideas:['Uniform field between plates: E = V/d','Force on a charge F = qE; energy gained crossing V is qV','C = ε₀εᵣA/d, with ε₀ = 8.85×10⁻¹² F/m','Charge Q = CV; stored energy ½CV²','A dielectric raises C by εᵣ'],
+ ctr:[{id:'V',l:'Voltage',mn:0,mx:1000,st:10,v:100,f:v=>eng(v,'V')},{id:'d',l:'Gap d',mn:.1,mx:10,st:.1,v:1,f:v=>eng(v*1e-3,'m')},{id:'A',l:'Plate area',mn:1,mx:100,st:1,v:10,f:v=>v+' cm²'},{id:'er',l:'Dielectric',sel:[['1','Air (εr 1)'],['2.1','PTFE (2.1)'],['4.5','FR-4 (4.5)'],['9.8','Alumina (9.8)']],v:'1'}],
+ sim(v){const er=+v.er,A=v.A*1e-4,d=v.d*1e-3,C=E0*er*A/d,E=v.V/d,gap=Math.max(20,Math.min(120,v.d*12));let fl='';const n=Math.max(1,Math.min(12,Math.round(Math.log10(E+1)*2)));
+  for(let i=0;i<n;i++){const x=80+i*180/Math.max(1,n-1)*(n>1?1:0)+(n==1?90:0);fl+=`<line x1=${x} y1=${90-gap/2+4} x2=${x} y2=${90+gap/2-4} stroke="var(--sig)" stroke-width=1.5 /><path d="M${x-4},${86} L${x},${94} L${x+4},${86}" fill=none stroke="var(--sig)"/>`}
+  return{ck:svg(`<rect x=70 y=${90-gap/2-8} width=200 height=8 fill="var(--cu)"/><rect x=70 y=${90+gap/2} width=200 height=8 fill="var(--mu)"/>`+(er>1?`<rect x=70 y=${90-gap/2} width=200 height=${gap} fill="var(--pcb)" opacity=.8 />`:'')+fl+txt(290,90-gap/2,'+'+v.V+' V','start')+txt(290,96+gap/2,'0 V','start')+txt(170,175,'E = '+eng(E,'V/m'))),
+  plot:'<h3>Capacitance against gap</h3>'+plot([{c:'s1',p:Array.from({length:60},(_,k)=>{const g=.2+k/59*9.8;return[g,E0*er*A/(g*1e-3)*1e12]})}],{xr:[0,10],yr:[0,E0*er*A/(.2e-3)*1e12*1.05],xl:'d (mm)',yl:'C (pF)',mk:[[v.d,C*1e12]]}),
+  rd:[['C',eng(C,'F')],['E field',eng(E,'V/m')],['Charge Q',eng(C*v.V,'C')],['Energy',eng(.5*C*v.V*v.V,'J')],['Force on e⁻',eng(QE*E,'N')]],note:'Halve the gap: capacitance doubles and the field doubles. Add a dielectric and C jumps by εr.'}},
+ q:[
+ ()=>{const V=pick([50,100,200,500]),d=pick([.5,1,2,5]),E=V/(d*1e-3);return{t:`Parallel plates ${d} mm apart are held at ${V} V. What is the field between them?`,a:E/1e3,u:'kV/m',h:'E = V / d (d in metres).',s:`E = ${V} / ${d}×10⁻³ = <b>${eng(E,'V/m')}</b>`}},
+ ()=>{const A=pick([5,10,25,50]),d=pick([.1,.2,.5,1]),er=pick([1,2.1,4.5]),C=E0*er*A*1e-4/(d*1e-3);return{t:`Find the capacitance of plates of area ${A} cm², gap ${d} mm, dielectric εr = ${er}.`,a:C*1e12,u:'pF',h:'C = ε₀εᵣA/d; 1 cm² = 10⁻⁴ m².',s:`C = 8.85×10⁻¹² × ${er} × ${A}×10⁻⁴ / ${d}×10⁻³ = <b>${eng(C,'F')}</b>`}},
+ ()=>{const E=pick([1e4,5e4,1e5,2e5]),F=QE*E;return{t:`What force acts on an electron in a uniform field of ${eng(E,'V/m')}?`,a:F*1e15,u:'fN',h:'F = qE with q = 1.6×10⁻¹⁹ C.',s:`F = 1.6×10⁻¹⁹ × ${E} = <b>${eng(F,'N')}</b>`}},
+ ()=>{const V=pick([10,50,100,1000]),W=QE*V;return{t:`An electron is accelerated from rest through ${V} V. How much kinetic energy does it gain, in attojoules (10⁻¹⁸ J)?`,a:W*1e18,u:'aJ',h:'Energy = qV.',s:`W = 1.6×10⁻¹⁹ × ${V} = <b>${eng(W,'J')}</b> (that is ${V} eV)`}},
+ ()=>{const C=pick([1,10,100]),V=pick([5,12,50]);return{t:`A ${C} µF capacitor is charged to ${V} V. How much charge does it hold?`,a:C*V,u:'µC',h:'Q = CV',s:`Q = ${C} µF × ${V} V = <b>${C*V} µC</b>`}},
+ ()=>mc('A slab of εr = 4 fills an air-gap capacitor while it stays connected to the same supply. What happens?','C and the stored charge both rise 4×',['C rises 4× but charge is unchanged','The field between the plates rises 4×','C falls to a quarter'],'Connected to the supply means V is fixed.','C = ε₀εᵣA/d rises ×4; with V fixed, Q = CV also rises ×4. E = V/d stays the same.')
+ ]},
+{n:'Magnetism & induction',k:'Magnetic field, flux density, inductance, permeability, Faraday’s law',ic:'L',
+ ideas:['Long wire: B = μ₀I / (2πr)','Solenoid: B = μ₀μᵣNI / l','Flux Φ = BA; inductance L = μ₀μᵣN²A / l','Faraday: emf = −N dΦ/dt','Force on a conductor F = BIL'],
+ ctr:[{id:'N',l:'Turns N',mn:10,mx:1000,st:10,v:200,f:v=>v},{id:'I',l:'Current',mn:0,mx:5,st:.05,v:1,f:v=>eng(v,'A')},{id:'l',l:'Length',mn:1,mx:30,st:.5,v:10,f:v=>v+' cm'},{id:'D',l:'Diameter',mn:.5,mx:5,st:.1,v:2,f:v=>v+' cm'},{id:'mr',l:'Core',sel:[['1','Air (μr 1)'],['100','Iron powder (100)'],['2000','Ferrite (2000)']],v:'1'}],
+ sim(v){const mr=+v.mr,l=v.l/100,A=PI*(v.D/200)**2,B=MU0*mr*v.N*v.I/l,L=MU0*mr*v.N**2*A/l;const loops=Math.min(18,Math.max(3,Math.round(v.N/50)));let c='';
+  for(let i=0;i<loops;i++){const x=70+i*200/loops;c+=`<ellipse cx=${x+6} cy=90 rx=7 ry=${10+v.D*8} fill=none stroke="var(--cu)" stroke-width=3 />`}
+  return{ck:svg((mr>1?`<rect x=60 y=${90-v.D*6} width=220 height=${v.D*12} fill="var(--mu)" opacity=.5 />`:'')+c+`<path d="M40,90 H300" stroke="var(--sig)" stroke-width=2 /><path d="M292,84 L302,90 L292,96" fill="var(--sig)"/>`+txt(170,24,'B = '+eng(B,'T'))+txt(170,170,v.N+' turns, '+v.l+' cm')),
+  plot:'<h3>Field against current</h3>'+plot([{c:'s1',p:[[0,0],[5,MU0*mr*v.N*5/l*1e3]]}],{xr:[0,5],yr:[0,MU0*mr*v.N*5/l*1e3*1.05],xl:'I (A)',yl:'B (mT)',mk:[[v.I,B*1e3]]}),
+  rd:[['B inside',eng(B,'T')],['Flux Φ',eng(B*A,'Wb')],['Inductance',eng(L,'H')],['Energy ½LI²',eng(.5*L*v.I**2,'J')]],note:'Inductance grows with N², so doubling the turns quadruples L. A ferrite core multiplies it again by μr.'}},
+ q:[
+ ()=>{const I=pick([1,5,10,20]),r=pick([1,2,5,10]),B=MU0*I/(2*PI*r/100);return{t:`What is the flux density ${r} cm from a long straight wire carrying ${I} A?`,a:B*1e6,u:'µT',h:'B = μ₀I/(2πr), μ₀ = 4π×10⁻⁷.',s:`B = 4π×10⁻⁷ × ${I} / (2π × ${r/100}) = <b>${eng(B,'T')}</b>`}},
+ ()=>{const N=pick([100,200,500,1000]),I=pick([.5,1,2]),l=pick([5,10,20]),B=MU0*N*I/(l/100);return{t:`An air-cored solenoid has ${N} turns over ${l} cm and carries ${I} A. Find B inside.`,a:B*1e3,u:'mT',h:'B = μ₀NI / l',s:`B = 4π×10⁻⁷ × ${N} × ${I} / ${l/100} = <b>${eng(B,'T')}</b>`}},
+ ()=>{const N=pick([100,200,500]),D=pick([1,2,4]),l=pick([5,10,20]),A=PI*(D/200)**2,L=MU0*N*N*A/(l/100);return{t:`Find the inductance of an air-cored coil: ${N} turns, diameter ${D} cm, length ${l} cm.`,a:L*1e3,u:'mH',h:'L = μ₀N²A / l with A = π(D/2)².',s:`A = ${eng(A,'m²')}<br>L = <b>${eng(L,'H')}</b>`}},
+ ()=>{const N=pick([50,100,200,500]),dP=pick([1,2,5]),dt=pick([10,20,50,100]),e=N*dP*1e-3/(dt*1e-3);return{t:`The flux through a ${N}-turn coil changes by ${dP} mWb in ${dt} ms. What emf is induced?`,a:e,u:'V',h:'|emf| = N ΔΦ/Δt',s:`emf = ${N} × ${dP}×10⁻³ / ${dt}×10⁻³ = <b>${eng(e,'V')}</b>`}},
+ ()=>{const B=pick([.1,.2,.5,1]),I=pick([1,2,5,10]),L=pick([5,10,20,50]),F=B*I*L/100;return{t:`A ${L} cm conductor carrying ${I} A lies at right angles to a ${B} T field. What force acts on it?`,a:F,u:'N',h:'F = BIL',s:`F = ${B} × ${I} × ${L/100} = <b>${eng(F,'N')}</b>`}}
+ ]},
+{n:'Transformers & machines',k:'Ideal transformer, reflected load, motors and generators',ic:'L',
+ ideas:['Ideal transformer: Vs/Vp = Ns/Np and Ip/Is = Ns/Np','Power in = power out (ideal)','A load seen from the primary looks like (Np/Ns)² RL','Generator: emf = BLv (moving conductor)','Motor: force on each coil side F = NBIL'],
+ ctr:[{id:'Np',l:'Primary turns',mn:50,mx:1000,st:10,v:500,f:v=>v},{id:'Ns',l:'Secondary turns',mn:10,mx:1000,st:10,v:50,f:v=>v},{id:'Vp',l:'Primary V rms',mn:10,mx:240,st:1,v:230,f:v=>eng(v,'V')},{id:'RL',l:'Load',mn:1,mx:1000,st:1,v:100,f:fR}],
+ sim(v){const n=v.Ns/v.Np,Vs=v.Vp*n,Is=Vs/v.RL,Ip=Is*n,mx=Math.max(v.Vp,Vs)*Math.SQRT2*1.1;let co='';
+  for(let i=0;i<5;i++){co+=`<path d="M110,${50+i*18} a9,9 0 0,0 0,18" fill=none stroke="var(--cu)" stroke-width=3 /><path d="M230,${50+i*18} a9,9 0 0,1 0,18" fill=none stroke="var(--cu)" stroke-width=3 />`}
+  return{ck:svg(co+`<line x1=160 y1=40 x2=160 y2=150 class=c /><line x1=180 y1=40 x2=180 y2=150 class=c />`+W(110,50,50,50)+W(50,140,110,140)+W(230,50,290,50)+W(290,140,230,140)+el('A',50,140,50,50,eng(v.Vp,'V'),-1)+el('R',290,50,290,140,fR(v.RL),-1)+txt(110,170,'Np '+v.Np)+txt(230,170,'Ns '+v.Ns)),I:Is,
+  plot:'<h3>Primary and secondary voltage</h3>'+plot([{c:'s3',p:sine(v.Vp*Math.SQRT2,20,2)},{c:'s2',p:sine(Vs*Math.SQRT2,20,2)}],{xr:[0,40],yr:[-mx,mx],xl:'t (ms)',yl:'V'})+legend([['--mu','primary'],['--cu','secondary']]),
+  rd:[['Secondary V',eng(Vs,'V')],['Secondary I',eng(Is,'A')],['Primary I',eng(Ip,'A')],['Power',eng(Vs*Is,'W')],['Load seen at primary',fR(v.RL/n/n)]],note:n<1?'Step-down: voltage falls by the turns ratio, current rises by it. Power stays the same.':'Step-up: higher voltage, smaller current.'}},
+ q:[
+ ()=>{const Np=pick([500,1000,2000]),Ns=pick([25,50,100,250]),Vp=pick([230,240,120]),Vs=Vp*Ns/Np;return{t:`An ideal transformer has ${Np} primary and ${Ns} secondary turns on ${Vp} V rms. What is the secondary voltage?`,a:Vs,u:'V',h:'Vs = Vp × Ns/Np',s:`Vs = ${Vp} × ${Ns}/${Np} = <b>${eng(Vs,'V')}</b>`}},
+ ()=>{const Vp=230,Vs=pick([6,12,24]),RL=pick([4,8,12,24]),Is=Vs/RL,Ip=Is*Vs/Vp;return{t:`A 230 V to ${Vs} V ideal transformer supplies a ${RL} Ω load. What primary current flows?`,a:Ip*1e3,u:'mA',h:'Find Is = Vs/RL, then Ip = Is × Vs/Vp (power balance).',s:`Is = ${eng(Is,'A')}<br>Ip = ${eng(Is,'A')} × ${Vs}/230 = <b>${eng(Ip,'A')}</b>`}},
+ ()=>{const Vs=pick([5,6,9,12,24]),r=230/Vs;return{t:`What turns ratio Np : Ns steps 230 V down to ${Vs} V? Give Np/Ns.`,a:r,u:':1',h:'Np/Ns = Vp/Vs',s:`230/${Vs} = <b>${r3(r)} : 1</b>`}},
+ ()=>{const n=pick([2,5,10]),RL=pick([4,8,16]);return{t:`An ${n}:1 step-down transformer feeds an ${RL} Ω speaker. What resistance does the primary circuit see?`,a:n*n*RL,u:'Ω',h:'Reflected load = (Np/Ns)² × RL',s:`${n}² × ${RL} = <b>${n*n*RL} Ω</b>`}},
+ ()=>{const B=pick([.2,.5,1]),L=pick([.1,.2,.5]),v=pick([2,5,10]);return{t:`A ${L} m conductor moves at ${v} m/s across a ${B} T field. What emf is generated?`,a:B*L*v,u:'V',h:'emf = BLv',s:`${B} × ${L} × ${v} = <b>${r3(B*L*v)} V</b>`}},
+ ()=>mc('Why does an ideal transformer not work on steady DC?','No changing flux, so no induced emf',['Its turns ratio becomes infinite','DC saturates the secondary only','DC flows only in the secondary'],'Faraday’s law needs dΦ/dt.','With DC the flux is constant, dΦ/dt = 0, so nothing is induced in the secondary.')
+ ]},
+{n:'Semiconductors',k:'Bands, band gap, electrons and holes, doping, carrier density, optical response',ic:'D',
+ ideas:['Band gap Eg separates valence and conduction bands (Si 1.12 eV)','Intrinsic Si at 300 K: nᵢ ≈ 10¹⁰ cm⁻³','Mass action: n·p = nᵢ²','n-type (donors, e.g. P): n ≈ N_D. p-type (acceptors, e.g. B): p ≈ N_A','σ = q(nμₙ + pμₚ); Si μₙ ≈ 1350, μₚ ≈ 480 cm²/V·s','Photon absorbed if E ≥ Eg: λ(nm) ≈ 1240 / Eg(eV)'],
+ ctr:[{id:'t',l:'Doping type',sel:[['n','n-type (donors)'],['p','p-type (acceptors)']],v:'n'},{id:'N',l:'Doping (log)',mn:10,mx:19,st:.1,v:16,f:v=>'10^'+v.toFixed(1)+' cm⁻³'}],
+ sim(v){const N=10**v.N,maj=N/2+Math.sqrt((N/2)**2+NI*NI),min=NI*NI/maj,n=v.t=='n'?maj:min,p=v.t=='n'?min:maj,sg=QE*(n*1350+p*480),dE=VT*Math.log(n/NI),y=90-dE/0.56*50;
+  let dots='';for(let i=0;i<Math.min(14,Math.max(1,Math.round(Math.log10(n)-8)));i++)dots+=`<circle cx=${80+i*15} cy=32 r=4 fill="var(--sig)"/>`;for(let i=0;i<Math.min(14,Math.max(1,Math.round(Math.log10(p)-8)));i++)dots+=`<circle cx=${80+i*15} cy=148 r=4 fill=none stroke="var(--cu)" stroke-width=2 />`;
+  const sp=[];for(let k=0;k<=60;k++){const x=10+k*.15,Nx=10**x,mj=Nx/2+Math.sqrt((Nx/2)**2+NI*NI),mn=NI*NI/mj;sp.push([x,Math.log10(QE*(v.t=='n'?mj*1350+mn*480:mn*1350+mj*480))])}
+  return{ck:svg(`<line x1=60 y1=40 x2=300 y2=40 class=c /><line x1=60 y1=140 x2=300 y2=140 class=c /><line x1=60 y1=90 x2=300 y2=90 class=s3 stroke="var(--mu)" stroke-dasharray="4 4"/><line x1=60 y1=${y.toFixed(1)} x2=300 y2=${y.toFixed(1)} stroke="var(--cu)" stroke-width=2.5 />`+dots+txt(54,44,'Ec','end')+txt(54,144,'Ev','end')+txt(54,94,'Ei','end')+txt(304,y+4,'E_F','start')+txt(180,172,'electrons ● above, holes ○ below')),
+  plot:'<h3>Conductivity against doping</h3>'+plot([{c:'s1',p:sp}],{xr:[10,19],yr:[-7,3],xt:[10,12,14,16,18].map(k=>[k,'10^'+k]),yt:[-6,-3,0,3].map(k=>[k,'10^'+k]),xl:'N (cm⁻³)',yl:'σ (S/cm)',mk:[[v.N,Math.log10(sg)]]}),
+  rd:[['Electrons n',sci(n)+' cm⁻³'],['Holes p',sci(p)+' cm⁻³'],['Conductivity',eng(sg,'S/cm')],['Resistivity',eng(1/sg,'Ω·cm')],['E_F − Eᵢ',eng(dE,'eV')]],note:'Every 10× more dopant moves the Fermi level about 60 meV toward a band edge, and makes the minority carriers 10× rarer.'}},
+ q:[
+ ()=>{const Nd=pick([1e15,1e16,1e17]),p=NI*NI/Nd;return{t:`Silicon (nᵢ = 10¹⁰ cm⁻³) is doped n-type with N_D = 10^${Math.log10(Nd)} cm⁻³. What is the hole density? (You can type 1e5 style.)`,a:p,u:'cm⁻³',h:'n ≈ N_D, and n·p = nᵢ²',s:`p = (10¹⁰)² / 10^${Math.log10(Nd)} = <b>10^${Math.log10(p)} cm⁻³</b>`}},
+ ()=>{const k=pick([14,15,16,17]),Nd=10**k,s=QE*Nd*1350;return{t:`Find the conductivity of n-type silicon with N_D = 10^${k} cm⁻³ (μₙ = 1350 cm²/V·s).`,a:s,u:'S/cm',h:'σ ≈ q n μₙ, minority carriers negligible.',s:`σ = 1.6×10⁻¹⁹ × 10^${k} × 1350 = <b>${eng(s,'S/cm')}</b>`}},
+ ()=>{const k=pick([15,16,17]),Na=10**k,r=1/(QE*Na*480);return{t:`What is the resistivity of p-type silicon with N_A = 10^${k} cm⁻³ (μₚ = 480 cm²/V·s)?`,a:r,u:'Ω·cm',h:'ρ = 1/(q p μₚ)',s:`ρ = 1/(1.6×10⁻¹⁹ × 10^${k} × 480) = <b>${eng(r,'Ω·cm')}</b>`}},
+ ()=>{const m=pick([['silicon',1.12],['gallium arsenide',1.42],['gallium nitride',3.4],['germanium',0.66]]),l=1240/m[1];return{t:`The band gap of ${m[0]} is ${m[1]} eV. What is the longest wavelength it can absorb?`,a:l,u:'nm',h:'λ(nm) ≈ 1240 / Eg(eV)',s:`1240 / ${m[1]} = <b>${r3(l)} nm</b>`}},
+ ()=>mc('Which dopant makes silicon n-type?','Phosphorus (group V)',['Boron (group III)','Germanium (group IV)','Aluminium (group III)'],'n-type needs an atom with one more valence electron than Si.','Phosphorus has five valence electrons; the spare one is donated to the conduction band.'),
+ ()=>mc('In n-type silicon the Fermi level sits:','closer to the conduction band',['exactly mid-gap','closer to the valence band','inside the valence band'],'More electrons means a higher chance of occupied states near Ec.','Donor electrons push E_F upward toward Ec.')
+ ]},
+{n:'Junctions & diodes',k:'pn junctions, Schottky diodes, diode equation, built-in voltage',ic:'D',
+ ideas:['Diode equation: I = Iₛ(e^(V/nV_T) − 1), V_T ≈ 25.9 mV at 300 K','Every 60 mV (n = 1) multiplies current about 10×','Built-in voltage V_bi = V_T ln(N_A N_D / nᵢ²)','Schottky (metal–semiconductor): lower drop, majority carriers, fast switching','Depletion region: no free carriers, fixed ions set up the field'],
+ ctr:[{id:'k',l:'Diode',sel:[['pn','Silicon pn'],['sch','Schottky']],v:'pn'},{id:'n',l:'Ideality n',mn:1,mx:2,st:.05,v:1,f:v=>v.toFixed(2)},{id:'V',l:'Forward V',mn:0,mx:.9,st:.005,v:.6,f:v=>eng(v,'V')}],
+ sim(v){const Is=v.k=='pn'?1e-14:1e-8,I=V=>Is*(Math.exp(V/(v.n*VT))-1),pts=[];for(let k=0;k<=120;k++){const x=k/120*.9;pts.push([x,I(x)*1e3])}const on=v.n*VT*Math.log(1e-3/Is+1);
+  return{ck:svg(`<rect x=60 y=60 width=110 height=60 fill="var(--cu)" opacity=.3 /><rect x=170 y=60 width=110 height=60 fill="var(--sig)" opacity=.3 /><rect x=${170-14} y=60 width=28 height=60 fill="var(--card)" stroke="var(--ink)" stroke-dasharray="3 3"/>`+txt(110,95,v.k=='pn'?'p':'metal')+txt(225,95,'n')+txt(170,50,'depletion')+el('D',60,150,280,150,'',1)),I:I(v.V),
+  plot:'<h3>Current against forward voltage</h3>'+plot([{c:'s2',p:pts}],{xr:[0,.9],yr:[0,50],xl:'V (V)',yl:'I (mA)',mk:[[v.V,Math.min(50,I(v.V)*1e3)]]}),
+  rd:[['Current',eng(I(v.V),'A')],['Iₛ',eng(Is,'A')],['V at 1 mA',eng(on,'V')],['×10 current per',eng(v.n*VT*Math.LN10,'V')]],note:'Switch to Schottky: Iₛ is a million times larger, so the knee arrives about 0.35 V earlier.'}},
+ q:[
+ ()=>{const Is=pick([1e-14,1e-13,1e-12]),V=pick([.55,.6,.65,.7]),I=Is*(Math.exp(V/VT)-1);return{t:`A diode has Iₛ = ${eng(Is,'A')} and n = 1. What current flows at ${V} V? (V_T = 25.85 mV)`,a:I*1e3,u:'mA',h:'I = Iₛ(e^(V/V_T) − 1)',s:`I = ${eng(Is,'A')} × e^(${V}/0.02585) = <b>${eng(I,'A')}</b>`}},
+ ()=>{const Is=pick([1e-14,1e-13]),I=pick([1,5,10,20]),V=VT*Math.log(I*1e-3/Is);return{t:`What forward voltage gives ${I} mA in a diode with Iₛ = ${eng(Is,'A')}, n = 1?`,a:V,u:'V',h:'V = V_T ln(I/Iₛ) (the −1 is negligible).',s:`V = 0.02585 × ln(${I}×10⁻³ / ${eng(Is,'A')}) = <b>${eng(V,'V')}</b>`}},
+ ()=>{const a=pick([15,16,17]),d=pick([15,16,17,18]),V=VT*Math.log(10**a*10**d/1e20);return{t:`A silicon pn junction has N_A = 10^${a} and N_D = 10^${d} cm⁻³. Find the built-in voltage (nᵢ = 10¹⁰).`,a:V,u:'V',h:'V_bi = V_T ln(N_A N_D / nᵢ²)',s:`V_bi = 0.02585 × ln(10^${a+d} / 10²⁰) = <b>${eng(V,'V')}</b>`}},
+ ()=>{const dV=pick([30,60,90,120]),r=Math.exp(dV/1e3/VT);return{t:`By what factor does diode current rise when forward voltage increases by ${dV} mV (n = 1)?`,a:r,u:'×',h:'Ratio = e^(ΔV/V_T)',s:`e^(${dV/1000}/0.02585) = <b>${r3(r)}</b>`}},
+ ()=>mc('Why are Schottky diodes used in fast switching supplies?','Majority-carrier conduction: almost no stored charge',['They have a higher forward drop','They block more reverse voltage than pn diodes','They conduct only light'],'Think about what has to be removed when a pn diode turns off.','A Schottky has no minority-carrier storage, so it switches off almost instantly and drops only ~0.3 V.')
+ ]},
+{n:'Waves & antennas',k:'Plane waves, polarisation, wavelength vs size, antennas, skin effect',ic:'A',
+ ideas:['λ = c/f in free space; in a dielectric λ = c/(f√εr)','A circuit is “lumped” if it is much smaller than λ (rule of thumb < λ/10)','Quarter-wave monopole length ≈ λ/4','Polarisation is the direction of the E-field','Skin depth δ = √(ρ / (π f μ)): copper ≈ 66 µm/√(f in MHz)'],
+ ctr:[{id:'f',l:'Frequency',mn:6,mx:10,st:.01,v:9,f:v=>eng(10**v,'Hz')},{id:'er',l:'εr of cable',mn:1,mx:10,st:.1,v:2.1,f:v=>v.toFixed(1)}],
+ sim(v){const f=10**v.f,l0=C0/f,l=l0/Math.sqrt(v.er),d=Math.sqrt(1.68e-8/(PI*f*MU0)),tr=.1/l;const wp=[];for(let k=0;k<=200;k++){const x=40+k*1.3;wp.push(`${x},${(90-40*Math.sin(k/200*2*PI*Math.min(8,Math.max(.5,tr*10)))).toFixed(1)}`)}
+  const sp=[];for(let k=0;k<=40;k++){const x=6+k*.1;sp.push([x,Math.log10(Math.sqrt(1.68e-8/(PI*10**x*MU0))*1e6)])}
+  return{ck:svg(`<polyline points="${wp.join(' ')}" fill=none stroke="var(--sig)" stroke-width=2 /><line x1=40 y1=150 x2=300 y2=150 stroke="var(--cu)" stroke-width=6 />`+txt(170,174,'a 10 cm PCB trace = '+r3(tr)+' λ')+txt(170,24,tr>.1?'Distributed: treat as a transmission line':'Lumped: ordinary wiring rules hold')),
+  plot:'<h3>Copper skin depth against frequency</h3>'+plot([{c:'s2',p:sp}],{xr:[6,10],yr:[-.5,2],xt:logT(6,10,'Hz'),yt:[[0,'1 µm'],[1,'10 µm'],[2,'100 µm']],xl:'f',mk:[[v.f,Math.log10(d*1e6)]]}),
+  rd:[['λ free space',eng(l0,'m')],['λ in cable',eng(l,'m')],['λ/4 antenna',eng(l0/4,'m')],['Skin depth Cu',eng(d,'m')]],note:'At 1 GHz a 10 cm trace is a third of a wavelength. That is when reflections, radiation and the skin effect start to matter.'}},
+ q:[
+ ()=>{const f=pick([100e6,433e6,900e6,2.4e9,5e9]);return{t:`What is the free-space wavelength at ${eng(f,'Hz')}?`,a:C0/f*100,u:'cm',h:'λ = c/f, c = 3×10⁸ m/s',s:`λ = 3×10⁸ / ${eng(f,'Hz')} = <b>${eng(C0/f,'m')}</b>`}},
+ ()=>{const f=pick([100e6,433e6,868e6,2.4e9]);return{t:`How long should a quarter-wave monopole antenna be for ${eng(f,'Hz')}?`,a:C0/f/4*100,u:'cm',h:'Length = λ/4',s:`λ = ${eng(C0/f,'m')}, λ/4 = <b>${eng(C0/f/4,'m')}</b>`}},
+ ()=>{const f=pick([100e6,1e9,2e9]),er=pick([2.1,2.25,4]),l=C0/f/Math.sqrt(er);return{t:`What is the wavelength at ${eng(f,'Hz')} inside a cable with εr = ${er}?`,a:l*100,u:'cm',h:'λ = c / (f √εr)',s:`λ = 3×10⁸ / (${eng(f,'Hz')} × √${er}) = <b>${eng(l,'m')}</b>`}},
+ ()=>{const f=pick([50,1e3,1e6,1e8,1e9]),d=Math.sqrt(1.68e-8/(PI*f*MU0));return{t:`Find the skin depth in copper (ρ = 1.68×10⁻⁸ Ω·m) at ${eng(f,'Hz')}.`,a:d*1e6,u:'µm',h:'δ = √(ρ / (π f μ₀))',s:`δ = <b>${eng(d,'m')}</b>`}},
+ ()=>{const f=pick([2e9,3e9,5e9]),L=pick([10,15]),l=C0/f;return mc(`A ${L} cm PCB trace carries a ${eng(f,'Hz')} signal (λ ≈ ${eng(l,'m')}). How should it be designed?`,'As a transmission line: it is longer than λ/10',['As a lumped wire: length does not matter','Only resistance matters','As an inductor only'],'Compare the trace length with λ/10.',`λ/10 = ${eng(l/10,'m')}, much less than ${L} cm, so treat it as a transmission line.`)},
+ ()=>mc('An antenna’s polarisation describes:','the direction of the electric field',['the direction the wave travels','the direction of the magnetic field','the frequency band it uses'],'Convention follows the E-field.','A vertical monopole radiates a vertically polarised wave: its E-field is vertical.')
+ ]}
+]});
+const LAYERS=[['IP','network'],['TCP','transport'],['UDP','transport'],['Ethernet frames','data link'],['SMTP (email)','application'],['HTTP','application'],['Voltage levels on the cable','physical']];
+const binom=(n,k)=>{let r=1;for(let i=1;i<=k;i++)r=r*(n-k+i)/i;return r};
+const repErr=(n,p)=>{let s=0;for(let k=Math.floor(n/2)+1;k<=n;k++)s+=binom(n,k)*p**k*(1-p)**(n-k);return s};
+WORLDS.push({id:'com',n:'Introduction to Communication Systems',code:'ELEC1401',cr:20,ic:'A',k:'Internet layers, signals, filters, sampling, modulation, coding',lv:[
+{n:'Networks & the Internet',k:'Layering, TCP/IP, packet switching, delays',ic:'I',
+ ideas:['TCP/IP layers: application → transport (TCP/UDP) → network (IP) → data link → physical','Packet switching shares links; each router stores then forwards','Transmission delay = bits / link rate','Propagation delay = distance / signal speed (≈ 2×10⁸ m/s in cable)','TCP gives reliable, ordered delivery; UDP does not'],
+ ctr:[{id:'L',l:'Packet size',mn:64,mx:1500,st:1,v:1500,f:v=>v+' bytes'},{id:'R',l:'Link rate',mn:4,mx:9,st:.05,v:6,f:v=>eng(10**v,'b/s')},{id:'d',l:'Distance',mn:1,mx:10000,st:1,v:1000,f:v=>v+' km'},{id:'h',l:'Links',mn:1,mx:5,st:1,v:2,f:v=>v}],
+ sim(v){const R=10**v.R,tt=8*v.L/R,tp=v.d*1e3/2e8/v.h,tot=v.h*(tt+tp);let o='';for(let i=0;i<=v.h;i++){const x=40+i*260/v.h;o+=(i<v.h?W(x,90,40+(i+1)*260/v.h,90):'')+`<rect x=${x-16} y=74 width=32 height=32 rx=${i==0||i==v.h?4:16} fill="var(--card)" stroke="var(--ink)" stroke-width=2 />`+txt(x,130,i==0?'host':i==v.h?'server':'router')}
+  return{ck:svg(o+txt(170,40,v.h+' links, '+v.d+' km in total')),I:R/1e6,
+  plot:'<h3>Where the time goes</h3>'+hbars([['Transmit (all hops)',v.h*tt,tot,eng(v.h*tt,'s'),'--sig'],['Propagate',v.h*tp,tot,eng(v.h*tp,'s'),'--cu']]),
+  rd:[['Transmission / hop',eng(tt,'s')],['Propagation / hop',eng(tp,'s')],['End-to-end',eng(tot,'s')]],note:'Slow links are dominated by transmission time; long fast links by propagation. No upgrade beats the speed of light.'}},
+ q:[
+ ()=>{const L=pick([500,1000,1500]),R=pick([1e6,10e6,100e6]),t=8*L/R;return{t:`How long does it take to put a ${L}-byte packet onto a ${eng(R,'b/s')} link?`,a:t*1e3,u:'ms',h:'Transmission delay = 8L / R',s:`8 × ${L} / ${eng(R,'b/s')} = <b>${eng(t,'s')}</b>`}},
+ ()=>{const d=pick([100,1000,5000,10000]);return{t:`What is the propagation delay over ${d} km of fibre (signal speed 2×10⁸ m/s)?`,a:d*1e3/2e8*1e3,u:'ms',h:'t = distance / speed',s:`${d}×10³ / 2×10⁸ = <b>${eng(d*1e3/2e8,'s')}</b>`}},
+ ()=>{const N=pick([2,3,4]),L=1000,R=pick([1e6,10e6]),tt=8*L/R;return{t:`A ${L}-byte packet crosses ${N} store-and-forward links, each ${eng(R,'b/s')}. Ignoring propagation and queueing, what is the total delay?`,a:N*tt*1e3,u:'ms',h:'Each router must receive the whole packet before forwarding it.',s:`${N} × ${eng(tt,'s')} = <b>${eng(N*tt,'s')}</b>`}},
+ ()=>{const [p,l]=pick(LAYERS);return mc(`In the TCP/IP model, which layer does “${p}” belong to?`,l,shuf(['physical','data link','network','transport','application'].filter(x=>x!=l)).slice(0,3),'Work from the wire (physical) up to the user (application).',`${p} is a <b>${l}</b>-layer concern.`)},
+ ()=>{const M=pick([10,50,100]),R=pick([10,20,100]);return{t:`How long does it take to send a ${M} MB file over a ${R} Mb/s link (1 MB = 8 Mb, ignore overheads)?`,a:M*8/R,u:'s',h:'Bytes to bits ×8, then divide by the rate.',s:`${M} × 8 / ${R} = <b>${r3(M*8/R)} s</b>`}},
+ ()=>mc('What is the main advantage of packet switching over circuit switching?','Links are shared, so idle capacity is not wasted',['Delay is always fixed','No addressing is needed','Packets can never be lost'],'Think about a phone call that sits silent.','Packets from many users share each link on demand, so bursts of data use capacity efficiently.')
+ ]},
+{n:'Signals & harmonics',k:'Sine waves, frequency, phase, amplitude, sums of harmonics (MATLAB-style)',ic:'A',
+ ideas:['x(t) = A sin(2πft + φ); period T = 1/f; ω = 2πf','A phase shift φ is a time shift φ/(360 f)','Square wave = fundamental + odd harmonics at 1/3, 1/5, 1/7… amplitude','Sawtooth = all harmonics at 1/n amplitude','More harmonics → sharper edges → more bandwidth'],
+ ctr:[{id:'w',l:'Target shape',sel:[['sq','Square'],['saw','Sawtooth']],v:'sq'},{id:'N',l:'Harmonics',mn:1,mx:25,st:1,v:3,f:v=>v},{id:'f',l:'Fundamental',mn:100,mx:2000,st:10,v:500,f:v=>eng(v,'Hz')}],
+ sim(v){const T=1e3/v.f,ks=[];for(let k=1,c=0;c<v.N;k++){if(v.w=='sq'&&k%2==0)continue;ks.push(k);c++}const amp=k=>v.w=='sq'?4/(PI*k):2/(PI*k)*(k%2?1:-1);
+  const p=[];for(let i=0;i<=300;i++){const t=i/300*2*T;let y=0;for(const k of ks)y+=amp(k)*Math.sin(2*PI*k*t/T);p.push([t,y])}
+  const st=ks.map(k=>`<div style="height:${Math.abs(amp(k))/amp(1)*100}%" title="${k}f"></div>`).join('');
+  return{ck:plot([{c:'s1',p}],{xr:[0,2*T],yr:[-1.5,1.5],xl:'t (ms)'}),
+  plot:`<h3>Spectrum: ${ks.length} components</h3><div class=spec>${st}</div><div style="font-size:13px;color:var(--mu)">bars at ${ks.slice(0,6).map(k=>k+'f').join(', ')}${ks.length>6?'…':''}</div>`,
+  rd:[['Period',eng(T/1e3,'s')],['ω',eng(2*PI*v.f,'rad/s')],['Highest harmonic',eng(ks[ks.length-1]*v.f,'Hz')],['Bandwidth used',eng(ks[ks.length-1]*v.f,'Hz')]],note:'Add harmonics and the edges sharpen, but the overshoot at each edge (Gibbs ripple) never quite goes away.'}},
+ q:[
+ ()=>{const f=pick([50,250,1000,2500]);return{t:`What is the period of a ${eng(f,'Hz')} sine wave?`,a:1e3/f,u:'ms',h:'T = 1/f',s:`T = 1/${f} = <b>${eng(1/f,'s')}</b>`}},
+ ()=>{const f=pick([50,60,1000]);return{t:`What is the angular frequency of a ${f} Hz signal?`,a:2*PI*f,u:'rad/s',h:'ω = 2πf',s:`ω = 2π × ${f} = <b>${r3(2*PI*f)} rad/s</b>`}},
+ ()=>{const f=pick([1e3,2e3,5e3]),ph=pick([45,90,180]),dt=ph/360/f;return{t:`Two ${eng(f,'Hz')} sine waves are ${ph}° out of phase. What time shift is that?`,a:dt*1e6,u:'µs',h:'Δt = (φ/360) × T',s:`(${ph}/360) × ${eng(1/f,'s')} = <b>${eng(dt,'s')}</b>`}},
+ ()=>{const A=pick([2,5,10]),f=pick([50,100]),ph=pick([0,30,90]),t=pick([1,2,2.5]),y=A*Math.sin(2*PI*f*t/1e3+ph*PI/180);return{t:`x(t) = ${A} sin(2π·${f}t + ${ph}°). What is x at t = ${t} ms?`,a:y,u:'',h:'Work in radians: 2π·f·t + φ·π/180.',s:`angle = ${r3(2*PI*f*t/1e3+ph*PI/180)} rad → x = <b>${r3(y)}</b>`}},
+ ()=>{const f=pick([1,2,5,10]),k=pick([3,5,7]);return{t:`A ${f} kHz square wave: what is the frequency of its ${k==3?'3rd':k+'th'} harmonic?`,a:f*k,u:'kHz',h:'The nth harmonic is at n × f.',s:`${k} × ${f} kHz = <b>${f*k} kHz</b>`}},
+ ()=>{const k=pick([3,5,7]);return{t:`In a square wave, the ${k}th harmonic’s amplitude is what fraction of the fundamental’s?`,a:1/k,u:'(ratio)',h:'Square-wave harmonics fall as 1/n.',s:`<b>1/${k} = ${r3(1/k)}</b>`}}
+ ]},
+{n:'Filters & bandwidth',k:'RC low-pass, high-pass and band-pass filters, bandwidth, spectrum',ic:'C',
+ ideas:['Cut-off f_c = 1/(2πRC); gain there is −3 dB (×0.707)','Low-pass: |H| = 1/√(1+(f/f_c)²); falls 20 dB per decade above f_c','High-pass: |H| = (f/f_c)/√(1+(f/f_c)²)','Band-pass passes f_L to f_H; bandwidth = f_H − f_L','Gain in dB = 20 log₁₀|H|'],
+ ctr:[{id:'t',l:'Filter',sel:[['lp','Low-pass'],['hp','High-pass']],v:'lp'},{id:'R',l:'R',mn:100,mx:10000,st:100,v:1000,f:fR},{id:'C',l:'C',mn:1,mx:1000,st:1,v:100,f:v=>eng(v*1e-9,'F')},{id:'f',l:'Test freq',mn:1,mx:6,st:.01,v:3,f:v=>eng(10**v,'Hz')}],
+ sim(v){const fc=1/(2*PI*v.R*v.C*1e-9),H=f=>{const x=f/fc;return v.t=='lp'?1/Math.sqrt(1+x*x):x/Math.sqrt(1+x*x)};const p=[];for(let k=0;k<=120;k++){const lf=1+k/120*5;p.push([lf,20*Math.log10(H(10**lf))])}const f=10**v.f;
+  return{ck:(v.t=='lp'?CK.lpf:CK.hpf)('R '+fR(v.R),'C '+eng(v.C*1e-9,'F')),
+  plot:'<h3>Frequency response</h3>'+plot([{c:'s2',p}],{xr:[1,6],yr:[-60,5],xt:logT(1,6,'Hz'),yt:[[-60,'−60'],[-40,'−40'],[-20,'−20'],[-3,'−3'],[0,'0']],xl:'f',yl:'dB',mk:[[v.f,20*Math.log10(H(f))],[Math.log10(fc),-3,'f_c']]}),
+  rd:[['Cut-off f_c',eng(fc,'Hz')],['Gain at test f',r3(H(f))+' ×'],['In dB',r3(20*Math.log10(H(f)))+' dB'],['Phase',r3((v.t=='lp'?-1:1)*Math.atan(v.t=='lp'?f/fc:fc/f)*180/PI)+'°']],note:'One decade past the corner, a first-order filter is down about 20 dB: the voltage is one tenth.'}},
+ q:[
+ ()=>{const R=pick([1e3,2.2e3,10e3]),C=pick([10,47,100]),fc=1/(2*PI*R*C*1e-9);return{t:`What is the cut-off frequency of an RC filter with R = ${fR(R)} and C = ${C} nF?`,svg:CK.lpf('R '+fR(R),'C '+C+' nF'),a:fc,u:'Hz',h:'f_c = 1/(2πRC)',s:`f_c = <b>${eng(fc,'Hz')}</b>`}},
+ ()=>{const k=pick([2,5,10,100]),g=20*Math.log10(1/Math.sqrt(1+k*k));return{t:`A first-order low-pass filter is driven at ${k} × f_c. What is its gain in dB?`,a:g,u:'dB',h:'|H| = 1/√(1 + (f/f_c)²), then 20 log₁₀.',s:`|H| = ${r3(1/Math.sqrt(1+k*k))} → <b>${r3(g)} dB</b>`}},
+ ()=>{const fc=pick([1e3,2e3,5e3]),f=pick([500,1000,2000]),H=1/Math.sqrt(1+(f/fc)**2);return{t:`A low-pass filter has f_c = ${eng(fc,'Hz')}. What fraction of a ${eng(f,'Hz')} input amplitude gets through?`,a:H,u:'×',h:'|H| = 1/√(1 + (f/f_c)²)',s:`<b>${r3(H)}</b>`}},
+ ()=>{const fl=pick([300,500,1000]),fh=pick([3400,8000,20000]);return{t:`A band-pass filter passes ${fl} Hz to ${eng(fh,'Hz')}. What is its bandwidth?`,a:(fh-fl)/1e3,u:'kHz',h:'Bandwidth = f_H − f_L',s:`<b>${eng(fh-fl,'Hz')}</b>`}},
+ ()=>mc('You need to remove 50 Hz mains hum from a 1–5 kHz sensor signal. Which filter?','High-pass with f_c of a few hundred Hz',['Low-pass with f_c = 50 Hz','Low-pass with f_c = 10 Hz','High-pass with f_c = 20 kHz'],'Keep the wanted band, block the lower interference.','A high-pass corner well above 50 Hz but below 1 kHz blocks the hum and keeps the signal.')
+ ]},
+{n:'Sampling & conversion',k:'Analogue vs digital, sampling theorem, ADC/DAC, quantisation noise',ic:'M',
+ ideas:['Sample at more than twice the highest frequency (Nyquist)','Under-sampling folds a tone to an alias |f − k·fₛ|','n-bit ADC: 2ⁿ levels; step = range/2ⁿ','Quantisation SNR ≈ 6.02n + 1.76 dB','Bit rate = fₛ × n'],
+ ctr:[{id:'f',l:'Signal f',mn:100,mx:6000,st:50,v:1000,f:v=>eng(v,'Hz')},{id:'fs',l:'Sample rate',mn:500,mx:20000,st:100,v:8000,f:v=>eng(v,'Hz')},{id:'n',l:'ADC bits',mn:1,mx:8,st:1,v:3,f:v=>v+' bits'}],
+ sim(v){const Tw=2/v.f,q=2/2**v.n,Q=x=>Math.max(-1,Math.min(1-q,Math.floor(x/q)*q))+q/2,an=[],st=[],ds=[];for(let k=0;k<=300;k++){const t=k/300*Tw;an.push([t*1e3,Math.sin(2*PI*v.f*t)])}
+  for(let k=0;k*1/v.fs<=Tw;k++){const t=k/v.fs,y=Q(Math.sin(2*PI*v.f*t));ds.push([t*1e3,y,'mkd',4]);st.push([t*1e3,y],[Math.min(Tw,(k+1)/v.fs)*1e3,y])}
+  const al=Math.abs(v.f-v.fs*Math.round(v.f/v.fs));
+  return{ck:plot([{c:'s3',p:an},{c:'s2',p:st}],{xr:[0,Tw*1e3],yr:[-1.2,1.2],xl:'t (ms)',dots:ds})+legend([['--mu','analogue'],['--cu','sampled + quantised']]),
+  plot:'<h3>Is it sampled fast enough?</h3>'+hbars([['Signal',v.f,Math.max(v.fs,2*v.f),eng(v.f,'Hz'),'--sig'],['Nyquist limit fₛ/2',v.fs/2,Math.max(v.fs,2*v.f),eng(v.fs/2,'Hz'),v.fs>2*v.f?'--ok':'--bad']]),
+  rd:[['Nyquist rate',eng(2*v.f,'Hz')],['Appears as',eng(al,'Hz')],['Levels',2**v.n],['Step (±1 V)',eng(q,'V')],['SQNR',r3(6.02*v.n+1.76)+' dB'],['Bit rate',eng(v.fs*v.n,'b/s')]],note:v.fs>2*v.f?'Sampled above twice the signal frequency: the tone can be rebuilt.':'Aliasing! The samples trace a slower, false tone.'}},
+ q:[
+ ()=>{const f=pick([3.4,4,15,20]);return{t:`A signal contains frequencies up to ${f} kHz. What is the minimum (Nyquist) sampling rate?`,a:2*f,u:'kHz',h:'fₛ > 2 f_max',s:`2 × ${f} = <b>${2*f} kHz</b>`}},
+ ()=>{const n=pick([8,10,12]),V=pick([3.3,5]),s=V/2**n;return{t:`A ${n}-bit ADC spans 0 to ${V} V. What is one step (1 LSB)?`,a:s*1e3,u:'mV',h:'Step = range / 2ⁿ',s:`${V} / ${2**n} = <b>${eng(s,'V')}</b>`}},
+ ()=>{const fs=pick([8,44.1,48]),n=pick([8,16]);return{t:`Audio is sampled at ${fs} kHz with ${n} bits per sample (mono). What is the bit rate?`,a:fs*n,u:'kb/s',h:'Bit rate = fₛ × n',s:`${fs} × ${n} = <b>${r3(fs*n)} kb/s</b>`}},
+ ()=>{const n=pick([8,12,16]);return{t:`What is the ideal quantisation SNR of a ${n}-bit converter?`,a:6.02*n+1.76,u:'dB',h:'SQNR ≈ 6.02n + 1.76 dB',s:`<b>${r3(6.02*n+1.76)} dB</b>`}},
+ ()=>{const fs=pick([8,10]),f=pick([6,7,9,12]),al=Math.abs(f-fs*Math.round(f/fs));return{t:`A ${f} kHz tone is sampled at ${fs} kHz. At what frequency does it appear after sampling?`,a:al,u:'kHz',h:'Alias = |f − k fₛ| for the nearest whole k.',s:`|${f} − ${fs*Math.round(f/fs)}| = <b>${al} kHz</b>`}},
+ ()=>mc('Why is digital transmission preferred over analogue for long links?','Regenerators can restore clean bits, so noise does not build up',['Digital signals need less bandwidth in every case','Digital signals have no noise at all','Analogue cannot be amplified'],'What happens to noise at each repeater?','An analogue repeater amplifies the noise along with the signal; a digital one decides 0 or 1 and sends a fresh, clean pulse.')
+ ]},
+{n:'Modulation',k:'Bits and symbols, line codes, RF modulation, BPSK and QPSK',ic:'A',
+ ideas:['A symbol carries k = log₂M bits','Symbol (baud) rate = bit rate / k','BPSK: two phases 180° apart, 1 bit/symbol','QPSK: four phases 90° apart, 2 bits/symbol','More points → more bits per symbol but closer together, so less noise margin'],
+ ctr:[{id:'M',l:'Scheme',sel:[['2','BPSK'],['4','QPSK'],['8','8-PSK'],['16','16-QAM']],v:'4'},{id:'s',l:'Noise',mn:0,mx:.5,st:.01,v:.1,f:v=>v.toFixed(2)},{id:'Rb',l:'Bit rate',mn:1,mx:100,st:1,v:10,f:v=>v+' kb/s'}],
+ sim(v){const M=+v.M,k=Math.log2(M);let pts=[];if(M==16){for(const a of[-3,-1,1,3])for(const b of[-3,-1,1,3])pts.push([a/3,b/3])}else for(let i=0;i<M;i++){const a=2*PI*i/M+(M==4?PI/4:0);pts.push([Math.cos(a),Math.sin(a)])}
+  seed=7;const ds=[];for(let i=0;i<240;i++){const p=pts[i%M];ds.push([p[0]+gauss()*v.s,p[1]+gauss()*v.s,'nz',2])}for(const p of pts)ds.push([p[0],p[1],'mkd',5]);
+  const dmin=Math.min(...pts.flatMap((a,i)=>pts.slice(i+1).map(b=>Math.hypot(a[0]-b[0],a[1]-b[1]))));
+  const bits=[1,0,1,1,0,0,1,0],sp=[],cr=[];bits.forEach((b,i)=>{sp.push([i,b?1:-1],[i+1,b?1:-1]);for(let j=0;j<=20;j++){const t=i+j/20;cr.push([t,(b?1:-1)*Math.sin(2*PI*2*t)*.8-2.6])}});
+  return{ck:plot([{c:'s1',p:sp},{c:'s2',p:cr}],{xr:[0,8],yr:[-3.6,1.4],yt:[[1,'1'],[-1,'0'],[-2.6,'BPSK']],xl:'bit',h:170}),
+  plot:'<h3>Constellation with noise</h3>'+plot([],{xr:[-1.5,1.5],yr:[-1.5,1.5],xl:'I',yl:'Q',dots:ds,h:240}),
+  rd:[['Bits / symbol',k],['Symbol rate',r3(v.Rb/k)+' kBd'],['Closest points',r3(dmin)],['Noise / gap',r3(v.s/dmin)]],note:'Turn up the noise on 16-QAM and the clouds overlap long before BPSK’s do. That is the price of more bits per symbol.'}},
+ q:[
+ ()=>{const M=pick([2,4,8,16,64]);return{t:`How many bits does each symbol carry in a ${M}-point constellation?`,a:Math.log2(M),u:'bits',h:'k = log₂M',s:`log₂${M} = <b>${Math.log2(M)}</b>`}},
+ ()=>{const M=pick([2,4,16]),R=pick([10,100,1000]),k=Math.log2(M);return{t:`A ${R} kb/s stream is sent with ${M==2?'BPSK':M==4?'QPSK':'16-QAM'}. What is the symbol rate?`,a:R/k,u:'kBd',h:'Symbol rate = bit rate / log₂M',s:`${R} / ${k} = <b>${r3(R/k)} kBd</b>`}},
+ ()=>{const M=pick([4,16,64]),S=pick([1,2,5]);return{t:`A link runs at ${S} MBd using a ${M}-point scheme. What is the bit rate?`,a:S*Math.log2(M),u:'Mb/s',h:'Bit rate = symbol rate × log₂M',s:`${S} × ${Math.log2(M)} = <b>${S*Math.log2(M)} Mb/s</b>`}},
+ ()=>mc('In QPSK, the four symbols differ by:','phase, in steps of 90°',['amplitude only','frequency, in four tones','phase, in steps of 180°'],'Q is for quadrature.','QPSK uses four carrier phases 90° apart, two bits per symbol.'),
+ ()=>mc('Why is modulation onto an RF carrier needed for radio?','Antennas must be comparable to λ, so low frequencies would need huge antennas',['Baseband signals cannot carry bits','It removes all noise','It reduces the bit rate'],'Think back to wavelength and antenna size.','Radiating efficiently needs an antenna near λ/4; a carrier moves the signal to a frequency where that is practical, and lets many users share the spectrum.')
+ ]},
+{n:'Coding & compression',k:'Parity, repetition codes, error detection and correction, compression',ic:'M',
+ ideas:['Even parity adds a bit so the total number of 1s is even; detects any single error','Repetition code (n copies, majority vote) corrects up to (n−1)/2 errors','Code rate = data bits / sent bits','Hamming distance = number of positions where two codewords differ','Compression removes redundancy: ratio = original size / compressed size'],
+ ctr:[{id:'p',l:'Bit error prob.',mn:0,mx:.3,st:.005,v:.05,f:v=>v.toFixed(3)},{id:'n',l:'Repetition',sel:[['1','None (n = 1)'],['3','n = 3'],['5','n = 5'],['7','n = 7']],v:'3'}],
+ sim(v){const n=+v.n,cur=[1,3,5,7].map(m=>({c:m==n?'s2':'s3',p:Array.from({length:61},(_,k)=>[k*.005,repErr(m,k*.005)])}));const pe=repErr(n,v.p);
+  seed=Math.round(v.p*1000)+n;const data=[1,0,1,1],rx=data.map(b=>Array.from({length:n},()=>srand()<v.p?1-b:b)),dec=rx.map(g=>g.reduce((a,b)=>a+b,0)>n/2?1:0);
+  return{ck:html(`<table class=tt><tr><th>sent</th><th>received copies</th><th>decoded</th></tr>${data.map((b,i)=>`<tr><td>${b}</td><td>${rx[i].join(' ')}</td><td style="color:var(${dec[i]==b?'--ok':'--bad'})">${dec[i]}</td></tr>`).join('')}</table>`),
+  plot:'<h3>Decoded error probability</h3>'+plot(cur,{xr:[0,.3],yr:[0,.3],xl:'channel p',yl:'P(error)',mk:[[v.p,pe]]}),
+  rd:[['Decoded P(error)',r3(pe)],['Code rate',r3(1/n)],['Improvement',pe>0?r3(v.p/pe)+'×':'—']],note:'Repetition buys reliability with bandwidth: n = 3 triples the bits sent. Real codes (Hamming, LDPC) do far better per bit.'}},
+ q:[
+ ()=>{const b=Array.from({length:7},()=>rint(0,1)),ones=b.reduce((a,c)=>a+c,0);return{t:`What even-parity bit should be appended to <b>${b.join('')}</b>?`,a:ones%2,u:'(0 or 1)',h:'Count the 1s; make the total even.',s:`${ones} ones → parity bit <b>${ones%2}</b>`}},
+ ()=>{const p=pick([.01,.05,.1]),e=3*p*p*(1-p)+p**3;return{t:`Each bit flips with probability ${p}. With a 3× repetition code and majority vote, what is the probability a data bit is decoded wrongly?`,a:e,u:'',h:'Wrong if 2 or 3 copies flip: 3p²(1−p) + p³',s:`<b>${r3(e)}</b> (vs ${p} uncoded)`}},
+ ()=>{const a=Array.from({length:8},()=>rint(0,1)),b=a.map(x=>Math.random()<.35?1-x:x),d=a.reduce((s,x,i)=>s+(x!=b[i]),0);return{t:`What is the Hamming distance between ${a.join('')} and ${b.join('')}?`,a:d,u:'',h:'Count positions that differ.',s:`<b>${d}</b>`}},
+ ()=>{const k=pick([4,7,11]),r=pick([3,4]);return{t:`A block code sends ${k} data bits plus ${r} check bits. What is the code rate?`,a:k/(k+r),u:'',h:'Rate = k/n',s:`${k}/${k+r} = <b>${r3(k/(k+r))}</b>`}},
+ ()=>{const o=pick([10,24,50]),c=pick([2,4,5]);return{t:`A ${o} MB file compresses to ${r3(o/c)} MB. What is the compression ratio?`,a:c,u:':1',h:'Ratio = original / compressed',s:`<b>${c} : 1</b>`}},
+ ()=>{const r=pick(['110','101','011','001','100','010']),d=[...r].filter(x=>x=='1').length>=2?1:0;return mc(`A 3× repetition code receives <b>${r}</b>. What is decoded?`,String(d),[String(1-d),'error detected only','cannot decide'],'Majority vote.',`Two or more 1s → 1; otherwise 0. Decoded: <b>${d}</b>`)}
+ ]}
+]});
+const EXPR={maj:['A·B + A·C + B·C',(a,b,c)=>(a&b)|(a&c)|(b&c)],mux:['A·B + A̅·C',(a,b,c)=>(a&b)|((1-a)&c)],x3:['A ⊕ B ⊕ C',(a,b,c)=>a^b^c],oc:['(A + B)·C̅',(a,b,c)=>(a|b)&(1-c)],nd:['(A·B)̅ + C',(a,b,c)=>(1-(a&b))|c]};
+const tt3=f=>[0,1,2,3,4,5,6,7].map(i=>{const a=i>>2&1,b=i>>1&1,c=i&1;return[a,b,c,f(a,b,c)]});
+WORLDS.push({id:'dig',n:'Digital Electronics and Microcontrollers',code:'ELEC1620',cr:20,ic:'T',k:'Gates, Boolean algebra, binary arithmetic, flip-flops, MCUs, C++',lv:[
+{n:'Logic gates',k:'AND, OR, NOT, NAND, NOR, XOR and truth tables',ic:'T',
+ ideas:['AND: 1 only if all inputs are 1. OR: 1 if any input is 1','NAND and NOR are the inverted versions; each is universal','XOR: 1 when the inputs differ','A truth table with n inputs has 2ⁿ rows'],
+ ctr:[{id:'g',l:'Gate',sel:['AND','OR','NAND','NOR','XOR','XNOR','NOT'].map(x=>[x,x]),v:'NAND'},{id:'A',l:'Input A',sel:[['0','0'],['1','1']],v:'1'},{id:'B',l:'Input B',sel:[['0','0'],['1','1']],v:'0'}],
+ sim(v){const a=+v.A,b=+v.B,f=GATES[v.g],y=f(a,b),one=v.g=='NOT';const rows=one?[[0],[1]]:[[0,0],[0,1],[1,0],[1,1]];
+  return{ck:gate(v.g,a,b,y),
+  plot:`<h3>Truth table</h3><table class=tt><tr>${one?'<th>A</th>':'<th>A</th><th>B</th>'}<th>Y</th></tr>${rows.map(r=>{const yy=f(r[0],r[1]);const cur=one?r[0]==a:r[0]==a&&r[1]==b;return`<tr class="${cur?'cur':''}">${r.map(x=>`<td>${x}</td>`).join('')}<td><b>${yy}</b></td></tr>`}).join('')}</table>`,
+  rd:[['Output Y',y],['Expression',{AND:'A·B',OR:'A + B',NAND:'(A·B)̅',NOR:'(A + B)̅',XOR:'A ⊕ B',XNOR:'(A ⊕ B)̅',NOT:'A̅'}[v.g]]],note:'NAND with both inputs tied together is a NOT gate. That is the first step to building anything from NANDs alone.'}},
+ q:[
+ ()=>{const g=pick(['AND','OR','NAND','NOR','XOR','XNOR']),a=rint(0,1),b=rint(0,1),y=GATES[g](a,b);return{t:`What is the output of this ${g} gate?`,svg:gate(g,a,b,'?'),a:y,u:'(0 or 1)',h:'Read the gate’s rule, then apply the inputs.',s:`${g}(${a}, ${b}) = <b>${y}</b>`}},
+ ()=>{const n=pick([2,3,4,5]);return{t:`How many rows does the truth table of a ${n}-input function have?`,a:2**n,u:'rows',h:'Each input doubles the combinations.',s:`2^${n} = <b>${2**n}</b>`}},
+ ()=>mc('Which gate gives 1 only when its two inputs are different?','XOR',['XNOR','NAND','OR'],'“Exclusive” OR.','XOR = 1 for 01 and 10.'),
+ ()=>mc('Why are NAND gates called universal?','Any logic function can be built from NANDs alone',['They are the fastest gate','They have the most inputs','They need no power supply'],'Can you make NOT, AND and OR from NAND?','NOT = NAND with inputs tied; AND = NAND + NOT; OR via De Morgan. So everything can be NANDs.'),
+ ()=>{const g=pick(['AND','OR','NAND','NOR']),a=rint(0,1),b=rint(0,1),c=rint(0,1),m=GATES[g](a,b),y=GATES.XOR(m,c);return{t:`A ${g} gate takes A = ${a}, B = ${b}. Its output and C = ${c} feed an XOR gate. What is the final output?`,a:y,u:'(0 or 1)',h:'Work left to right.',s:`${g} → ${m}; ${m} XOR ${c} = <b>${y}</b>`}}
+ ]},
+{n:'Boolean algebra',k:'Combinational logic, Boolean laws, De Morgan, minterms and K-maps',ic:'T',
+ ideas:['A + A·B = A; A·(A + B) = A (absorption)','A + A̅·B = A + B','De Morgan: (A·B)̅ = A̅ + B̅ and (A + B)̅ = A̅·B̅','Sum of products: OR together a term for each 1 row (minterm)','K-map: group adjacent 1s in powers of two to simplify'],
+ ctr:[{id:'e',l:'Function',sel:Object.entries(EXPR).map(([k,v])=>[k,v[0]]),v:'maj'},{id:'A',l:'A',sel:[['0','0'],['1','1']],v:'1'},{id:'B',l:'B',sel:[['0','0'],['1','1']],v:'0'},{id:'C',l:'C',sel:[['0','0'],['1','1']],v:'1'}],
+ sim(v){const [name,f]=EXPR[v.e],t=tt3(f),a=+v.A,b=+v.B,c=+v.C,y=f(a,b,c),mins=t.map((r,i)=>r[3]?i:-1).filter(i=>i>=0);
+  const km=[0,1].map(A=>[[0,0],[0,1],[1,1],[1,0]].map(([B,C])=>f(A,B,C)));
+  return{ck:html(`<div class=bigexpr>Y = ${name}</div><table class=tt><tr><th>A</th><th>B</th><th>C</th><th>Y</th></tr>${t.map(r=>`<tr class="${r[0]==a&&r[1]==b&&r[2]==c?'cur':''}"><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td><b>${r[3]}</b></td></tr>`).join('')}</table>`),
+  plot:`<h3>Karnaugh map</h3><table class="tt km"><tr><th>A \\ BC</th><th>00</th><th>01</th><th>11</th><th>10</th></tr>${km.map((r,A)=>`<tr><th>${A}</th>${r.map(x=>`<td class="${x?'one':''}">${x}</td>`).join('')}</tr>`).join('')}</table>`,
+  rd:[['Y now',y],['Minterms',`Σm(${mins.join(',')})`],['Number of 1s',mins.length]],note:'In the K-map, columns run 00, 01, 11, 10 so that neighbours differ by one bit. Adjacent 1s can be merged.'}},
+ q:[
+ ()=>{const k=pick(Object.keys(EXPR)),[n,f]=EXPR[k],a=rint(0,1),b=rint(0,1),c=rint(0,1);return{t:`Evaluate Y = ${n} for A = ${a}, B = ${b}, C = ${c}.`,a:f(a,b,c),u:'(0 or 1)',h:'Bar means NOT; · is AND; + is OR; ⊕ is XOR.',s:`Y = <b>${f(a,b,c)}</b>`}},
+ ()=>{const k=pick(Object.keys(EXPR)),[n,f]=EXPR[k],m=tt3(f).filter(r=>r[3]).length;return{t:`How many rows of the truth table of Y = ${n} give Y = 1?`,a:m,u:'rows',h:'Try all eight combinations, or reason it out.',s:`<b>${m}</b>`}},
+ ()=>mc('By De Morgan’s theorem, (A·B)̅ equals:','A̅ + B̅',['A̅·B̅','A + B','(A + B)̅'],'Break the bar, change the operator.','Breaking the bar over AND turns it into OR of the complements: <b>A̅ + B̅</b>.'),
+ ()=>{const [q,ok,bad]=pick([['A + A·B',' A',['A·B','B','1']],['A·(A + B)','A',['A + B','B','A·B']],['A + A̅·B','A + B',['A','B','A·B']],['A·A̅','0',['A','1','A̅']],['A + 1','1',['A','0','A̅']]]);return mc(`Simplify ${q}.`,ok.trim(),bad,'Use absorption and the basic identities.',`${q} = <b>${ok.trim()}</b>`)},
+ ()=>{const m=shuf([0,1,2,3,4,5,6,7]).slice(0,3).sort((a,b)=>a-b),r=rint(0,7);return{t:`Y = Σm(${m.join(',')}) over inputs A B C (A is the most significant bit). What is Y when ABC = ${bin(r,3)}?`,a:m.includes(r)?1:0,u:'(0 or 1)',h:'Convert ABC to decimal and check whether it is in the list.',s:`${bin(r,3)} = ${r} → Y = <b>${m.includes(r)?1:0}</b>`}}
+ ]},
+{n:'Binary arithmetic',k:'Binary, hex, two’s complement, addition and overflow',ic:'T',
+ ideas:['Binary place values: 128 64 32 16 8 4 2 1','Hex groups 4 bits: 0x3F = 0011 1111 = 63','Two’s complement: invert the bits and add 1 to negate','8-bit signed range: −128 to +127','Overflow: adding two numbers of the same sign gives the other sign'],
+ ctr:[{id:'A',l:'A',mn:-128,mx:127,st:1,v:45,f:v=>v},{id:'B',l:'B',mn:-128,mx:127,st:1,v:100,f:v=>v}],
+ sim(v){const s=v.A+v.B,w=((s+128)%256+256)%256-128,ov=s!==w,u=((v.A&255)+(v.B&255));
+  return{ck:html(bitbox(v.A,8,'A')+bitbox(v.B,8,'B')+'<hr>'+bitbox(w,8,'A+B')),
+  plot:`<h3>Flags</h3><div class=rd style="margin-top:0"><div><small>Carry out</small><b>${u>255?1:0}</b></div><div><small>Overflow</small><b style="color:var(${ov?'--bad':'--ok'})">${ov?1:0}</b></div><div><small>Zero</small><b>${w==0?1:0}</b></div><div><small>Negative</small><b>${w<0?1:0}</b></div></div>`,
+  rd:[['A hex','0x'+(v.A&255).toString(16).toUpperCase().padStart(2,'0')],['A unsigned',v.A&255],['True sum',s],['8-bit result',w]],note:ov?'Overflow: the true answer does not fit in 8 signed bits, so it wrapped round.':'Try A = 100, B = 50: two positives that come out negative.'}},
+ q:[
+ ()=>{const x=rint(1,255);return{t:`Convert the unsigned binary number <b>${bin(x)}</b> to decimal.`,a:x,u:'',h:'Add the place values of each 1.',s:`<b>${x}</b>`}},
+ ()=>{const x=rint(16,255),h=x.toString(16).toUpperCase();return{t:`What is 0x${h} in decimal?`,a:x,u:'',h:'Each hex digit is worth 16× the one to its right.',s:`${parseInt(h[0],16)}×16 + ${parseInt(h[1],16)} = <b>${x}</b>`}},
+ ()=>{const x=rint(-128,-1);return{t:`The 8-bit two’s-complement pattern <b>${bin(x)}</b> represents which signed number?`,a:x,u:'',h:'MSB = 1 means negative: value = unsigned − 256.',s:`${x&255} − 256 = <b>${x}</b>`}},
+ ()=>{const x=rint(20,250),h='0x'+x.toString(16).toUpperCase(),bad=new Set();while(bad.size<3){const y=x+pick([-16,16,-1,1,32,-32]);if(y!=x&&y>0&&y<256)bad.add('0x'+y.toString(16).toUpperCase())}return mc(`Write ${x} in hexadecimal.`,h,[...bad],'Divide by 16: quotient is the first digit, remainder the second.',`${x} = ${Math.floor(x/16)}×16 + ${x%16} → <b>${h}</b>`)},
+ ()=>{const a=rint(40,120),b=rint(40,120),s=a+b;return mc(`In 8-bit signed arithmetic, does ${a} + ${b} overflow?`,s>127?'Yes':'No',[s>127?'No':'Yes','Only if there is a carry out','Cannot tell without hex'],'The largest 8-bit signed value is 127.',`${a} + ${b} = ${s} ${s>127?'> 127, so it overflows':'fits within 127, no overflow'}.`)},
+ ()=>{const n=pick([10,50,100,200,1000,5000]);return{t:`How many bits are needed to give ${n} different values?`,a:Math.ceil(Math.log2(n)),u:'bits',h:'Smallest k with 2^k ≥ N',s:`2^${Math.ceil(Math.log2(n))} = ${2**Math.ceil(Math.log2(n))} ≥ ${n} → <b>${Math.ceil(Math.log2(n))}</b>`}}
+ ]},
+{n:'Flip-flops & counters',k:'ALUs, flip-flops, registers, counter and timer circuits',ic:'T',
+ ideas:['A D flip-flop copies D to Q on the clock edge','An n-bit counter counts 0 to 2ⁿ − 1','Each stage of a ripple counter halves the frequency: f/2ⁿ','A mod-N counter needs ⌈log₂N⌉ flip-flops','An ALU combines adders and logic, selected by an op code'],
+ ctr:[{id:'n',l:'Counter bits',mn:1,mx:4,st:1,v:3,f:v=>v},{id:'f',l:'Clock',mn:1,mx:100,st:1,v:8,f:v=>v+' kHz'}],
+ sim(v){const n=v.n,cyc=Math.min(2**n+2,18),sg=[];const clk=[];for(let i=0;i<cyc;i++)clk.push([i,2*n+.2],[i,2*n+1],[i+.5,2*n+1],[i+.5,2*n+.2]);clk.push([cyc,2*n+.2]);sg.push({c:'s1',p:clk});
+  for(let b=0;b<n;b++){const p=[];for(let i=0;i<cyc;i++){const q=(i>>b)&1,y=2*(n-1-b)+(q?1:.2);p.push([i,y],[i+1,y])}sg.push({c:'s2',p})}
+  return{ck:plot(sg,{xr:[0,cyc],yr:[0,2*n+1.3],yt:[[2*n+.6,'CLK'],...Array.from({length:n},(_,b)=>[2*(n-1-b)+.6,'Q'+b])],xt:[[0,'0'],[4,'4'],[8,'8'],[12,'12'],[16,'16']].filter(x=>x[0]<=cyc),xl:'clock cycles',h:60+30*n}),
+  plot:`<h3>Counting</h3><div class=countrow>${Array.from({length:Math.min(2**n,16)},(_,i)=>`<span>${bin(i,n)}</span>`).join('')}</div>`,
+  rd:[['Max count',2**n-1],['States',2**n],['MSB frequency',eng(v.f*1e3/2**n,'Hz')]],note:'Each Q line runs at half the frequency of the one above it. A counter is also a frequency divider.'}},
+ q:[
+ ()=>{const n=pick([3,4,6,8]);return{t:`What is the largest number an ${n}-bit binary counter reaches?`,a:2**n-1,u:'',h:'2ⁿ − 1',s:`<b>${2**n-1}</b>`}},
+ ()=>{const N=pick([5,10,12,24,60,100]);return{t:`How many flip-flops are needed for a mod-${N} counter?`,a:Math.ceil(Math.log2(N)),u:'',h:'Smallest k with 2^k ≥ N',s:`<b>${Math.ceil(Math.log2(N))}</b>`}},
+ ()=>{const f=pick([1,8,16,32]),k=pick([3,4,8,10]);return{t:`A ${f} MHz clock drives a ${k}-stage ripple counter. What frequency comes out of the last stage?`,a:f*1e6/2**k/1e3,u:'kHz',h:'f / 2^k',s:`${f} MHz / ${2**k} = <b>${eng(f*1e6/2**k,'Hz')}</b>`}},
+ ()=>mc('A positive-edge D flip-flop has D = 1. What does Q do?','Becomes 1 at the next rising clock edge',['Becomes 1 immediately','Toggles on every edge','Stays at its old value forever'],'Edge-triggered.','Q samples D only at the clock edge, then holds it.'),
+ ()=>{const a=rint(3,15),b=rint(3,15),s=(a+b)&15;return{t:`A 4-bit ALU adds A = ${a} and B = ${b}. What 4-bit result appears (ignore the carry)?`,a:s,u:'',h:'Keep only the low 4 bits: (A + B) mod 16.',s:`${a+b} mod 16 = <b>${s}</b>${a+b>15?' (with carry out = 1)':''}`}},
+ ()=>mc('Which input combination is not allowed on an active-high SR latch?','S = 1, R = 1',['S = 0, R = 0','S = 1, R = 0','S = 0, R = 1'],'Set and reset at once.','S = R = 1 forces both outputs to the same value, and the latch ends up in an unpredictable state when released.')
+ ]},
+{n:'Microcontroller peripherals',k:'MCU architecture, timers, PWM, ADC, serial',ic:'M',
+ ideas:['Timer period = prescaler × (top + 1) / f_clk','PWM average voltage = duty × V_supply','ADC: 1 LSB = V_ref / 2ⁿ','UART frame: start + 8 data + stop = 10 bits per byte','GPIO pins need resistors for LEDs; never drive motors directly'],
+ ctr:[{id:'d',l:'Duty cycle',mn:0,mx:100,st:1,v:25,f:v=>v+'%'},{id:'f',l:'PWM freq',mn:50,mx:20000,st:50,v:1000,f:v=>eng(v,'Hz')},{id:'V',l:'Supply',sel:[['3.3','3.3 V'],['5','5 V']],v:'3.3'}],
+ sim(v){const V=+v.V,T=1/v.f,p=[];for(let i=0;i<3;i++){p.push([i,0],[i,V],[i+v.d/100,V],[i+v.d/100,0])}p.push([3,0]);const avg=V*v.d/100;
+  return{ck:svg(`<circle cx=170 cy=80 r=46 fill="var(--cu)" opacity=${(.1+.9*v.d/100).toFixed(2)} /><circle cx=170 cy=80 r=46 fill=none stroke="var(--ink)" stroke-width=2 />`+txt(170,160,'LED brightness ≈ duty cycle')),
+  plot:'<h3>PWM output</h3>'+plot([{c:'s2',p},{c:'s3',p:[[0,avg],[3,avg]]}],{xr:[0,3],yr:[0,V*1.15],xl:'periods',yl:'V',hl:[[avg,'average '+r3(avg)+' V']]}),
+  rd:[['Period',eng(T,'s')],['High time',eng(T*v.d/100,'s')],['Average',eng(avg,'V')]],note:'The LED is not dimmer in voltage: it flashes faster than the eye can follow, and the eye averages it.'}},
+ q:[
+ ()=>{const f=pick([8,16,48]),ps=pick([8,64,256,1024]),top=pick([255,999,9999,65535]),T=ps*(top+1)/(f*1e6);return{t:`A timer clocked at ${f} MHz uses prescaler ${ps} and counts 0 to ${top}. What is its overflow period?`,a:T*1e3,u:'ms',h:'T = prescaler × (top + 1) / f_clk',s:`${ps} × ${top+1} / ${f}×10⁶ = <b>${eng(T,'s')}</b>`}},
+ ()=>{const V=pick([3.3,5,12]),d=pick([10,25,40,75]);return{t:`A ${V} V PWM signal has ${d}% duty. What is its average voltage?`,a:V*d/100,u:'V',h:'V_avg = duty × V',s:`<b>${r3(V*d/100)} V</b>`}},
+ ()=>{const n=pick([10,12,16]),V=pick([3.3,5]);return{t:`A ${n}-bit ADC has V_ref = ${V} V. What voltage is one LSB?`,a:V/2**n*1e3,u:'mV',h:'LSB = V_ref / 2ⁿ',s:`<b>${eng(V/2**n,'V')}</b>`}},
+ ()=>{const th=pick([0.2,0.5,1,2.5]),T=pick([1,2,5,10]);return{t:`A PWM wave is high for ${th} ms of every ${T} ms. What is the duty cycle?`,a:th/T*100,u:'%',h:'Duty = t_high / T',s:`<b>${r3(th/T*100)}%</b>`}},
+ ()=>{const b=pick([9600,19200,115200]);return{t:`A UART runs at ${b} baud with 8N1 framing (10 bits per byte). How many bytes per second?`,a:b/10,u:'bytes/s',h:'Bytes/s = baud / 10',s:`<b>${b/10}</b>`}},
+ ()=>mc('Why should a GPIO pin not drive a DC motor directly?','The pin can only source a few mA; a motor needs far more and kicks back voltage',['Motors only run on AC','GPIO pins are input-only','The motor would run too fast'],'Check a datasheet’s pin current rating.','Use a transistor or H-bridge driver with a flyback diode; the pin only switches the driver.')
+ ]},
+{n:'C++ for embedded systems',k:'Variables, operators, control statements, functions, bit manipulation',ic:'M',
+ ideas:['Integer division truncates: 17 / 5 = 3, and 17 % 5 = 2','Set bit n: reg |= (1 << n). Clear: reg &= ~(1 << n). Toggle: reg ^= (1 << n)','Mask the low nibble: x & 0x0F','x >> 1 halves an unsigned value; x << 1 doubles it','for (int i = 0; i < n; i++) runs n times'],
+ ctr:[{id:'A',l:'A',mn:0,mx:255,st:1,v:182,f:v=>v},{id:'B',l:'B / shift',mn:0,mx:255,st:1,v:15,f:v=>v},{id:'op',l:'Operator',sel:[['&','A & B'],['|','A | B'],['^','A ^ B'],['<<','A << (B%8)'],['>>','A >> (B%8)'],['~','~A']],v:'&'}],
+ sim(v){const a=v.A,b=v.B,r={'&':a&b,'|':a|b,'^':a^b,'<<':(a<<(b%8))&255,'>>':a>>(b%8),'~':(~a)&255}[v.op];
+  return{ck:html(bitbox(a,8,'A')+(v.op=='~'?'':v.op.length==2?`<div class=bits><span>shift</span><b style="padding:6px">${b%8}</b></div>`:bitbox(b,8,'B'))+'<hr>'+bitbox(r,8,'result')),
+  plot:'<h3>In code</h3>'+code(`uint8_t a = ${a}, b = ${b};\nuint8_t r = ${v.op=='~'?'~a':v.op.length==2?`a ${v.op} ${b%8}`:'a '+v.op+' b'};  // ${r}`),
+  rd:[['Result',r],['Hex','0x'+r.toString(16).toUpperCase().padStart(2,'0')],['Binary',bin(r)]],note:'& with a mask keeps bits, | sets them, ^ flips them. These three are the daily tools of register programming.'}},
+ q:[
+ ()=>{const x=rint(16,255);return{t:'What does r hold?'+code(`uint8_t x = ${x};\nuint8_t r = x & 0x0F;`),a:x&15,u:'',h:'0x0F keeps the low four bits.',s:`${bin(x)} & 00001111 = <b>${x&15}</b>`}},
+ ()=>{const x=rint(0,127),n=rint(0,7);return{t:'What does r hold?'+code(`uint8_t x = ${x};\nuint8_t r = x | (1 << ${n});`),a:x|(1<<n),u:'',h:`1 << ${n} = ${1<<n}`,s:`<b>${x|(1<<n)}</b>`}},
+ ()=>{const n=pick([5,10,20,100]),s=n*(n+1)/2;return{t:'What is s after this loop?'+code(`int s = 0;\nfor (int i = 1; i <= ${n}; i++) {\n  s += i;\n}`),a:s,u:'',h:'Sum of 1 to n = n(n+1)/2',s:`<b>${s}</b>`}},
+ ()=>{const a=rint(11,50),b=rint(3,9);return{t:'What is printed?'+code(`int a = ${a}, b = ${b};\ncout << a / b << " " << a % b;`)+'Enter the first number (a / b).',a:Math.floor(a/b),u:'',h:'Integer division drops the fractional part.',s:`${a} / ${b} = <b>${Math.floor(a/b)}</b>, remainder ${a%b}`}},
+ ()=>{const n=rint(1,7);return mc(`Which line sets bit ${n} of reg without changing the others?`,`reg |= (1 << ${n});`,[`reg = (1 << ${n});`,`reg &= (1 << ${n});`,`reg ^= ${n};`],'OR with a single-bit mask.',`<code>reg |= (1 &lt;&lt; ${n});</code> turns on just that bit.`)},
+ ()=>{const x=pick([8,20,64,100,200]);return{t:'What is y?'+code(`unsigned int x = ${x};\nunsigned int y = (x >> 2) + (x << 1);`),a:(x>>2)+(x<<1),u:'',h:'>> 2 divides by 4; << 1 multiplies by 2.',s:`${x>>2} + ${x<<1} = <b>${(x>>2)+(x<<1)}</b>`}}
+ ]}
+]});
+const FN={cub:['x³ − 3x',x=>x**3-3*x,x=>3*x*x-3],sin:['sin x',Math.sin,Math.cos],xe:['x·e^(−x)',x=>x*Math.exp(-x),x=>(1-x)*Math.exp(-x)],gau:['e^(−x²)',x=>Math.exp(-x*x),x=>-2*x*Math.exp(-x*x)]};
+const TAY={exp:['eˣ',Math.exp,k=>1/fact(k)],sin:['sin x',Math.sin,k=>k%2?((k-1)/2%2?-1:1)/fact(k):0],cos:['cos x',Math.cos,k=>k%2?0:(k/2%2?-1:1)/fact(k)],ln:['ln(1+x)',x=>Math.log(1+x),k=>k?((k%2?1:-1)/k):0]};
+function fact(n){let r=1;for(let i=2;i<=n;i++)r*=i;return r}
+const tayl=(c,x,N)=>{let s=0,used=0;for(let k=0;used<N&&k<40;k++){const a=c(k);if(a){s+=a*x**k;used++}}return s};
+const cfmt=(a,b)=>`${r3(a)} ${b<0?'−':'+'} ${r3(Math.abs(b))}j`;
+WORLDS.push({id:'mat',n:'Introduction to Engineering Mathematics',code:'ELEC1701',cr:20,ic:'I',k:'Logs and dB, calculus, series, vectors, complex numbers, matrices, ODEs, Laplace',lv:[
+{n:'Exponentials, logs & decibels',k:'Exponential and log functions, log scales, decibels, hyperbolic functions',ic:'A',
+ ideas:['Power gain in dB = 10 log₁₀(P₂/P₁)','Voltage gain in dB = 20 log₁₀(V₂/V₁)','Cascaded gains add in dB','+3 dB ≈ ×2 power; +20 dB = ×10 voltage','e^(−t/τ) = x ⇒ t = −τ ln x','cosh x = (eˣ + e⁻ˣ)/2, sinh x = (eˣ − e⁻ˣ)/2'],
+ ctr:[{id:'r',l:'Ratio (log)',mn:-3,mx:3,st:.01,v:1,f:v=>'×'+r3(10**v)}],
+ sim(v){const R=10**v.r,p=[],q=[];for(let k=0;k<=60;k++){const x=-3+k/10;p.push([x,10*x]);q.push([x,20*x])}
+  return{ck:svg('<path class=c d="M120,40 L120,140 L220,90Z"/>'+W(40,90,120,90)+W(220,90,300,90)+term(40,90,'in')+term(300,90,'out','end')+txt(170,30,'gain ×'+r3(R))+txt(170,170,'power '+r3(10*v.r)+' dB · voltage '+r3(20*v.r)+' dB')),
+  plot:'<h3>Ratio to decibels</h3>'+plot([{c:'s1',p},{c:'s2',p:q}],{xr:[-3,3],yr:[-60,60],xt:logT(-3,3),xl:'ratio',yl:'dB',mk:[[v.r,10*v.r],[v.r,20*v.r]]})+legend([['--sig','power: 10 log'],['--cu','voltage: 20 log']]),
+  rd:[['Ratio',r3(R)],['Power dB',r3(10*v.r)],['Voltage dB',r3(20*v.r)],['ln(ratio)',r3(Math.log(R))]],note:'A factor of 10 in voltage is 20 dB, but a factor of 10 in power is only 10 dB, because power goes as voltage squared.'}},
+ q:[
+ ()=>{const r=pick([2,4,10,50,100,1000]);return{t:`An amplifier raises power by a factor of ${r}. What is the gain in dB?`,a:10*Math.log10(r),u:'dB',h:'10 log₁₀(ratio)',s:`<b>${r3(10*Math.log10(r))} dB</b>`}},
+ ()=>{const r=pick([.5,2,5,10,20,100]);return{t:`A filter changes the voltage by a factor of ${r}. What is that in dB?`,a:20*Math.log10(r),u:'dB',h:'20 log₁₀(ratio)',s:`<b>${r3(20*Math.log10(r))} dB</b>`}},
+ ()=>{const d=pick([3,6,10,20,30]);return{t:`A gain of ${d} dB is what power ratio?`,a:10**(d/10),u:'×',h:'ratio = 10^(dB/10)',s:`<b>${r3(10**(d/10))}</b>`}},
+ ()=>{const g=[pick([10,20]),pick([-6,-3]),pick([15,20,30])];return{t:`Three stages have gains ${g.join(' dB, ')} dB. What is the total gain?`,a:g[0]+g[1]+g[2],u:'dB',h:'Gains in dB add.',s:`<b>${g[0]+g[1]+g[2]} dB</b>`}},
+ ()=>{const tau=pick([1,2,5,10]),x=pick([.5,.1,.01]),t=-tau*Math.log(x);return{t:`Solve e^(−t/${tau}) = ${x} for t.`,a:t,u:'',h:'Take ln of both sides: −t/τ = ln x.',s:`t = −${tau} ln ${x} = <b>${r3(t)}</b>`}},
+ ()=>{const x=pick([.5,1,2]);return{t:`Evaluate cosh(${x}).`,a:Math.cosh(x),u:'',h:'cosh x = (eˣ + e⁻ˣ)/2',s:`<b>${r3(Math.cosh(x))}</b>`}}
+ ]},
+{n:'Differentiation',k:'Standard derivatives, product, quotient and chain rules, maxima and minima',ic:'A',
+ ideas:['d/dx xⁿ = n xⁿ⁻¹; d/dx eᵃˣ = a eᵃˣ; d/dx sin ax = a cos ax','Product: (uv)′ = u′v + uv′. Quotient: (u/v)′ = (u′v − uv′)/v²','Chain: d/dx f(g(x)) = f′(g)·g′(x)','Stationary point where f′(x) = 0; f″ < 0 → maximum','In circuits: i = C dv/dt and v = L di/dt'],
+ ctr:[{id:'f',l:'Function',sel:Object.entries(FN).map(([k,v])=>[k,v[0]]),v:'cub'},{id:'x',l:'Point x',mn:-3,mx:3,st:.05,v:1.5,f:v=>v.toFixed(2)}],
+ sim(v){const [n,f,d]=FN[v.f],x=v.x,y=f(x),m=d(x),p=[];for(let k=0;k<=120;k++){const t=-3+k/20;p.push([t,f(t)])}const ys=p.map(q=>q[1]),lo=Math.min(...ys),hi=Math.max(...ys),pad=(hi-lo)*.15;
+  return{ck:plot([{c:'s1',p},{c:'s2',p:[[x-1.2,y-1.2*m],[x+1.2,y+1.2*m]]}],{xr:[-3,3],yr:[lo-pad,hi+pad],xl:'x',yl:'f(x)',mk:[[x,y]]})+legend([['--sig','f(x) = '+n],['--cu','tangent']]),
+  plot:`<h3>Slope readout</h3>`+hbars([['f′(x)',Math.abs(m),Math.max(1,...p.map(q=>Math.abs(d(q[0])))),r3(m),m>=0?'--ok':'--bad']]),
+  rd:[['f(x)',r3(y)],['f′(x)',r3(m)],['Behaviour',Math.abs(m)<.05?'stationary':m>0?'rising':'falling']],note:'Slide x until the tangent goes flat: that is a stationary point, where f′(x) = 0.'}},
+ q:[
+ ()=>{const a=rint(2,6),n=rint(2,4),x=rint(1,3);return{t:`f(x) = ${a}x^${n}. What is f′(${x})?`,a:a*n*x**(n-1),u:'',h:'Bring the power down, reduce it by one.',s:`f′ = ${a*n}x^${n-1} → <b>${a*n*x**(n-1)}</b>`}},
+ ()=>{const A=pick([2,5,10]),w=pick([100,314,1000]);return{t:`v(t) = ${A} sin(${w}t). What is the maximum value of dv/dt?`,a:A*w,u:'V/s',h:'d/dt sin ωt = ω cos ωt',s:`peak = Aω = <b>${A*w} V/s</b>`}},
+ ()=>{const C=pick([1,10,100]),Vp=pick([5,10]),f=50,I=C*1e-6*Vp*2*PI*f;return{t:`v(t) = ${Vp} sin(2π·50·t) is applied to a ${C} µF capacitor. What is the peak current (i = C dv/dt)?`,a:I*1e3,u:'mA',h:'Peak of dv/dt = Vp·ω',s:`i_peak = ${C}×10⁻⁶ × ${Vp} × 2π×50 = <b>${eng(I,'A')}</b>`}},
+ ()=>{const a=rint(1,4),b=rint(2,12)*(Math.random()<.5?1:-1),c=rint(-5,5),x=-b/(2*a);return{t:`Find the x-value of the stationary point of y = ${a}x² ${b<0?'−':'+'} ${Math.abs(b)}x ${c<0?'−':'+'} ${Math.abs(c)}.`,a:x,u:'',h:'Set dy/dx = 2ax + b = 0.',s:`x = −b/2a = <b>${r3(x)}</b>`}},
+ ()=>{const k=rint(2,4),x=pick([0,.5,1]);return{t:`y = x·e^(${k}x). Use the product rule to find dy/dx at x = ${x}.`,a:Math.exp(k*x)*(1+k*x),u:'',h:'(uv)′ = u′v + uv′ with u = x, v = e^(kx).',s:`dy/dx = e^(${k}x)(1 + ${k}x) → <b>${r3(Math.exp(k*x)*(1+k*x))}</b>`}},
+ ()=>{const k=rint(2,5),x=pick([.5,1]);return{t:`y = sin(${k}x²). Find dy/dx at x = ${x}.`,a:2*k*x*Math.cos(k*x*x),u:'',h:`Chain rule: cos(${k}x²) × d/dx(${k}x²).`,s:`dy/dx = ${2*k}x cos(${k}x²) → <b>${r3(2*k*x*Math.cos(k*x*x))}</b>`}}
+ ]},
+{n:'Series & integration',k:'Taylor and Maclaurin series, integration techniques, trapezium rule',ic:'A',
+ ideas:['eˣ = 1 + x + x²/2! + x³/3! + …','sin x = x − x³/3! + x⁵/5! − …; cos x = 1 − x²/2! + …','∫xⁿ dx = xⁿ⁺¹/(n+1); ∫sin ax dx = −cos(ax)/a','By parts: ∫u dv = uv − ∫v du','Average of a half sine wave = 2Vₚ/π'],
+ ctr:[{id:'f',l:'Function',sel:Object.entries(TAY).map(([k,v])=>[k,v[0]]),v:'sin'},{id:'N',l:'Terms',mn:1,mx:8,st:1,v:2,f:v=>v},{id:'x',l:'Point x',mn:-1,mx:3,st:.05,v:1,f:v=>v.toFixed(2)}],
+ sim(v){const [n,f,c]=TAY[v.f],lo=v.f=='ln'?-.9:-4,p=[],q=[];for(let k=0;k<=120;k++){const x=lo+k/120*(4-lo);p.push([x,f(x)]);q.push([x,tayl(c,x,v.N)])}const yr=v.f=='exp'?[-1,20]:[-3,3],ap=tayl(c,v.x,v.N),tr=v.f=='ln'&&v.x<=-1?NaN:f(v.x);
+  return{ck:plot([{c:'s3',p},{c:'s2',p:q}],{xr:[lo,4],yr,xl:'x',mk:[[v.x,Math.max(yr[0],Math.min(yr[1],ap))]]})+legend([['--mu',n],['--cu',v.N+'-term series']]),
+  plot:'<h3>How close?</h3>'+hbars([['True',Math.abs(tr),Math.max(Math.abs(tr),Math.abs(ap),1e-9),r3(tr),'--sig'],['Series',Math.abs(ap),Math.max(Math.abs(tr),Math.abs(ap),1e-9),r3(ap),'--cu']]),
+  rd:[['f(x)',r3(tr)],['Series',r3(ap)],['Error',r3(Math.abs(tr-ap))]],note:'Each extra term pushes the good region further from x = 0. ln(1+x) never converges beyond x = 1, however many terms you add.'}},
+ q:[
+ ()=>{const x=pick([.1,.2,.5]);return{t:`Use the first three terms of the Maclaurin series of eˣ to estimate e^${x}.`,a:1+x+x*x/2,u:'',h:'1 + x + x²/2',s:`1 + ${x} + ${x*x/2} = <b>${r3(1+x+x*x/2)}</b>`}},
+ ()=>{const a=rint(1,4),n=rint(1,3);return{t:`Evaluate ∫₀^${a} x^${n} dx.`,a:a**(n+1)/(n+1),u:'',h:'xⁿ⁺¹/(n+1), evaluated at the limits.',s:`${a}^${n+1}/${n+1} = <b>${r3(a**(n+1)/(n+1))}</b>`}},
+ ()=>{const A=pick([1,2,5,10]);return{t:`Evaluate ∫₀^π ${A} sin x dx.`,a:2*A,u:'',h:'∫sin x dx = −cos x',s:`${A}[−cos x]₀^π = <b>${2*A}</b>`}},
+ ()=>{const V=pick([10,12,325]);return{t:`What is the average value of one half-cycle of ${V} sin ωt?`,a:2*V/PI,u:'V',h:'Average = (1/π)∫₀^π Vₚ sin θ dθ = 2Vₚ/π',s:`<b>${r3(2*V/PI)} V</b>`}},
+ ()=>({t:'Use integration by parts to evaluate ∫₀¹ x eˣ dx.',a:1,u:'',h:'u = x, dv = eˣ dx → [x eˣ − eˣ]₀¹',s:'(e − e) − (0 − 1) = <b>1</b>'}),
+ ()=>{const n=pick([2,4]),b=2,h=b/n;let s=0;for(let i=0;i<=n;i++){const x=i*h;s+=(i==0||i==n?1:2)*x*x}s*=h/2;return{t:`Use the trapezium rule with ${n} strips to estimate ∫₀² x² dx.`,a:s,u:'',h:'h/2 × (first + 2×middle + last)',s:`h = ${h} → <b>${r3(s)}</b> (exact 8/3 ≈ 2.667)`}}
+ ]},
+{n:'Vectors',k:'Vector notation, addition, scalar, vector and triple products',ic:'I',
+ ideas:['|a| = √(a_x² + a_y² + a_z²)','a·b = a_x b_x + a_y b_y + a_z b_z = |a||b| cos θ','a × b is perpendicular to both; |a × b| = |a||b| sin θ','Scalar triple product a·(b × c) = volume of the parallelepiped','Force, field and velocity are vectors; energy and voltage are scalars'],
+ ctr:[{id:'a',l:'|a|',mn:0,mx:5,st:.1,v:3,f:v=>v.toFixed(1)},{id:'ta',l:'Angle a',mn:0,mx:360,st:1,v:20,f:v=>v+'°'},{id:'b',l:'|b|',mn:0,mx:5,st:.1,v:2,f:v=>v.toFixed(1)},{id:'tb',l:'Angle b',mn:0,mx:360,st:1,v:100,f:v=>v+'°'}],
+ sim(v){const r=d=>d*PI/180,ax=v.a*Math.cos(r(v.ta)),ay=v.a*Math.sin(r(v.ta)),bx=v.b*Math.cos(r(v.tb)),by=v.b*Math.sin(r(v.tb)),sx=ax+bx,sy=ay+by,dt=ax*bx+ay*by,cr=ax*by-ay*bx;
+  const S=18,X=x=>170+x*S,Y=y=>90-y*S,ar=(x,y,c,l)=>`<line x1=170 y1=90 x2=${X(x)} y2=${Y(y)} stroke="var(${c})" stroke-width=3 /><circle cx=${X(x)} cy=${Y(y)} r=4 fill="var(${c})"/><text x=${X(x)+6} y=${Y(y)-6}>${l}</text>`;
+  return{ck:svg(`<line x1=20 y1=90 x2=320 y2=90 class=ax stroke="var(--ln)"/><line x1=170 y1=0 x2=170 y2=180 stroke="var(--ln)"/>`+ar(sx,sy,'--mu','a+b')+ar(ax,ay,'--sig','a')+ar(bx,by,'--cu','b')),
+  plot:'<h3>Products</h3>'+hbars([['a · b',Math.abs(dt),25,r3(dt),dt>=0?'--ok':'--bad'],['|a × b|',Math.abs(cr),25,r3(Math.abs(cr)),'--cu']]),
+  rd:[['a',`(${r3(ax)}, ${r3(ay)})`],['b',`(${r3(bx)}, ${r3(by)})`],['|a + b|',r3(Math.hypot(sx,sy))],['Angle between',r3(Math.abs(((v.tb-v.ta)%360+540)%360-180))+'°']],note:'Make the vectors perpendicular: the dot product drops to zero and the cross product is as large as it can be.'}},
+ q:[
+ ()=>{const a=[rint(-5,5),rint(-5,5),rint(-5,5)];return{t:`Find |a| for a = (${a.join(', ')}).`,a:Math.hypot(...a),u:'',h:'√(x² + y² + z²)',s:`<b>${r3(Math.hypot(...a))}</b>`}},
+ ()=>{const a=[rint(-4,4),rint(-4,4),rint(-4,4)],b=[rint(-4,4),rint(-4,4),rint(-4,4)];return{t:`a = (${a.join(', ')}), b = (${b.join(', ')}). Find a·b.`,a:a[0]*b[0]+a[1]*b[1]+a[2]*b[2],u:'',h:'Multiply matching components and add.',s:`<b>${a[0]*b[0]+a[1]*b[1]+a[2]*b[2]}</b>`}},
+ ()=>{let a,b;do{a=[rint(-4,4),rint(-4,4)];b=[rint(-4,4),rint(-4,4)]}while(!Math.hypot(...a)||!Math.hypot(...b));const th=Math.acos((a[0]*b[0]+a[1]*b[1])/Math.hypot(...a)/Math.hypot(...b))*180/PI;return{t:`Find the angle between a = (${a.join(', ')}) and b = (${b.join(', ')}).`,a:th,u:'°',h:'cos θ = a·b / (|a||b|)',s:`<b>${r3(th)}°</b>`}},
+ ()=>{const a=[rint(-3,3),rint(-3,3),rint(-3,3)],b=[rint(-3,3),rint(-3,3),rint(-3,3)],z=a[0]*b[1]-a[1]*b[0];return{t:`a = (${a.join(', ')}), b = (${b.join(', ')}). What is the z-component of a × b?`,a:z,u:'',h:'(a × b)_z = a_x b_y − a_y b_x',s:`<b>${z}</b>`}},
+ ()=>{const q=pick([1,2,5]),E=pick([[3,4],[6,8],[5,12]]);return{t:`A charge of ${q} µC sits in a field E = (${E[0]}, ${E[1]}) kV/m. What is the magnitude of the force?`,a:q*Math.hypot(...E)*1e-3,u:'N',h:'F = qE, then take the magnitude.',s:`|E| = ${Math.hypot(...E)} kV/m → F = <b>${r3(q*Math.hypot(...E)*1e-3)} N</b>`}}
+ ]},
+{n:'Complex numbers',k:'Cartesian and polar forms, Argand diagrams, De Moivre, complex roots',ic:'A',
+ ideas:['z = a + jb = r∠θ with r = √(a² + b²), θ = atan2(b, a)','Multiply: moduli multiply, angles add','De Moivre: (r∠θ)ⁿ = rⁿ∠nθ','e^(jθ) = cos θ + j sin θ, so cos θ = (e^(jθ) + e^(−jθ))/2','Quadratic with b² < 4ac: roots −b/2a ± j√(4ac − b²)/2a'],
+ ctr:[{id:'a',l:'Real part',mn:-3,mx:3,st:.05,v:1,f:v=>v.toFixed(2)},{id:'b',l:'Imag part',mn:-3,mx:3,st:.05,v:1,f:v=>v.toFixed(2)},{id:'n',l:'Power n',mn:1,mx:6,st:1,v:2,f:v=>v}],
+ sim(v){const r=Math.hypot(v.a,v.b),th=Math.atan2(v.b,v.a),rn=r**v.n,tn=th*v.n,za=rn*Math.cos(tn),zb=rn*Math.sin(tn);const M=Math.max(3,Math.min(30,rn*1.1)),S=80/M,X=x=>170+x*S,Y=y=>90-y*S,pts=[];for(let k=1;k<=v.n;k++){const rk=r**k,tk=th*k;pts.push([rk*Math.cos(tk),rk*Math.sin(tk),k])}
+  return{ck:svg(`<line x1=40 y1=90 x2=300 y2=90 stroke="var(--ln)"/><line x1=170 y1=5 x2=170 y2=175 stroke="var(--ln)"/><circle cx=170 cy=90 r=${(r*S).toFixed(1)} fill=none stroke="var(--mu)" stroke-dasharray="3 4"/>`+pts.map(([x,y,k])=>`<line x1=170 y1=90 x2=${X(x).toFixed(1)} y2=${Y(y).toFixed(1)} stroke="var(${k==1?'--sig':k==v.n?'--cu':'--mu'})" stroke-width=${k==1||k==v.n?3:1} /><text x=${X(x)+5} y=${Y(y)-5}>${k==1?'z':'z'+(k)}</text>`).join('')+txt(300,84,'Re','end')+txt(176,14,'Im','start')),
+  plot:'<h3>Polar form</h3>'+hbars([['|z|',r,Math.max(r,1),r3(r),'--sig'],['|zⁿ|',Math.min(rn,1e3),Math.max(rn,1),r3(rn),'--cu']]),
+  rd:[['z',cfmt(v.a,v.b)],['|z|, arg',r3(r)+' ∠ '+r3(th*180/PI)+'°'],['zⁿ',cfmt(za,zb)],['zⁿ polar',r3(rn)+' ∠ '+r3(((tn*180/PI)%360+540)%360-180)+'°']],note:'Powers of z spiral: each multiplication by z turns by arg z and scales by |z|. With |z| = 1 they stay on the unit circle.'}},
+ q:[
+ ()=>{const a=rint(-6,6)||3,b=rint(-6,6)||4;return{t:`Find |z| for z = ${cfmt(a,b)}.`,a:Math.hypot(a,b),u:'',h:'√(a² + b²)',s:`<b>${r3(Math.hypot(a,b))}</b>`}},
+ ()=>{const a=rint(-5,5)||1,b=rint(-5,5)||1,th=Math.atan2(b,a)*180/PI;return{t:`Find arg z in degrees (−180° to 180°) for z = ${cfmt(a,b)}.`,a:th,u:'°',h:'Use atan2(b, a): check the quadrant.',s:`<b>${r3(th)}°</b>`}},
+ ()=>{const a=rint(-4,4),b=rint(-4,4),c=rint(-4,4),d=rint(-4,4);return{t:`z₁ = ${cfmt(a,b)}, z₂ = ${cfmt(c,d)}. What is the real part of z₁z₂?`,a:a*c-b*d,u:'',h:'(a + jb)(c + jd) = (ac − bd) + j(ad + bc)',s:`<b>${a*c-b*d}</b>`}},
+ ()=>{const r=pick([1,2,3]),th=pick([15,30,45,60]),n=pick([2,3,4]);return{t:`Using De Moivre, find the modulus of (${r}∠${th}°)^${n}.`,a:r**n,u:'',h:'Modulus is raised to the power n.',s:`${r}^${n} = <b>${r**n}</b> (angle ${th*n}°)`}},
+ ()=>{const a=1,b=pick([2,4,6]),c=b*b/4+pick([1,4,9]),im=Math.sqrt(4*a*c-b*b)/2;return{t:`The roots of s² + ${b}s + ${c} = 0 are complex. What is the size of their imaginary part?`,a:im,u:'',h:'±j√(4ac − b²)/2a',s:`roots = −${b/2} ± j${r3(im)} → <b>${r3(im)}</b>`}},
+ ()=>{const R=pick([3,6,30]),X=pick([4,8,40]);return{t:`An impedance is Z = ${R} + j${X} Ω. Write it in polar form: what is the angle?`,a:Math.atan2(X,R)*180/PI,u:'°',h:'θ = tan⁻¹(X/R)',s:`|Z| = ${r3(Math.hypot(R,X))}, θ = <b>${r3(Math.atan2(X,R)*180/PI)}°</b>`}}
+ ]},
+{n:'Matrices',k:'Matrix algebra, row reduction, inverses, determinants, eigenvalues, diagonalisation',ic:'I',
+ ideas:['det [a b; c d] = ad − bc; zero means no inverse','Inverse of 2×2: (1/det)[d −b; −c a]','Solve Ax = b by row reduction or x = A⁻¹b','Eigenvalues solve det(A − λI) = 0: λ² − (trace)λ + det = 0','Diagonalisation A = PDP⁻¹ uses the eigenvectors in P'],
+ ctr:['a','b','c','d'].map((k,i)=>({id:k,l:k,mn:-3,mx:3,st:.1,v:[2,1,1,2][i],f:v=>v.toFixed(1)})),
+ sim(v){const det=v.a*v.d-v.b*v.c,tr=v.a+v.d,disc=tr*tr-4*det,S=22,X=x=>170+x*S,Y=y=>90-y*S,P=[[0,0],[1,0],[1,1],[0,1]].map(([x,y])=>[v.a*x+v.b*y,v.c*x+v.d*y]);
+  const ev=disc>=0?[(tr+Math.sqrt(disc))/2,(tr-Math.sqrt(disc))/2]:null;
+  return{ck:svg(`<line x1=0 y1=90 x2=340 y2=90 stroke="var(--ln)"/><line x1=170 y1=0 x2=170 y2=180 stroke="var(--ln)"/><polygon points="${[[0,0],[1,0],[1,1],[0,1]].map(([x,y])=>X(x)+','+Y(y)).join(' ')}" fill="var(--mu)" opacity=.3 /><polygon points="${P.map(([x,y])=>X(x).toFixed(1)+','+Y(y).toFixed(1)).join(' ')}" fill="var(--cu)" opacity=.45 stroke="var(--cu)" stroke-width=2 />`+txt(20,20,`[${v.a} ${v.b}; ${v.c} ${v.d}]`,'start')),
+  plot:'<h3>What the matrix does</h3>'+hbars([['|det| = area scale',Math.abs(det),9,r3(det),det>=0?'--ok':'--bad']])+`<p style="font-size:14px;color:var(--mu)">Grey: unit square. Copper: after the transformation.${det<0?' The negative determinant means it is flipped.':''}</p>`,
+  rd:[['Determinant',r3(det)],['Trace',r3(tr)],['Eigenvalues',ev?ev.map(r3).join(', '):`${r3(tr/2)} ± ${r3(Math.sqrt(-disc)/2)}j`],['Invertible',Math.abs(det)>1e-9?'yes':'no']],note:'Squash the square flat and the determinant hits zero: the matrix has no inverse, and Ax = b has no unique solution.'}},
+ q:[
+ ()=>{const m=[rint(-5,5),rint(-5,5),rint(-5,5),rint(-5,5)];return{t:`Find det [${m[0]} ${m[1]}; ${m[2]} ${m[3]}].`,a:m[0]*m[3]-m[1]*m[2],u:'',h:'ad − bc',s:`<b>${m[0]*m[3]-m[1]*m[2]}</b>`}},
+ ()=>{const m=Array.from({length:9},()=>rint(-3,3)),[a,b,c,d,e,f,g,h,i]=m,D=a*(e*i-f*h)-b*(d*i-f*g)+c*(d*h-e*g);return{t:`Find the determinant of [${a} ${b} ${c}; ${d} ${e} ${f}; ${g} ${h} ${i}].`,a:D,u:'',h:'Expand along the first row with alternating signs.',s:`<b>${D}</b>`}},
+ ()=>{let a,b,c,d,D;do{a=rint(1,5);b=rint(-3,3);c=rint(-3,3);d=rint(1,5);D=a*d-b*c}while(!D);return{t:`A = [${a} ${b}; ${c} ${d}]. What is the top-left element of A⁻¹?`,a:d/D,u:'',h:'A⁻¹ = (1/det)[d −b; −c a]',s:`det = ${D} → <b>${r3(d/D)}</b>`}},
+ ()=>{const x=rint(-4,4),y=rint(-4,4),a=rint(1,4),b=rint(1,4),c=rint(1,4),d=rint(-3,3);if(a*d-b*c==0)return{t:'Solve 2x + y = 5 and x − y = 1. What is x?',a:2,u:'',h:'Add the equations.',s:'3x = 6 → <b>x = 2</b>'};return{t:`Solve ${a}x + ${b}y = ${a*x+b*y} and ${c}x ${d<0?'−':'+'} ${Math.abs(d)}y = ${c*x+d*y}. What is x?`,a:x,u:'',h:'Eliminate y, or use Cramer’s rule.',s:`<b>x = ${x}</b>, y = ${y}`}},
+ ()=>{const p=rint(1,4),q=rint(1,3),l1=p+q,l2=p-q;return{t:`Find the larger eigenvalue of [${p} ${q}; ${q} ${p}].`,a:l1,u:'',h:'λ² − (trace)λ + det = 0',s:`λ = ${p} ± ${q} → <b>${l1}</b> (and ${l2})`}}
+ ]},
+{n:'Differential equations & Laplace',k:'First and second order ODEs, coupled equations, Laplace transforms, poles, transfer functions',ic:'C',
+ ideas:['First order: τ dy/dt + y = x → y = x(1 − e^(−t/τ))','Second order: s² + 2ζωₙs + ωₙ² — ζ < 1 underdamped, = 1 critical, > 1 overdamped','L{1} = 1/s, L{e^(−at)} = 1/(s+a), L{sin ωt} = ω/(s² + ω²)','L{dy/dt} = sY(s) − y(0); capacitor impedance 1/sC, inductor sL','Final value: lim t→∞ y(t) = lim s→0 sY(s); poles in left half-plane are stable'],
+ ctr:[{id:'w',l:'ωₙ',mn:1,mx:10,st:.1,v:4,f:v=>v.toFixed(1)+' rad/s'},{id:'z',l:'Damping ζ',mn:0,mx:2,st:.01,v:.3,f:v=>v.toFixed(2)}],
+ sim(v){const w=v.w,z=v.z,y=t=>{if(z<1){const wd=w*Math.sqrt(1-z*z);return 1-Math.exp(-z*w*t)*(Math.cos(wd*t)+z/Math.sqrt(1-z*z)*Math.sin(wd*t))}if(z==1)return 1-Math.exp(-w*t)*(1+w*t);const r1=-w*(z-Math.sqrt(z*z-1)),r2=-w*(z+Math.sqrt(z*z-1));return 1+(r2*Math.exp(r1*t)-r1*Math.exp(r2*t))/(r1-r2)};
+  const Tm=Math.min(20,Math.max(2,10/(Math.max(z,.1)*w))),p=Array.from({length:201},(_,k)=>[k/200*Tm,y(k/200*Tm)]),os=z<1?Math.exp(-PI*z/Math.sqrt(1-z*z))*100:0;
+  const poles=z<1?`${r3(-z*w)} ± ${r3(w*Math.sqrt(1-z*z))}j`:`${r3(-w*(z-Math.sqrt(z*z-1)))}, ${r3(-w*(z+Math.sqrt(z*z-1)))}`;
+  const pp=z<1?[[-z*w,w*Math.sqrt(1-z*z)],[-z*w,-w*Math.sqrt(1-z*z)]]:[[-w*(z-Math.sqrt(z*z-1)),0],[-w*(z+Math.sqrt(z*z-1)),0]];
+  return{ck:plot([],{xr:[-20,2],yr:[-10,10],xl:'σ (real)',yl:'jω',dots:pp.map(q=>[Math.max(-20,q[0]),q[1],'mkd',6]),xt:[[-20,'−20'],[-10,'−10'],[0,'0']],yt:[[-10,'−10'],[0,'0'],[10,'10']]}),
+  plot:'<h3>Step response</h3>'+plot([{c:'s2',p}],{xr:[0,Tm],yr:[0,2],xl:'t (s)',hl:[[1,'final value']]}),
+  rd:[['Poles',poles],['Type',z==0?'undamped':z<1?'underdamped':z==1?'critical':'overdamped'],['Overshoot',r3(os)+'%'],['Settling ≈ 4/ζωₙ',z>0?eng(4/(z*w),'s'):'never']],note:'Poles closer to the imaginary axis ring for longer. Push ζ to 1 and the two poles meet on the real axis: fastest response with no overshoot.'}},
+ q:[
+ ()=>{const b=pick([2,4,6,10]),c=pick([4,9,16,25]),z=b/(2*Math.sqrt(c));return{t:`For s² + ${b}s + ${c}, find the damping ratio ζ.`,a:z,u:'',h:'Compare with s² + 2ζωₙs + ωₙ²: ωₙ = √c, ζ = b/(2ωₙ).',s:`ωₙ = ${Math.sqrt(c)}, ζ = ${b}/${2*Math.sqrt(c)} = <b>${r3(z)}</b>`}},
+ ()=>{const b=pick([2,6,10]),c=pick([9,25]);const z=b/(2*Math.sqrt(c));const t=z<1?'underdamped':z==1?'critically damped':'overdamped';return mc(`s² + ${b}s + ${c}: what kind of step response does it give?`,t,['underdamped','critically damped','overdamped','unstable'].filter(x=>x!=t).slice(0,3),'Compute ζ = b/(2√c).',`ζ = ${r3(z)} → <b>${t}</b>`)},
+ ()=>{const K=pick([2,5,10]),a=pick([1,2,4,5]);return{t:`Y(s) = ${K} / (s(s + ${a})). What is the final value of y(t)?`,a:K/a,u:'',h:'Final value theorem: lim s→0 of sY(s).',s:`s × ${K}/(s(s+${a})) → ${K}/${a} = <b>${r3(K/a)}</b>`}},
+ ()=>{const R=pick([1e3,10e3]),C=pick([1,10,100]),p=-1/(R*C*1e-6);return{t:`An RC low-pass has H(s) = 1/(1 + sRC) with R = ${fR(R)}, C = ${C} µF. Where is its pole?`,a:p,u:'rad/s',h:'Pole where 1 + sRC = 0',s:`s = −1/RC = <b>${r3(p)}</b>`}},
+ ()=>{const [f,ok,bad]=pick([['e^(−3t)','1/(s + 3)',['1/(s − 3)','3/s','s/(s + 3)']],['1 (unit step)','1/s',['1','s','1/s²']],['sin 2t','2/(s² + 4)',['s/(s² + 4)','1/(s² + 2)','2/(s + 4)']],['t','1/s²',['1/s','s','2/s³']]]);return mc(`What is the Laplace transform of ${f}?`,ok,bad,'Use the standard table.',`L{${f}} = <b>${ok}</b>`)},
+ ()=>{const tau=pick([.5,1,2]),k=pick([1,2,3]);return{t:`${tau} dy/dt + y = 10, y(0) = 0. What is y at t = ${k*tau} s?`,a:10*(1-Math.exp(-k)),u:'',h:'y = 10(1 − e^(−t/τ))',s:`<b>${r3(10*(1-Math.exp(-k)))}</b>`}}
+ ]}
+]});
+const RF={sq:['x² − 2',x=>x*x-2,x=>2*x,[0,2]],cub:['x³ − 2x − 5',x=>x**3-2*x-5,x=>3*x*x-2,[2,3]],cos:['cos x − x',x=>Math.cos(x)-x,x=>-Math.sin(x)-1,[0,1]]};
+const IF={sq:['x²',x=>x*x,2,8/3],sin:['sin x',Math.sin,PI,2],exp:['eˣ',Math.exp,1,Math.E-1]};
+const DATA=[[0,1.1],[1,1.9],[2,3.2],[3,3.8],[4,5.3],[5,5.9],[6,7.4],[7,7.7]];
+function solve(A,b){const n=b.length;A=A.map((r,i)=>[...r,b[i]]);for(let i=0;i<n;i++){let m=i;for(let k=i+1;k<n;k++)if(Math.abs(A[k][i])>Math.abs(A[m][i]))m=k;[A[i],A[m]]=[A[m],A[i]];for(let k=i+1;k<n;k++){const f=A[k][i]/A[i][i];for(let j=i;j<=n;j++)A[k][j]-=f*A[i][j]}}const x=Array(n).fill(0);for(let i=n-1;i>=0;i--){let s=A[i][n];for(let j=i+1;j<n;j++)s-=A[i][j]*x[j];x[i]=s/A[i][i]}return x}
+function polyfit(pts,d){const A=[],b=[];for(let i=0;i<=d;i++){A.push([]);for(let j=0;j<=d;j++)A[i].push(pts.reduce((s,[x])=>s+x**(i+j),0));b.push(pts.reduce((s,[x,y])=>s+y*x**i,0))}return solve(A,b)}
+const pv=(c,x)=>c.reduce((s,a,i)=>s+a*x**i,0);
+WORLDS.push({id:'num',n:'Algorithms and Numerical Mathematics',code:'ELEC1703',cr:10,ic:'M',k:'MATLAB logic, arrays, Taylor, roots, fitting, numerical calculus',lv:[
+{n:'Program logic & arrays',k:'Program structure, conditionals, loops, arrays and matrices in MATLAB',ic:'M',
+ ideas:['MATLAB arrays start at index 1, not 0','a:b:c builds a vector from a to c in steps of b','.* and .^ act element by element; * is matrix multiplication','numel(x) counts elements; size(A) gives rows and columns','for k = 1:N … end; if … elseif … else … end'],
+ ctr:[{id:'e',l:'Loop body',sel:[['i','s = s + k'],['sq','s = s + k^2'],['f','s = s * k'],['inv','s = s + 1/k^2']],v:'i'},{id:'N',l:'N',mn:1,mx:20,st:1,v:6,f:v=>v}],
+ sim(v){const st=v.e=='f'?1:0,step={i:(s,k)=>s+k,sq:(s,k)=>s+k*k,f:(s,k)=>s*k,inv:(s,k)=>s+1/(k*k)}[v.e];let s=st;const p=[[0,st]],rows=[];for(let k=1;k<=v.N;k++){s=step(s,k);p.push([k,s]);if(k<=8)rows.push(`<tr><td>${k}</td><td>${r3(s)}</td></tr>`)}
+  const body={i:'s = s + k;',sq:'s = s + k^2;',f:'s = s * k;',inv:'s = s + 1/k^2;'}[v.e];
+  return{ck:code(`s = ${st};\nfor k = 1:${v.N}\n    ${body}\nend\ndisp(s)   % ${r3(s)}`)+html(`<table class=tt><tr><th>k</th><th>s after</th></tr>${rows.join('')}${v.N>8?'<tr><td>…</td><td>…</td></tr>':''}</table>`),
+  plot:'<h3>s after each pass</h3>'+plot([{c:'s2',p}],{xr:[0,v.N],yr:[0,Math.max(...p.map(q=>q[1]))*1.1||1],xl:'k',yl:'s',dots:p.map(q=>[q[0],q[1],'mkd',3])}),
+  rd:[['Final s',r3(s)],['Passes',v.N]],note:v.e=='inv'?'1/k² converges: it creeps toward π²/6 ≈ 1.645 however large N gets.':'Trace a loop by writing a table: one row per pass.'}},
+ q:[
+ ()=>{const a=rint(1,4),b=pick([2,3,5]),c=a+b*rint(3,8);return{t:'How many elements does x have?'+code(`x = ${a}:${b}:${c};`),a:(c-a)/b+1,u:'',h:'(last − first)/step + 1',s:`(${c} − ${a})/${b} + 1 = <b>${(c-a)/b+1}</b>`}},
+ ()=>{const v=shuf([2,4,6,8,10,12,14]).slice(0,5),i=rint(2,5);return{t:'What does y equal?'+code(`x = [${v.join(' ')}];\ny = x(${i});`),a:v[i-1],u:'',h:'MATLAB counts from 1.',s:`x(${i}) = <b>${v[i-1]}</b>`}},
+ ()=>{const n=rint(3,8);return{t:'What is displayed?'+code(`s = 0;\nfor k = 1:${n}\n    if mod(k,2) == 0\n        s = s + k;\n    end\nend\ndisp(s)`),a:Array.from({length:n},(_,i)=>i+1).filter(k=>k%2==0).reduce((a,b)=>a+b,0),u:'',h:'Only even k are added.',s:`<b>${Array.from({length:n},(_,i)=>i+1).filter(k=>k%2==0).reduce((a,b)=>a+b,0)}</b>`}},
+ ()=>{const r=rint(2,4),c=rint(2,5);return{t:`A is ${r}×${c}. How many rows does A' (its transpose) have?`,a:c,u:'',h:'Transpose swaps rows and columns.',s:`<b>${c}</b>`}},
+ ()=>mc('x = [1 2 3]; which expression gives [1 4 9]?','x.^2',['x^2','x*x','x*2'],'Element-wise operators have a dot.','<code>x.^2</code> squares each element; <code>x^2</code> tries a matrix power and fails for a row vector.'),
+ ()=>{const v=shuf([3,7,1,9,4,6,2]).slice(0,6),k=pick([3,4,5]);return{t:'What is numel(y)?'+code(`x = [${v.join(' ')}];\ny = x(x > ${k});`),a:v.filter(a=>a>k).length,u:'',h:'Logical indexing keeps elements where the condition is true.',s:`kept: [${v.filter(a=>a>k).join(' ')}] → <b>${v.filter(a=>a>k).length}</b>`}}
+ ]},
+{n:'Taylor series & error',k:'Maclaurin/Taylor expansions, truncation and relative error',ic:'A',
+ ideas:['f(x) ≈ f(a) + f′(a)(x−a) + f″(a)(x−a)²/2! + …','Truncation error is roughly the first term left out','Absolute error = |true − approx|; relative = absolute / |true|','Smaller |x − a| → faster convergence'],
+ ctr:[{id:'x',l:'x',mn:0,mx:3,st:.05,v:1,f:v=>v.toFixed(2)},{id:'N',l:'Terms',mn:1,mx:10,st:1,v:3,f:v=>v}],
+ sim(v){const err=[];let s=0;for(let k=0;k<10;k++){s+=v.x**k/fact(k);err.push([k+1,Math.log10(Math.max(1e-12,Math.abs(Math.exp(v.x)-s)))])}const ap=tayl(k=>1/fact(k),v.x,v.N),tr=Math.exp(v.x);
+  return{ck:html(`<div class=bigexpr>e^${v.x.toFixed(2)} ≈ ${Array.from({length:Math.min(v.N,5)},(_,k)=>k==0?'1':k==1?'x':`x^${k}/${k}!`).join(' + ')}${v.N>5?' + …':''}</div>`),
+  plot:'<h3>Error against number of terms</h3>'+plot([{c:'s2',p:err}],{xr:[1,10],yr:[-12,1],yt:[-12,-8,-4,0].map(k=>[k,'10^'+k]),xl:'terms',yl:'|error|',mk:[[v.N,err[v.N-1][1]]]}),
+  rd:[['Approx',r3(ap)],['True',r3(tr)],['Abs error',sci(Math.abs(tr-ap))],['Rel error',r3(Math.abs(tr-ap)/tr*100)+'%'],['Next term',sci(v.x**v.N/fact(v.N))]],note:'The error drops faster than geometrically: each term divides by a bigger factorial. The “next term” is a good estimate of the error.'}},
+ q:[
+ ()=>{const x=pick([.1,.2,.3]);const s=1+x+x*x/2+x**3/6;return{t:`Estimate e^${x} with four terms of its Maclaurin series.`,a:s,u:'',h:'1 + x + x²/2 + x³/6',s:`<b>${s.toFixed(5)}</b>`}},
+ ()=>{const x=pick([.2,.5]),ap=1-x*x/2,e=Math.abs(Math.cos(x)-ap);return{t:`cos ${x} ≈ 1 − x²/2. What is the absolute error (in units of 10⁻⁴)?`,a:e*1e4,u:'×10⁻⁴',h:'|cos x − (1 − x²/2)|',s:`cos ${x} = ${Math.cos(x).toFixed(6)}, approx ${ap} → <b>${r3(e*1e4)}×10⁻⁴</b>`}},
+ ()=>{const t=pick([2.5,3.14159,10]),a=pick([2.4,3.14,9.8]);return{t:`True value ${t}, computed ${a}. What is the relative error?`,a:Math.abs(t-a)/t*100,u:'%',h:'|true − approx| / |true|',s:`<b>${r3(Math.abs(t-a)/t*100)}%</b>`}},
+ ()=>{const x=pick([.1,.2,.5]),n=pick([2,3]);return{t:`For eˣ at x = ${x}, estimate the truncation error after ${n} terms by the first omitted term.`,a:x**n/fact(n),u:'',h:`Next term is x^${n}/${n}!`,s:`<b>${r3(x**n/fact(n))}</b>`}},
+ ()=>mc('Taylor series about x = a are most accurate when:','x is close to a',['x is far from a','a = 0 always','the function has no derivatives'],'Powers of (x − a).','Each term contains (x − a)ⁿ, which is small when x is near a.')
+ ]},
+{n:'Root finding',k:'Bisection and Newton–Raphson methods',ic:'A',
+ ideas:['Bisection: halve an interval where f changes sign; error halves every step','Steps for tolerance: n ≥ log₂((b − a)/tol)','Newton: xₙ₊₁ = xₙ − f(xₙ)/f′(xₙ)','Newton converges quadratically near the root but can diverge from a bad start'],
+ ctr:[{id:'f',l:'Function',sel:Object.entries(RF).map(([k,v])=>[k,v[0]]),v:'sq'},{id:'m',l:'Method',sel:[['b','Bisection'],['n','Newton']],v:'n'},{id:'k',l:'Iterations',mn:0,mx:8,st:1,v:2,f:v=>v}],
+ sim(v){const [nm,f,d,[a0,b0]]=RF[v.f];let a=a0,b=b0,x=b0;const it=[];for(let i=0;i<=v.k;i++){if(v.m=='b'){const m=(a+b)/2;it.push(m);if(i<v.k){if(f(a)*f(m)<=0)b=m;else a=m}}else{it.push(x);if(i<v.k)x=x-f(x)/d(x)}}
+  const lo=a0-.5,hi=b0+.5,p=Array.from({length:101},(_,k)=>{const t=lo+k/100*(hi-lo);return[t,f(t)]}),ys=p.map(q=>q[1]),cur=it[it.length-1];
+  return{ck:html(`<table class=tt><tr><th>n</th><th>xₙ</th><th>f(xₙ)</th></tr>${it.map((t,i)=>`<tr class="${i==it.length-1?'cur':''}"><td>${i}</td><td>${t.toFixed(6)}</td><td>${sci(Math.abs(f(t)))}</td></tr>`).join('')}</table>`),
+  plot:'<h3>f(x) = '+nm+'</h3>'+plot([{c:'s1',p},{c:'s3',p:[[lo,0],[hi,0]]}],{xr:[lo,hi],yr:[Math.min(...ys),Math.max(...ys)],xl:'x',dots:it.map(t=>[t,f(t),'mkd',4]),mk:[[cur,f(cur)]]}),
+  rd:[['Estimate',cur.toFixed(6)],['|f(x)|',sci(Math.abs(f(cur)))]],note:v.m=='n'?'Newton doubles the number of correct digits each step once it is close.':'Bisection is slow but cannot fail if the starting interval brackets a root.'}},
+ q:[
+ ()=>{const c=pick([2,3,5,7]),x0=pick([1,2]),x1=x0-(x0*x0-c)/(2*x0);return{t:`Apply one Newton step to f(x) = x² − ${c} from x₀ = ${x0}.`,a:x1,u:'',h:'x₁ = x₀ − f(x₀)/f′(x₀), f′ = 2x.',s:`x₁ = ${x0} − (${x0*x0-c})/(${2*x0}) = <b>${r3(x1)}</b>`}},
+ ()=>{const c=pick([2,3,5,6]),a=1,b=3,m=2,nb=(m*m-c)>0?[a,m]:[m,b],m2=(nb[0]+nb[1])/2;return{t:`Bisection on f(x) = x² − ${c}, starting with [1, 3]. What is the midpoint after the second step?`,a:m2,u:'',h:'First midpoint 2; keep the half where the sign changes.',s:`f(2) = ${4-c} → interval [${nb.join(', ')}] → <b>${m2}</b>`}},
+ ()=>{const L=pick([1,2,4]),t=pick([1e-3,1e-4,1e-6]),n=Math.ceil(Math.log2(L/t));return{t:`Bisection starts on an interval of width ${L}. How many steps guarantee an error below ${t}?`,a:n,u:'steps',h:'n ≥ log₂(width / tol)',s:`log₂(${L}/${t}) = ${r3(Math.log2(L/t))} → <b>${n}</b>`}},
+ ()=>{const x0=pick([0,.5]),f=x=>Math.cos(x)-x,d=x=>-Math.sin(x)-1,x1=x0-f(x0)/d(x0);return{t:`Newton’s method on f(x) = cos x − x from x₀ = ${x0}. What is x₁?`,a:x1,u:'',h:'f′(x) = −sin x − 1',s:`<b>${r3(x1)}</b>`}},
+ ()=>mc('When can Newton–Raphson fail badly?','When f′(x) is near zero at an iterate',['When the root is simple','When f is a polynomial','When started close to the root'],'Look at the denominator.','Dividing by a tiny f′ throws the next guess far away.')
+ ]},
+{n:'Interpolation & curve fitting',k:'Linear and polynomial interpolation, least-squares fitting',ic:'A',
+ ideas:['Linear interpolation: y = y₁ + (x − x₁)(y₂ − y₁)/(x₂ − x₁)','Least squares minimises the sum of squared residuals','Straight-line fit: m = (nΣxy − ΣxΣy)/(nΣx² − (Σx)²)','A high-degree polynomial through noisy data overfits and wiggles'],
+ ctr:[{id:'d',l:'Fit degree',mn:1,mx:6,st:1,v:1,f:v=>v}],
+ sim(v){const c=polyfit(DATA,v.d),p=Array.from({length:101},(_,k)=>{const x=k/100*7;return[x,pv(c,x)]}),sse=DATA.reduce((s,[x,y])=>s+(y-pv(c,x))**2,0);
+  return{ck:plot([{c:'s2',p}],{xr:[0,7],yr:[0,9],xl:'x',yl:'y',dots:DATA.map(([x,y])=>[x,y,'mkd',5])}),
+  plot:'<h3>Coefficients</h3>'+html(`<div class=bigexpr style="font-size:15px">y = ${c.map((a,i)=>`${r3(a)}${i?'x'+(i>1?'^'+i:''):''}`).reverse().join(' + ').replace(/\+ -/g,'− ')}</div>`),
+  rd:[['Sum sq. error',r3(sse)],['Parameters',v.d+1],['Points',DATA.length]],note:v.d>=5?'Overfitting: the curve chases the noise and swings wildly between points.':'Raise the degree: the error falls, but past 2 or 3 the curve starts fitting noise, not the trend.'}},
+ q:[
+ ()=>{const x1=rint(0,3),x2=x1+rint(2,4),y1=rint(1,10),y2=rint(1,20),x=x1+1,y=y1+(x-x1)*(y2-y1)/(x2-x1);return{t:`Interpolate linearly between (${x1}, ${y1}) and (${x2}, ${y2}). What is y at x = ${x}?`,a:y,u:'',h:'y = y₁ + (x − x₁)(y₂ − y₁)/(x₂ − x₁)',s:`<b>${r3(y)}</b>`}},
+ ()=>{const m=rint(1,4),c=rint(0,5),xs=[0,1,2,3],ys=xs.map(x=>m*x+c+pick([-1,0,1])*.5),n=4,sx=6,sy=ys.reduce((a,b)=>a+b),sxy=xs.reduce((s,x,i)=>s+x*ys[i],0),sxx=14,mm=(n*sxy-sx*sy)/(n*sxx-sx*sx);return{t:`Fit a least-squares straight line to (0, ${ys[0]}), (1, ${ys[1]}), (2, ${ys[2]}), (3, ${ys[3]}). What is the slope?`,a:mm,u:'',h:'m = (nΣxy − ΣxΣy)/(nΣx² − (Σx)²)',s:`Σx = 6, Σy = ${r3(sy)}, Σxy = ${r3(sxy)}, Σx² = 14 → <b>${r3(mm)}</b>`}},
+ ()=>{const y=[rint(0,5),rint(0,5),rint(0,5)],x=.5,L=y[0]*(x-1)*(x-2)/2+y[1]*x*(x-2)/(-1)+y[2]*x*(x-1)/2;return{t:`A quadratic passes through (0, ${y[0]}), (1, ${y[1]}), (2, ${y[2]}). What is its value at x = 0.5?`,a:L,u:'',h:'Lagrange form, or solve for a, b, c in ax² + bx + c.',s:`<b>${r3(L)}</b>`}},
+ ()=>mc('Ten noisy data points are fitted with a degree-9 polynomial. What is likely?','It passes through every point but oscillates between them',['It gives the best prediction for new data','It is a straight line','It cannot be computed'],'n points fix a degree n−1 polynomial exactly.','It interpolates the noise exactly: zero residual, but poor behaviour between and beyond the points (overfitting).')
+ ]},
+{n:'Numerical calculus',k:'Trapezium and Simpson’s rules, finite-difference derivatives',ic:'A',
+ ideas:['Trapezium: (h/2)[f₀ + 2f₁ + … + 2fₙ₋₁ + fₙ], error ∝ h²','Simpson (n even): (h/3)[f₀ + 4f₁ + 2f₂ + 4f₃ + … + fₙ], error ∝ h⁴','Forward difference f′ ≈ (f(x+h) − f(x))/h, error ∝ h','Central difference f′ ≈ (f(x+h) − f(x−h))/2h, error ∝ h²'],
+ ctr:[{id:'f',l:'Function',sel:Object.entries(IF).map(([k,v])=>[k,v[0]]),v:'sin'},{id:'m',l:'Rule',sel:[['t','Trapezium'],['s','Simpson']],v:'t'},{id:'n',l:'Strips n',mn:2,mx:20,st:2,v:4,f:v=>v}],
+ sim(v){const [nm,f,b,ex]=IF[v.f],h=b/v.n;let s=0;for(let i=0;i<=v.n;i++){const w=v.m=='t'?(i==0||i==v.n?1:2):(i==0||i==v.n?1:i%2?4:2);s+=w*f(i*h)}s*=v.m=='t'?h/2:h/3;
+  const p=Array.from({length:101},(_,k)=>[k/100*b,f(k/100*b)]),tz=[];for(let i=0;i<=v.n;i++)tz.push([i*h,f(i*h)]);const poly=[[0,0],...tz,[b,0]];
+  return{ck:plot([{c:'s1',p},{c:'s3',p:poly}],{xr:[0,b],yr:[0,Math.max(...p.map(q=>q[1]))*1.1],xl:'x',yl:nm,dots:tz.map(q=>[q[0],q[1],'mkd',3])}),
+  plot:'<h3>Estimate against exact</h3>'+hbars([['Estimate',s,ex*1.2,s.toFixed(6),'--cu'],['Exact',ex,ex*1.2,ex.toFixed(6),'--sig']]),
+  rd:[['Estimate',s.toFixed(6)],['Exact',ex.toFixed(6)],['Error',sci(Math.abs(s-ex))]],note:'Double n: trapezium error falls about 4×, Simpson’s about 16×.'}},
+ q:[
+ ()=>{const n=pick([2,4]),h=1/n;let s=0;for(let i=0;i<=n;i++)s+=(i==0||i==n?1:2)*Math.exp(i*h);s*=h/2;return{t:`Use the trapezium rule with ${n} strips to estimate ∫₀¹ eˣ dx.`,a:s,u:'',h:'h = 1/n; ends ×1, middles ×2, times h/2.',s:`<b>${s.toFixed(4)}</b> (exact ${(Math.E-1).toFixed(4)})`}},
+ ()=>{const f=x=>x**3,b=2,n=2,h=1,s=h/3*(f(0)+4*f(1)+f(2));return{t:'Use Simpson’s rule with 2 strips to estimate ∫₀² x³ dx.',a:s,u:'',h:'(h/3)(f₀ + 4f₁ + f₂)',s:`(1/3)(0 + 4 + 8) = <b>${s}</b> (exact, since Simpson is exact for cubics)`}},
+ ()=>{const x=pick([1,2]),h=pick([.1,.01]),d=(Math.exp(x+h)-Math.exp(x))/h;return{t:`Estimate the derivative of eˣ at x = ${x} with a forward difference, h = ${h}.`,a:d,u:'',h:'(f(x+h) − f(x))/h',s:`<b>${r3(d)}</b> (true ${r3(Math.exp(x))})`}},
+ ()=>{const x=pick([.5,1]),h=.1,d=(Math.sin(x+h)-Math.sin(x-h))/(2*h);return{t:`Estimate d/dx sin x at x = ${x} with a central difference, h = 0.1.`,a:d,u:'',h:'(f(x+h) − f(x−h))/2h',s:`<b>${d.toFixed(5)}</b> (true ${Math.cos(x).toFixed(5)})`}},
+ ()=>mc('Halving h in the trapezium rule reduces the error by about:','4×',['2×','16×','it does not change'],'Error ∝ h².','(1/2)² = 1/4: about <b>4×</b> smaller.')
+ ]}
+]});
+const LEDS={red:['Red',2.0],grn:['Green',2.2],blu:['Blue',3.1],wht:['White',3.2]};
+const E12=[1,1.2,1.5,1.8,2.2,2.7,3.3,3.9,4.7,5.6,6.8,8.2];
+const e12up=r=>{const d=10**Math.floor(Math.log10(r));for(const m of [...E12,10])if(m*d>=r*.999)return m*d};
+const HB={fwd:['Forward (Q1 + Q4)',[1,0,0,1],1],rev:['Reverse (Q3 + Q2)',[0,1,1,0],-1],brk:['Brake (Q2 + Q4)',[0,1,0,1],0],off:['All off (coast)',[0,0,0,0],0],sht:['Q1 + Q2: shoot-through!',[1,1,0,0],0]};
+WORLDS.push({id:'des',n:'Electronic Design Project',code:'ELEC1801',cr:10,ic:'T',k:'555 timers, H-bridges, datasheets, logic ICs, system-level design',lv:[
+{n:'555 timer',k:'Astable and monostable 555 circuits',ic:'C',
+ ideas:['Astable: f = 1.44 / ((R1 + 2R2)C)','High time 0.693(R1 + R2)C; low time 0.693 R2 C','Duty = (R1 + R2)/(R1 + 2R2): always above 50% in the basic circuit','Monostable pulse width t = 1.1 RC','Output swings between ⅓ and ⅔ of Vcc on the capacitor'],
+ ctr:[{id:'R1',l:'R1',mn:1000,mx:100000,st:1000,v:10000,f:fR},{id:'R2',l:'R2',mn:1000,mx:100000,st:1000,v:47000,f:fR},{id:'C',l:'C',mn:.01,mx:10,st:.01,v:1,f:v=>eng(v*1e-6,'F')}],
+ sim(v){const C=v.C*1e-6,th=.693*(v.R1+v.R2)*C,tl=.693*v.R2*C,T=th+tl,f=1/T,p=[],cp=[];let t=0;for(let i=0;i<3;i++){p.push([t,0],[t,1],[t+th,1],[t+th,0]);t+=T}p.push([t,0]);
+  for(let i=0;i<3;i++){const t0=i*T;for(let k=0;k<=15;k++){const x=k/15*th;cp.push([t0+x,(1/3+(1/3)*(1-Math.exp(-x/((v.R1+v.R2)*C)))/(1-Math.exp(-.693)))*1-1.2])}for(let k=0;k<=15;k++){const x=k/15*tl;cp.push([t0+th+x,(2/3*Math.exp(-x/(v.R2*C)))-1.2])}}
+  return{ck:svg('<rect x=130 y=40 width=90 height=100 rx=6 fill="var(--card)" stroke="var(--ink)" stroke-width=2 />'+txt(175,95,'555')+el('R',80,20,80,70,'R1 '+fR(v.R1),-1)+el('R',80,70,80,120,'R2 '+fR(v.R2),-1)+el('C',80,120,80,170,'C '+eng(C,'F'),-1)+W(80,70,130,70)+W(80,120,130,110)+W(220,90,290,90)+term(290,90,'out','end')),
+  plot:'<h3>Output and capacitor</h3>'+plot([{c:'s2',p},{c:'s1',p:cp}],{xr:[0,3*T],yr:[-1.4,1.3],yt:[[1,'out'],[-.6,'v_C']],xl:'t'}),
+  rd:[['Frequency',eng(f,'Hz')],['Period',eng(T,'s')],['High time',eng(th,'s')],['Duty',r3(th/T*100)+'%']],note:'Make R2 much bigger than R1 to bring the duty cycle close to 50%.'}},
+ q:[
+ ()=>{const R1=pick([1e3,4.7e3,10e3]),R2=pick([10e3,47e3,100e3]),C=pick([.1,1,10]),f=1.44/((R1+2*R2)*C*1e-6);return{t:`A 555 astable has R1 = ${fR(R1)}, R2 = ${fR(R2)}, C = ${C} µF. What frequency does it run at?`,a:f,u:'Hz',h:'f = 1.44 / ((R1 + 2R2)C)',s:`<b>${eng(f,'Hz')}</b>`}},
+ ()=>{const R1=pick([1e3,10e3,22e3]),R2=pick([10e3,47e3]),d=(R1+R2)/(R1+2*R2)*100;return{t:`What is the duty cycle of a 555 astable with R1 = ${fR(R1)} and R2 = ${fR(R2)}?`,a:d,u:'%',h:'(R1 + R2)/(R1 + 2R2)',s:`<b>${r3(d)}%</b>`}},
+ ()=>{const R=pick([10e3,100e3,1e6]),C=pick([1,10,100]),t=1.1*R*C*1e-6;return{t:`A 555 monostable uses R = ${fR(R)} and C = ${C} µF. How long is the output pulse?`,a:t,u:'s',h:'t = 1.1 RC',s:`<b>${eng(t,'s')}</b>`}},
+ ()=>{const f=pick([1,2,5]),C=10e-6,R1=1e3,R2=(1.44/(f*C)-R1)/2;return{t:`With R1 = 1 kΩ and C = 10 µF, what R2 gives ${f} Hz?`,a:R2/1e3,u:'kΩ',h:'Rearrange f = 1.44/((R1 + 2R2)C) for R2.',s:`R2 = (1.44/(fC) − R1)/2 = <b>${fR(R2)}</b>`}},
+ ()=>mc('Why can the basic 555 astable not reach exactly 50% duty?','The capacitor charges through R1 + R2 but discharges through R2 only',['The output transistor is too slow','Vcc is too low','The threshold pin is grounded'],'Compare the charge and discharge paths.','Charging uses R1 + R2, discharging only R2, so high time is always longer than low time.')
+ ]},
+{n:'H-bridge & motors',k:'Transistor H-bridge, motor direction, PWM speed control',ic:'T',
+ ideas:['Q1 + Q4 on: current flows one way; Q3 + Q2 on: the other way','Both low switches on: motor shorted → braking','Never turn on both switches in one leg (shoot-through short circuit)','PWM on the bridge sets average motor voltage = duty × V','Flyback diodes carry the motor’s inductive current when switches turn off'],
+ ctr:[{id:'s',l:'Switch state',sel:Object.entries(HB).map(([k,v])=>[k,v[0]]),v:'fwd'},{id:'V',l:'Supply',mn:3,mx:24,st:.5,v:12,f:v=>eng(v,'V')},{id:'d',l:'PWM duty',mn:0,mx:100,st:1,v:60,f:v=>v+'%'}],
+ sim(v){const [n,[q1,q2,q3,q4],dir]=HB[v.s],sw=(x,y,on,l)=>`<rect x=${x-16} y=${y-14} width=32 height=28 rx=5 fill="${on?'var(--cu)':'var(--card)'}" stroke="var(--ink)" stroke-width=2 /><text x=${x} y=${y+4} text-anchor=middle>${l}</text>`;
+  const pathF=dir==1?W(170,20,90,20,90,50)+W(90,80,90,90,140,90)+W(200,90,250,90,250,110)+W(250,140,250,160,170,160):dir==-1?W(170,20,250,20,250,50)+W(250,80,250,90,200,90)+W(140,90,90,90,90,110)+W(90,140,90,160,170,160):'';
+  const sc=v.s=='sht'?`<path d="M90,20 V160" stroke="var(--bad)" stroke-width=5 />`+txt(170,178,'SHORT CIRCUIT across the supply'):'';
+  return{ck:svg(W(90,20,250,20)+W(90,160,250,160)+W(90,20,90,160)+W(250,20,250,160)+`<g class=live style="--sp:.6s">${pathF}</g>`+sc+sw(90,65,q1,'Q1')+sw(90,125,q2,'Q2')+sw(250,65,q3,'Q3')+sw(250,125,q4,'Q4')+`<circle cx=170 cy=90 r=22 fill="var(--card)" stroke="var(--ink)" stroke-width=2 />`+txt(170,95,'M')+(dir?`<path d="M${dir>0?150:190},62 A30,30 0 0 ${dir>0?1:0} ${dir>0?190:150},62" fill=none stroke="var(--cu)" stroke-width=2.5 />`:'')+txt(170,14,'+'+v.V+' V')),
+  plot:'<h3>Motor voltage</h3>'+hbars([['Average',Math.abs(dir*v.V*v.d/100),v.V,eng(dir*v.V*v.d/100,'V'),dir>=0?'--sig':'--cu']]),
+  rd:[['State',n],['Direction',dir>0?'forward':dir<0?'reverse':'stopped'],['Avg motor V',eng(dir*v.V*v.d/100,'V')]],note:v.s=='sht'?'Never do this. Real drivers add dead time between switching off one transistor and on the other.':'PWM the bridge to control speed; swap the diagonal pair to reverse.'}},
+ q:[
+ ()=>{const [k,ok]=pick([['fwd','Motor runs one way'],['rev','Motor runs the other way'],['brk','Motor brakes (terminals shorted)'],['sht','Supply short-circuited (shoot-through)']]);return mc(`In an H-bridge (Q1, Q3 high side; Q2, Q4 low side), switches ${['Q1','Q2','Q3','Q4'].filter((_,i)=>HB[k][1][i]).join(' + ')} are on. What happens?`,ok,['Motor runs one way','Motor runs the other way','Motor brakes (terminals shorted)','Supply short-circuited (shoot-through)'].filter(x=>x!=ok),'Trace the path from + to ground.',`<b>${ok}</b>`)},
+ ()=>{const V=pick([6,9,12,24]),d=pick([25,50,75]);return{t:`A ${V} V H-bridge is driven with ${d}% PWM. What average voltage does the motor see?`,a:V*d/100,u:'V',h:'V × duty',s:`<b>${r3(V*d/100)} V</b>`}},
+ ()=>{const V=pick([6,12]),R=pick([2,4,6]);return{t:`A stalled motor has winding resistance ${R} Ω on a ${V} V bridge. What current flows (ignore switch drops)?`,a:V/R,u:'A',h:'At stall there is no back-emf: I = V/R.',s:`<b>${r3(V/R)} A</b>`}},
+ ()=>{const I=pick([1,2,3]),Ron=pick([.05,.1,.2]);return{t:`Two MOSFETs, each R_on = ${Ron} Ω, conduct ${I} A of motor current. How much power do they dissipate together?`,a:2*I*I*Ron,u:'W',h:'P = I²R for each switch.',s:`2 × ${I}² × ${Ron} = <b>${r3(2*I*I*Ron)} W</b>`}},
+ ()=>mc('What are flyback diodes in an H-bridge for?','To carry the motor’s inductive current when switches turn off',['To make the motor reverse','To limit the supply voltage','To increase the PWM frequency'],'v = L di/dt.','When current through an inductor is cut, it forces a large voltage. The diodes give that current a safe path.')
+ ]},
+{n:'Datasheets & components',k:'Maximum ratings, test conditions, component choice, E-series',ic:'R',
+ ideas:['Never exceed absolute maximum ratings; design to the recommended range','LED series resistor R = (V_s − V_f)/I_f','Resistor power P = I²R; choose a rating with margin (×2)','Junction temperature T_j = T_a + P·θ_JA','E12 values: 1.0, 1.2, 1.5, 1.8, 2.2, 2.7, 3.3, 3.9, 4.7, 5.6, 6.8, 8.2'],
+ ctr:[{id:'Vs',l:'Supply',mn:3,mx:12,st:.1,v:5,f:v=>eng(v,'V')},{id:'c',l:'LED colour',sel:Object.entries(LEDS).map(([k,v])=>[k,v[0]+' ('+v[1]+' V)']),v:'red'},{id:'I',l:'LED current',mn:1,mx:30,st:1,v:10,f:v=>v+' mA'}],
+ sim(v){const Vf=LEDS[v.c][1],R=(v.Vs-Vf)/(v.I/1e3),Re=R>0?e12up(R):NaN,Ia=(v.Vs-Vf)/Re,P=Ia*Ia*Re,col={red:'#e5483b',grn:'#3cbf5c',blu:'#3d6fe0',wht:'#f2f2f2'}[v.c];
+  return{ck:svg(el('V',60,140,60,40,eng(v.Vs,'V'),-1)+el('R',60,40,290,40,fR(Re),-1)+el('D',290,40,290,140,'',1)+W(290,140,60,140)+`<circle cx=315 cy=90 r=12 fill="${col}" opacity=${Math.min(1,.2+Ia*40).toFixed(2)} />`),I:Ia,
+  plot:'<h3>Within ratings?</h3>'+hbars([['LED current',Ia*1e3,30,eng(Ia,'A'),Ia>.025?'--bad':'--ok'],['Resistor power',P*1e3,250,eng(P,'W'),P>.125?'--bad':'--ok']])+'<p style="font-size:13px;color:var(--mu)">Limits: 25 mA LED max, ¼ W resistor (use half for margin).</p>',
+  rd:[['Exact R',R>0?fR(R):'supply too low'],['Next E12 up',fR(Re)],['Actual current',eng(Ia,'A')],['Resistor power',eng(P,'W')]],note:'Always round the resistor up to the next standard value: the current then comes out a little lower, never higher.'}},
+ q:[
+ ()=>{const Vs=pick([5,9,12]),c=pick(Object.keys(LEDS)),I=pick([10,15,20]),R=(Vs-LEDS[c][1])/(I/1e3);return{t:`What series resistor sets a ${LEDS[c][0].toLowerCase()} LED (V_f = ${LEDS[c][1]} V) to ${I} mA from ${Vs} V?`,a:R,u:'Ω',h:'R = (V_s − V_f) / I',s:`(${Vs} − ${LEDS[c][1]}) / ${I} mA = <b>${fR(R)}</b>`}},
+ ()=>{const R=pick([100,220,470]),I=pick([20,50,100]),P=(I/1e3)**2*R;return{t:`A ${R} Ω resistor carries ${I} mA. How much power does it dissipate?`,a:P*1e3,u:'mW',h:'P = I²R',s:`<b>${eng(P,'W')}</b>`}},
+ ()=>{const r=pick([290,410,530,630,980,1600,3100]),ok=e12up(r);return mc(`You calculate ${r} Ω. Which E12 value should you fit to keep the current at or below target?`,fR(ok),[...new Set([fR(ok*.82),fR(ok*1.2),fR(ok/10)])].filter(x=>x!=fR(ok)).slice(0,3),'Round up to the next standard value.',`<b>${fR(ok)}</b>`)},
+ ()=>{const Ta=pick([25,40]),P=pick([.5,1,1.5]),th=pick([50,62,100]),Tj=Ta+P*th;return{t:`A regulator dissipates ${P} W with θ_JA = ${th} °C/W in ${Ta} °C air. What is its junction temperature?`,a:Tj,u:'°C',h:'T_j = T_a + P θ_JA',s:`<b>${Tj} °C</b>`}},
+ ()=>mc('A datasheet lists “Absolute maximum V_CC = 7 V; recommended 4.5 to 5.5 V”. What should you design for?','5 V, within the recommended range',['7 V, the absolute maximum','6.5 V, just under the maximum','Any value under 7 V'],'Absolute maximum means damage beyond, not normal operation.','Design inside the recommended operating range; absolute maximums are limits, not targets.')
+ ]},
+{n:'Logic ICs, encoders & decoders',k:'Encoder/decoder ICs, seven-segment displays, building from schematics',ic:'T',
+ ideas:['n-to-2ⁿ decoder: exactly one output active for each input code','Priority encoder: outputs the code of the highest active input','BCD uses 4 bits per decimal digit (0–9)','Seven-segment segments a–g; a BCD-to-7-segment decoder drives them','Check active-low outputs (shown with a bar) on datasheets'],
+ ctr:[{id:'d',l:'Digit',mn:0,mx:9,st:1,v:5,f:v=>v}],
+ sim(v){const on=SEG[v.d];return{ck:seg7(v.d),plot:'<h3>BCD input</h3>'+html(bitbox(v.d,4,'BCD')),rd:[['BCD',bin(v.d,4)],['Segments lit',on.length],['Which',on.split('').join(' ')]],note:'A 74HC4511 takes these four BCD bits and lights the segments for you.'}},
+ q:[
+ ()=>{const n=pick([2,3]),x=rint(0,2**n-1);return{t:`A ${n}-to-${2**n} decoder receives ${bin(x,n)}. Which output (Y0 … Y${2**n-1}) goes active? Enter its number.`,a:x,u:'',h:'Convert the input to decimal.',s:`${bin(x,n)} = <b>${x}</b> → Y${x}`}},
+ ()=>{const n=pick([3,4,5]);return{t:`How many outputs does a ${n}-input binary decoder have?`,a:2**n,u:'',h:'2ⁿ',s:`<b>${2**n}</b>`}},
+ ()=>{const d=rint(0,9);return{t:`How many segments are lit to show “${d}” on a seven-segment display?`,svg:seg7(8).replace(/sg on/g,'sg'),a:SEG[d].length,u:'',h:'Picture the digit: a top, b/c right, d bottom, e/f left, g middle.',s:`${d} uses ${SEG[d].split('').join(', ')} → <b>${SEG[d].length}</b>`}},
+ ()=>{const ins=shuf([0,1,2,3,4,5,6,7]).slice(0,3),h=Math.max(...ins);return{t:`An 8-to-3 priority encoder has inputs ${ins.sort((a,b)=>a-b).map(i=>'I'+i).join(', ')} active. What 3-bit code (as a decimal number) does it output?`,a:h,u:'',h:'The highest active input wins.',s:`I${h} → <b>${bin(h,3)} = ${h}</b>`}},
+ ()=>{const d=rint(0,9),ok=bin(d,4);return mc(`What is ${d} in BCD?`,ok,shuf([0,1,2,3,4,5,6,7,8,9].filter(x=>x!=d)).slice(0,3).map(x=>bin(x,4)),'4 bits, weights 8 4 2 1.',`<b>${ok}</b>`)}
+ ]},
+{n:'System design & presenting',k:'System-level approach, power budgets, teamwork, technical presentations',ic:'M',
+ ideas:['Start from requirements, then a block diagram, then each block','Power budget: average current = Σ (current × fraction of time on)','Battery life ≈ capacity (mAh) / average current (mA)','Linear regulator wastes (V_in − V_out) × I as heat','Test each block on its own before joining them; agree interfaces early in a team'],
+ ctr:[{id:'cap',l:'Battery',mn:200,mx:5000,st:50,v:2000,f:v=>v+' mAh'},{id:'mcu',l:'MCU current',mn:1,mx:50,st:1,v:15,f:v=>v+' mA'},{id:'mot',l:'Motor current',mn:0,mx:2000,st:10,v:600,f:v=>v+' mA'},{id:'duty',l:'Motor on-time',mn:0,mx:100,st:1,v:30,f:v=>v+'%'}],
+ sim(v){const avg=v.mcu+v.mot*v.duty/100,h=v.cap/avg,blk=(x,l)=>`<rect x=${x} y=70 width=70 height=40 rx=6 fill="var(--card)" stroke="var(--ink)" stroke-width=2 />`+txt(x+35,95,l);
+  return{ck:svg(blk(10,'Battery')+blk(100,'Regulator')+blk(190,'MCU')+blk(270,'H-bridge').replace('x=270 ','x=262 ')+W(80,90,100,90)+W(170,90,190,90)+W(260,90,262,90)+`<path d="M297,110 V150" stroke="var(--ink)" stroke-width=2 /><circle cx=297 cy=160 r=12 fill=none stroke="var(--ink)" stroke-width=2 />`+txt(297,164,'M')),I:avg/1e3,
+  plot:'<h3>Where the current goes</h3>'+hbars([['MCU',v.mcu,avg,v.mcu+' mA','--sig'],['Motor (avg)',v.mot*v.duty/100,avg,r3(v.mot*v.duty/100)+' mA','--cu']]),
+  rd:[['Average current',r3(avg)+' mA'],['Battery life',r3(h)+' h'],['Motor share',r3(v.mot*v.duty/100/avg*100)+'%']],note:'The motor dominates: cutting its on-time buys far more battery life than optimising the microcontroller.'}},
+ q:[
+ ()=>{const C=pick([1000,2000,2500]),I=pick([20,50,100]);return{t:`A ${C} mAh battery powers a ${I} mA load. Roughly how long will it last?`,a:C/I,u:'h',h:'life = capacity / current',s:`<b>${r3(C/I)} h</b>`}},
+ ()=>{const a=pick([10,20]),m=pick([500,800]),d=pick([10,25,50]),avg=a+m*d/100;return{t:`A robot’s MCU draws ${a} mA all the time and its motors ${m} mA for ${d}% of the time. What is the average current?`,a:avg,u:'mA',h:'Σ current × fraction on',s:`${a} + ${m} × ${d/100} = <b>${avg} mA</b>`}},
+ ()=>{const Vi=pick([9,12]),Vo=pick([3.3,5]),I=pick([.1,.25,.5]);return{t:`A linear regulator drops ${Vi} V to ${Vo} V at ${I} A. How much power does it waste?`,a:(Vi-Vo)*I,u:'W',h:'P = (V_in − V_out) × I',s:`<b>${r3((Vi-Vo)*I)} W</b>`}},
+ ()=>mc('What should a design team do first?','Agree the requirements and a block diagram with clear interfaces',['Order all components','Build the full circuit on stripboard','Write the final presentation'],'Think system level first.','Requirements → block diagram → interfaces → build and test each block → integrate.'),
+ ()=>mc('In a short technical presentation, what belongs on a results slide?','The key measurement against the requirement, with one clear graph',['Every line of code','All raw oscilloscope captures','The full parts list'],'One message per slide.','Show what was measured, how it compares with the spec, and what it means.')
+ ]}
+]});
+/* ---------- plan & deadlines ---------- */
+const WCOL=new Proxy({},{get:()=>'var(--ink)'});
+const PLAN=[['mat','2026-12-21','2027-01-10'],['cir','2027-01-11','2027-01-31'],['phy','2027-02-01','2027-02-21'],['dig','2027-02-22','2027-03-07'],['com','2027-03-08','2027-03-21'],['num','2027-03-22','2027-03-31'],['des','2027-04-01','2027-04-11']];
+const START='2026-12-20',FINAL='2027-04-18',MOCK='2027-04-12';
+const MILES=[['2027-01-13','UCAS equal-consideration deadline (only if Leeds says you must apply as a new student)','admin'],[FINAL,'Year 1 final exam passed (12/15 or better)','final']];
+const D=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const addD=(s,n)=>{const d=D(s);d.setDate(d.getDate()+n);return iso(d)};
+const fmtD=s=>D(s).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+const today=()=>iso(new Date());
+function tasks(){const W=Object.fromEntries(WORLDS.map(w=>[w.id,w])),out=[];
+ for(const m of MILES)out.push({d:m[0],t:m[1],k:m[2]});
+ for(const[id,a,b]of PLAN){const w=W[id];if(!w)continue;const days=(D(b)-D(a))/864e5,span=Math.max(days-7,days*.7),n=w.lv.length;
+  w.lv.forEach((l,i)=>out.push({d:addD(a,Math.round((i+1)*span/n)),t:l.n,w:id,i,k:'lvl'}));
+  out.push({d:b,t:`${w.n}: module exam (6/10 or better)`,w:id,k:'ex'});
+  const r1=addD(b,7)<FINAL?addD(b,7):addD(FINAL,-1),r2=addD(b,21)<FINAL?addD(b,21):addD(FINAL,-1);
+  out.push({d:r1,t:`Review: retake the ${w.code} exam`,w:id,k:'rv'});
+  if(r2!=r1)out.push({d:r2,t:`Spaced review: retake the ${w.code} exam`,w:id,k:'rv'})}
+ return out.sort((x,y)=>x.d<y.d?-1:x.d>y.d?1:0)}
+function done(t){if(t.k=='lvl')return(S.stars[t.w+'.'+t.i]||0)>0;if(t.k=='ex')return(S.stars[t.w+'.ex']||0)>=6;if(t.k=='rv')return(S.hist[t.w]||[]).some(h=>h.d>=addD(t.d,-7)&&h.s>=6);if(t.k=='final')return(S.stars.final||0)>=12;return!!S.ticks[t.d+t.t]}
+
+/* ---------- state ---------- */
+let S;
+const fresh=()=>({xp:0,stars:{},hist:{},ticks:{},notes:{},all:false,view:'home',w:0,lv:0,tab:'notes',sim:{},run:null,ex:{}});
+const KEEP=['xp','stars','hist','ticks','notes','all','sim','lastBackup'];
+function save(){try{localStorage.setItem('eee1-quest',JSON.stringify(Object.fromEntries(KEEP.map(k=>[k,S[k]]))))}catch(e){}}
+const WL=()=>WORLDS[S.w],LVL=()=>WL().lv[S.lv];
+function simVals(){const l=LVL(),o={};for(const c of l.ctr)o[c.id]=c.v;return Object.assign(o,S.sim[WL().id+'.'+S.lv]||{})}
+const RANKS=[[0,'Breadboard novice'],[200,'Solder apprentice'],[600,'Circuit analyst'],[1200,'Lab demonstrator'],[2200,'Year 2 ready'],[3500,'Chartered engineer']];
+function hud(){$('#xpv').textContent=S.xp;let r=RANKS[0],nx=null;for(let i=0;i<RANKS.length;i++)if(S.xp>=RANKS[i][0]){r=RANKS[i];nx=RANKS[i+1]}$('#rank').textContent=r[1];$('#xpb').style.width=(nx?(S.xp-r[0])/(nx[0]-r[0])*100:100)+'%';
+ document.querySelectorAll('.nav button').forEach(b=>b.setAttribute('aria-current',(b.dataset.act==S.view||(b.dataset.act=='home'&&['world','lvl'].includes(S.view)))?'page':'false'))}
+const starStr=n=>'★'.repeat(n||0)+'☆'.repeat(3-(n||0));
+const st=(w,i)=>S.stars[WORLDS[w].id+'.'+i]||0;
+const open=(w,i)=>S.all||i==0||st(w,i-1)>0;
+const wdone=w=>WORLDS[w].lv.filter((_,i)=>st(w,i)>0).length;
+const exOpen=w=>S.all||wdone(w)==WORLDS[w].lv.length;
+const finOpen=()=>S.all||WORLDS.every(w=>(S.stars[w.id+'.ex']||0)>=6);
+function nextTask(){const t=today();return tasks().find(x=>!done(x)&&x.k!='admin')||null}
+
+const enc=()=>'EEE1:'+btoa(unescape(encodeURIComponent(JSON.stringify(Object.fromEntries(KEEP.map(k=>[k,S[k]]))))));
+function dec(c){c=c.trim().replace(/\s+/g,'');if(!c.startsWith('EEE1:'))throw 0;const o=JSON.parse(decodeURIComponent(escape(atob(c.slice(5)))));if(typeof o.xp!='number'||typeof o.stars!='object')throw 0;return o}
+const lvCount=o=>Object.entries(o.stars||{}).filter(([k,v])=>/\.\d+$/.test(k)&&v>0).length;
+function backupHTML(){const lb=S.lastBackup,days=lb?Math.round((D(today())-D(lb))/864e5):null;
+ return `<div class="pane backup" id=backup><h3>Back up your progress</h3><p class=sub>Progress lives only in this browser. Copy the code and keep it somewhere safe (a note, an email to yourself). Paste it on any device to carry on. Last backup: <b>${lb?fmtD(lb)+(days?` (${days} day${days>1?'s':''} ago)`:' (today)'):'never'}</b>.</p>
+ <div class=brow><button class=pri data-act=bcopy>Copy progress code</button><span id=bmsg class=sub role=status></span></div>
+ <textarea id=bcode readonly aria-label="Your progress code" ${S.showCode?'':'hidden'}>${S.showCode?enc():''}</textarea>
+ <h3 style="margin-top:16px">Restore from a code</h3><textarea id=brest placeholder="Paste a code that starts with EEE1:" aria-label="Code to restore"></textarea>
+ <div class=brow><button data-act=brest>Check code</button><span id=rmsg class=sub role=status></span></div></div>`}
+
+/* ---------- views ---------- */
+function render(){hud();const app=$('#app');
+ if(S.view=='home')return homeV(app);
+ if(S.view=='plan')return planV(app);
+ if(S.view=='world')return worldV(app);
+ if(S.view=='run'){app.innerHTML=`<div class=top><button data-act=back>← Back</button><h2>${S.run.title}</h2></div><div id=qa></div>`;return renderQ()}
+ lvlV(app)}
+
+function homeV(app){const nt=nextTask(),t=today(),late=tasks().filter(x=>!done(x)&&x.d<t&&x.k!='admin').length;
+ app.innerHTML=`<section class=hero><div><h2>Leeds EEE, Year 1</h2><p>Seven worlds, one for each compulsory first-year module. Read the notes, play with the lab, clear the challenge. Your plan covers the whole year in under four months, finishing on 18 April 2027, well before Leeds Term 1 on 27 September.</p></div>
+ ${nt?`<div class="pane next" style="--wc:${WCOL[nt.w]||'var(--cu)'}"><small>Next deadline · ${fmtD(nt.d)}${nt.d<t?' · overdue':''}</small><b>${nt.t}</b>${nt.w?`<button class=pri data-act=goto data-w="${nt.w}" data-i="${nt.i??''}" data-k="${nt.k}">Start</button>`:''}${late?`<small style="color:var(--bad)">${late} task${late>1?'s':''} overdue</small>`:''}</div>`:''}</section>
+ <div class=intro><button data-act=plan>See the full plan</button><button data-act=all aria-pressed=${S.all}>${S.all?'Revision mode on':'Unlock all levels'}</button><button data-act=revise>Quick revision (5 questions)</button><button data-act=gobackup>${!S.lastBackup||(D(today())-D(S.lastBackup))/864e5>=7?'Back up progress (due)':'Back up progress'}</button></div>
+ <div class=map>${WORLDS.map((w,i)=>{const n=w.lv.length,dn=wdone(i);return`<button class=lv data-act=world data-w=${i} style="--wc:${WCOL[w.id]}">${icon(w.ic)}<h3>${w.n}</h3><small>${w.code} · ${w.cr} credits · ${w.k}</small><span class=prog><i style="width:${dn/n*100}%"></i></span><span class=stars>${dn}/${n} levels${S.stars[w.id+'.ex']!=null?' · exam '+S.stars[w.id+'.ex']+'/10':''}</span></button>`}).join('')}
+ <button class="lv boss" data-act=final ${finOpen()?'':'disabled'}>${icon('A')}<h3>Year 1 final exam</h3><small>Fifteen questions from every module. ${finOpen()?'Ready when you are.':'Score 6/10 on every module exam to unlock.'}</small><span class=stars>${S.stars.final!=null?'Best: '+S.stars.final+'/15':''}</span></button></div>`}
+
+function planV(app){const T=tasks(),t=today(),a=D(START),b=D(addD(FINAL,1)),pc=s=>((D(s)-a)/(b-a)*100).toFixed(2);
+ const months=[];for(let m=new Date(2027,0,1);m<b;m.setMonth(m.getMonth()+1))months.push(`<span style="left:${pc(iso(m))}%">${m.toLocaleDateString('en-GB',{month:'short'})}</span>`);
+ const W=Object.fromEntries(WORLDS.map(w=>[w.id,w]));const nd=T.filter(done).length;
+ const groups={};for(const x of T){const k=x.d.slice(0,7);(groups[k]=groups[k]||[]).push(x)}
+ app.innerHTML=`<div class=top><h2>Your plan: 20 Dec 2026 to 18 Apr 2027</h2></div>
+ <div class=pane><div class=tl><div class=months>${months.join('')}</div>${PLAN.map(([id,f,to])=>`<div class=tlrow><span>${W[id].code}</span><div><b style="left:${pc(f)}%;width:${pc(to)-pc(f)}%;background:${WCOL[id]}" title="${W[id].n}">${W[id].n}</b></div></div>`).join('')}
+ <div class=tlrow><span>Exams</span><div><b style="left:${pc(MOCK)}%;width:${pc(FINAL)-pc(MOCK)+.5}%;background:var(--ink)">Mocks</b></div></div>
+ <i class=now style="left:calc(4.5em + (100% - 4.5em) * ${Math.max(0,Math.min(100,pc(t)))/100})"></i></div>
+ <p class=sub style="margin-top:12px">${nd} of ${T.length} tasks done. Each level: read the notes, play the lab, clear the challenge. About three to five levels a week, a module exam at the end of each block, then reviews one and three weeks later. Mock week 12–18 April. The module order is a suggestion.</p></div>
+ <div class=plan>${Object.entries(groups).map(([m,xs])=>`<section><h3>${D(m+'-01').toLocaleDateString('en-GB',{month:'long',year:'numeric'})}</h3><ul>${xs.map(x=>{const ok=done(x),late=!ok&&x.d<t;return`<li class="${ok?'ok':late?'late':''}" style="--wc:${WCOL[x.w]||'var(--ink)'}"><time>${fmtD(x.d).replace(/ \d{4}$/,'')}</time><span>${x.w?`<em>${W[x.w].code}</em> `:''}${x.t}</span>${x.k=='admin'?`<button class=tick data-act=tick data-key="${x.d+x.t}" aria-pressed=${ok}>${ok?'Done':'Mark done'}</button>`:x.w?`<button data-act=goto data-w="${x.w}" data-i="${x.i??''}" data-k="${x.k}">${ok?'Done ✓':'Go'}</button>`:`<span class=tag>${ok?'Done ✓':''}</span>`}</li>`}).join('')}</ul></section>`).join('')}</div>${backupHTML()}`}
+
+function worldV(app){const w=WL(),wi=S.w;
+ app.innerHTML=`<div class=top><button data-act=home>← Worlds</button><h2>${w.n}</h2><span class=sub>${w.code} · ${w.cr} credits</span></div>
+ <div class=map>${w.lv.map((l,i)=>{const due=tasks().find(x=>x.k=='lvl'&&x.w==w.id&&x.i==i);return`<button class=lv data-act=lv data-i=${i} ${open(wi,i)?'':'disabled'} style="--wc:${WCOL[w.id]}">${icon(l.ic)}<h3>${l.n}</h3><small>${l.k}</small><span class=stars>${starStr(st(wi,i))}${due?` <em class=due>due ${fmtD(due.d).replace(/ \d{4}$/,'')}</em>`:''}</span></button>`}).join('')}
+ <button class="lv boss" data-act=exam ${exOpen(wi)?'':'disabled'}>${icon('A')}<h3>${w.code} exam</h3><small>Ten mixed questions. ${exOpen(wi)?'Score 6 or more to pass.':'Clear every level to unlock.'}</small><span class=stars>${S.stars[w.id+'.ex']!=null?'Best: '+S.stars[w.id+'.ex']+'/10':''}</span></button></div>`}
+
+function lvlV(app){const l=LVL(),w=WL();
+ app.innerHTML=`<div class=top><button data-act=world data-w=${S.w}>← ${w.code}</button><h2>${l.n}</h2><div class=tabs role=tablist>${[['notes','Notes'],['lab','Lab'],['ch','Challenge']].map(([k,t])=>`<button role=tab data-act=tab data-t=${k} aria-selected=${S.tab==k}>${t}</button>`).join('')}</div></div><div id=body></div>`;
+ const b=$('#body');
+ if(S.tab=='lab'){b.innerHTML=labHTML();updSim()}
+ else if(S.tab=='notes'){b.innerHTML=notesHTML()}
+ else{b.innerHTML='<div id=qa></div>';if(!S.run||S.run.kind!='lvl'||S.run.w!=S.w||S.run.lv!=S.lv)newRun('lvl');renderQ()}}
+
+function notesHTML(){const l=LVL(),key=WL().id+'.'+S.lv,n=S.notes[key]||{},ex=S.ex[key]||(S.ex[key]=[0,1].map(()=>{let q;for(let t=0;t<8;t++){q=pick(l.q)();if(!q.o)break}return q}));
+ return `<div class=grid><div class=pane><h3>In one line</h3><p>${l.k}.</p><h3>Key ideas</h3><ul class=ideas>${l.ideas.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+ <div class=pane><h3>Worked examples</h3>${ex.map((q,i)=>`<div class=wex><p><b>Example ${i+1}.</b> ${q.t}</p>${q.svg||''}<details><summary>Show solution</summary><div>${q.o?'<b>'+q.o[q.a]+'</b><br>':''}${q.s}</div></details></div>`).join('')}<button data-act=newex>New examples</button></div>
+ <div class="pane cornell"><h3>My notes (Cornell layout)</h3><div class=cg><label>Cues and questions<textarea id="n_c" data-k="c" placeholder="Key words, questions to test yourself">${n.c||''}</textarea></label><label>Notes<textarea id="n_n" data-k="n" placeholder="Your own explanation, diagrams in words, mistakes to avoid">${n.n||''}</textarea></label></div><label>Summary<textarea id="n_s" data-k="s" placeholder="Three sentences in your own words">${n.s||''}</textarea></label><small class=sub>Saved in this browser as you type.</small>
+ <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button class=pri data-act=tab data-t=lab>Open the lab</button><button data-act=tab data-t=ch>Take the challenge</button></div></div></div>`}
+
+function labHTML(){const l=LVL(),v=simVals();
+ return `<div class=grid><div class=pane><div id=ck></div><div style="margin-top:12px">${l.ctr.map(c=>c.sel?`<label class=ct><span>${c.l}</span><select id=s_${c.id}>${c.sel.map(([k,t])=>`<option value="${k}" ${String(v[c.id])==k?'selected':''}>${t}</option>`).join('')}</select></label>`:`<label class=ct><span>${c.l}</span><input type=range id=s_${c.id} min=${c.mn} max=${c.mx} step=${c.st} value=${v[c.id]}><output id=o_${c.id}></output></label>`).join('')}</div></div>
+ <div class=pane><div id=pl></div><div class=rd id=rd></div><div class=note id=nt></div></div></div>`}
+
+function updSim(){const l=LVL(),v=simVals();let r;try{r=l.sim(v)}catch(e){r={ck:'',plot:'',rd:[],note:'This lab could not draw: '+e.message}}
+ for(const c of l.ctr)if(!c.sel){const o=document.getElementById('o_'+c.id);if(o)o.textContent=c.f(v[c.id])}
+ const ia=Math.abs(r.I||0)*1e3,sp=Math.max(.25,Math.min(5,2/Math.sqrt(ia+.01))).toFixed(2);
+ $('#ck').innerHTML=ia>1e-4?r.ck.replace('class=ckt',`class="ckt live" style="--sp:${sp}s"`):r.ck;
+ $('#pl').innerHTML=r.plot;$('#rd').innerHTML=r.rd.map(([a,b])=>`<div><small>${a}</small><b>${b}</b></div>`).join('');$('#nt').textContent=r.note}
+
+/* ---------- challenges ---------- */
+function gen(g){for(let t=0;t<5;t++){try{const q=g();if(q&&(q.o||isFinite(q.a)))return q}catch(e){}}return{t:'Skipped question.',a:0,u:'',h:'',s:''}}
+function newRun(kind){let qs=[],title='',n=5;const take=(pool,k)=>{const o=[];const s=shuf(pool);for(let i=0;i<k;i++)o.push(gen(s[i%s.length]));return o};
+ if(kind=='lvl'){qs=take(LVL().q,5)}
+ else if(kind=='exam'){qs=take(WL().lv.flatMap(l=>l.q),10);title=WL().code+' exam'}
+ else if(kind=='final'){qs=take(WORLDS.flatMap(w=>w.lv.flatMap(l=>l.q)),15);title='Year 1 final exam'}
+ else{const pool=[];WORLDS.forEach((w,wi)=>w.lv.forEach((l,i)=>{const s=st(wi,i);if(s>0)for(let k=0;k<4-s;k++)pool.push(...l.q)}));qs=take(pool.length?pool:WORLDS[0].lv[0].q,5);title='Quick revision'}
+ S.run={kind,w:S.w,lv:S.lv,wid:WL().id,qs,res:[],fb:null,hint:false,done:false,i:0,title}}
+function renderQ(){const R=S.run,box=$('#qa');if(!box)return;const n=R.qs.length;
+ const dots=`<div class=dots>${R.qs.map((_,k)=>`<i class="${R.res[k]==null?(k==R.i&&!R.done?'cur':''):R.res[k]?'ok':'no'}"></i>`).join('')}</div>`;
+ if(R.done){const ok=R.res.filter(Boolean).length;let body;
+  if(R.kind=='lvl'){const s=ok==5?3:ok==4?2:ok==3?1:0;body=`<div class=big>${starStr(s)}</div><p>${ok} of 5 correct. ${s?(s==3?'Perfect run.':'Level cleared.'):'You need 3 correct to clear this level.'}</p>`}
+  else body=`<div class=big>${ok}/${n}</div><p>${R.kind=='rev'?'Revision done: the weaker levels come up more often.':ok/n>=.6?'Pass. Well done.':'Not yet: go back to the notes for the topics you missed.'}</p>`;
+  const nx=R.kind=='lvl'&&WL().lv[S.lv+1]&&open(S.w,S.lv+1);
+  box.innerHTML=`<div class="pane end">${dots}${body}<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class=pri data-act=again>Play again</button>${nx?`<button data-act=lv data-i=${S.lv+1}>Next level →</button>`:''}<button data-act=plan>Plan</button></div></div>`;return}
+ const q=R.qs[R.i],fb=R.fb;
+ const ans=q.o?`<div class=opts>${q.o.map((o,k)=>`<button data-act=opt data-k=${k} ${fb?'disabled':''} class="${fb?(k==q.a?'right':k==fb.val?'wrong':''):''}">${o}</button>`).join('')}</div>`:`<form id=af class=ans><input id=ain inputmode=decimal autocomplete=off placeholder="e.g. 2.5 or 1e5" aria-label="answer ${q.u}" ${fb?'disabled':''} value="${fb?fb.val:''}"><span class=unit>${q.u}</span>${fb?'':'<button class=pri>Check</button>'}</form>`;
+ box.innerHTML=`<div class=grid><div class=pane><div class=qhead>${dots}<span class=sub>Question ${R.i+1} of ${n}</span></div><div class=qt>${q.t}</div>${q.svg||''}</div>
+ <div class=pane><h3>Your answer</h3>${ans}
+ ${!fb&&!R.hint?'<button data-act=hint style="margin-top:10px">Hint (half XP)</button>':''}${R.hint&&!fb?`<div class=hint>${q.h}</div>`:''}
+ ${fb?`<div class="fb ${fb.ok?'ok':'no'}"><h4>${fb.ok?'Correct':'Not quite'}${fb.ok||q.o?'':' — answer: '+r3(q.a)+' '+q.u}</h4><div>${q.s}</div></div><button class=pri data-act=next style="margin-top:12px">${R.i+1<n?'Next question':'See result'}</button>`:''}</div></div>`}
+function mark(ok,val){const R=S.run;R.res[R.i]=ok;R.fb={ok,val};if(ok)S.xp+=R.hint?10:20;save();renderQ();hud()}
+function check(){const raw=$('#ain').value.trim().replace(',','.').replace(/−/g,'-');if(!raw)return;const x=parseFloat(raw);if(isNaN(x))return;const a=S.run.qs[S.run.i].a;mark(Math.abs(x-a)<=Math.max(Math.abs(a)*.025,1e-9),raw)}
+function next(){const R=S.run;R.i++;R.fb=null;R.hint=false;if(R.i>=R.qs.length){R.done=true;const ok=R.res.filter(Boolean).length;
+  if(R.kind=='lvl'){const s=ok==5?3:ok==4?2:ok==3?1:0,k=R.wid+'.'+R.lv,o=S.stars[k]||0;if(s>o){S.xp+=(s-o)*20;S.stars[k]=s}}
+  else if(R.kind=='exam'){const k=R.wid+'.ex';S.stars[k]=Math.max(S.stars[k]||0,ok);(S.hist[R.wid]=S.hist[R.wid]||[]).push({d:today(),s:ok});S.xp+=ok*10}
+  else if(R.kind=='final'){S.stars.final=Math.max(S.stars.final||0,ok);S.xp+=ok*15}
+  else S.xp+=ok*5;save()}
+ renderQ();hud()}
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const a=b.dataset.act,d=b.dataset;
+ const go=v=>{S.view=v;render();scrollTo(0,0)};
+ if(a=='home')go('home');else if(a=='plan')go('plan');
+ else if(a=='world'){S.w=+d.w;go('world')}
+ else if(a=='lv'){S.lv=+d.i;S.tab='notes';go('lvl')}
+ else if(a=='goto'){const wi=WORLDS.findIndex(w=>w.id==d.w);S.w=wi;if(d.k=='lvl'){S.lv=+d.i;S.tab='notes';go('lvl')}else if(exOpen(wi)){newRun('exam');go('run')}else go('world')}
+ else if(a=='tab'){S.tab=d.t;render()}
+ else if(a=='all'){S.all=!S.all;save();render()}
+ else if(a=='exam'){newRun('exam');go('run')}
+ else if(a=='final'){newRun('final');go('run')}
+ else if(a=='revise'){newRun('rev');go('run')}
+ else if(a=='back'){go(S.run.kind=='exam'?'world':'home')}
+ else if(a=='hint'){S.run.hint=true;renderQ()}
+ else if(a=='opt'){const k=+d.k;mark(k==S.run.qs[S.run.i].a,k)}
+ else if(a=='next')next();
+ else if(a=='again'){newRun(S.run.kind);renderQ()}
+ else if(a=='newex'){delete S.ex[WL().id+'.'+S.lv];render()}
+ else if(a=='gobackup'){S.view='plan';render();document.getElementById('backup').scrollIntoView()}
+ else if(a=='bcopy'){const c=enc();S.lastBackup=today();S.showCode=true;save();const ta=$('#bcode');ta.hidden=false;ta.value=c;ta.select();
+  const ok=()=>{$('#bmsg').textContent='Copied. Paste it somewhere safe.'},no=()=>{$('#bmsg').textContent='Copy was blocked: select the code below and copy it yourself.'};
+  try{navigator.clipboard.writeText(c).then(ok,no)}catch(x){no()}}
+ else if(a=='brest'){const m=$('#rmsg');try{const o=dec($('#brest').value);S.pending=o;m.innerHTML=`Code holds ${o.xp} XP and ${lvCount(o)} cleared levels. This replaces the progress in this browser. <button data-act=bconfirm class=pri>Replace my progress</button>`}catch(x){m.textContent='That code is not valid. Check you copied all of it, starting with EEE1:'}}
+ else if(a=='bconfirm'){if(S.pending){for(const k of KEEP)if(S.pending[k]!==undefined)S[k]=S.pending[k];S.pending=null;S.run=null;S.ex={};save();render();$('#rmsg')&&($('#rmsg').textContent='Progress restored.')}}
+ else if(a=='tick'){S.ticks[d.key]=!S.ticks[d.key];save();render()}});
+document.addEventListener('submit',e=>{if(e.target.id=='af'){e.preventDefault();check()}});
+document.addEventListener('input',e=>{const t=e.target,id=t.id;
+ if(id.startsWith('n_')){const k=WL().id+'.'+S.lv;S.notes[k]=S.notes[k]||{};S.notes[k][t.dataset.k]=t.value;save();return}
+ if(!id.startsWith('s_')||S.view!='lvl')return;const k=id.slice(2),c=LVL().ctr.find(c=>c.id==k),key=WL().id+'.'+S.lv;S.sim[key]=S.sim[key]||{};S.sim[key][k]=c.sel?t.value:+t.value;updSim();save()});
+document.addEventListener('change',e=>{if(e.target.tagName=='SELECT'&&e.target.id.startsWith('s_'))e.target.dispatchEvent(new Event('input',{bubbles:true}))});
+function start(d){let saved={};try{saved=JSON.parse(localStorage.getItem('eee1-quest')||'{}')}catch(e){}
+ S=Object.assign(fresh(),saved,d&&d.view?d:{});if(!S.ex)S.ex={};window.claude?.hot?.snapshot?.(()=>S);render()}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
