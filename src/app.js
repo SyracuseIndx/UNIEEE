@@ -31,10 +31,10 @@ function hud(){$('#xpv').textContent=S.xp;let r=RANKS[0],nx=null;for(let i=0;i<R
  document.querySelectorAll('.nav button').forEach(b=>b.setAttribute('aria-current',(b.dataset.act==S.view||(b.dataset.act=='home'&&['world','lvl'].includes(S.view)))?'page':'false'))}
 const starStr=n=>'★'.repeat(n||0)+'☆'.repeat(3-(n||0));
 const st=(w,i)=>S.stars[WORLDS[w].id+'.'+i]||0;
-const open=(w,i)=>S.all||i==0||st(w,i-1)>0;
+const open=()=>true;
 const wdone=w=>WORLDS[w].lv.filter((_,i)=>st(w,i)>0).length;
-const exOpen=w=>S.all||wdone(w)==WORLDS[w].lv.length;
-const finOpen=()=>S.all||WORLDS.every(w=>(S.stars[w.id+'.ex']||0)>=6);
+const exOpen=()=>true;
+const finOpen=()=>true;
 function nextTask(){const t=today();return tasks().find(x=>!done(x)&&x.k!='admin')||null}
 
 const enc=()=>'EEE1:'+btoa(unescape(encodeURIComponent(JSON.stringify(Object.fromEntries(KEEP.map(k=>[k,S[k]]))))));
@@ -58,9 +58,9 @@ function render(){hush();hud();const app=$('#app');
 function homeV(app){const nt=nextTask(),t=today(),late=tasks().filter(x=>!done(x)&&x.d<t&&x.k!='admin').length;
  app.innerHTML=`<section class=hero><div><h2>Leeds EEE, Year 1</h2><p>Seven worlds, one for each compulsory first-year module. Read the notes, play with the lab, clear the challenge. Your plan covers the whole year in under four months, finishing on 18 April 2027, well before Leeds Term 1 on 27 September.</p></div>
  ${nt?`<div class="pane next" style="--wc:${WCOL[nt.w]||'var(--cu)'}"><small>Next deadline · ${fmtD(nt.d)}${nt.d<t?' · overdue':''}</small><b>${nt.t}</b>${nt.w?`<button class=pri data-act=goto data-w="${nt.w}" data-i="${nt.i??''}" data-k="${nt.k}">Start</button>`:''}${late?`<small style="color:var(--bad)">${late} task${late>1?'s':''} overdue</small>`:''}</div>`:''}</section>
- <div class=intro><button data-act=plan>See the full plan</button><button data-act=all aria-pressed=${S.all}>${S.all?'Revision mode on':'Unlock all levels'}</button><button data-act=revise>Quick revision (5 questions)</button><button data-act=gobackup>${!S.lastBackup||(D(today())-D(S.lastBackup))/864e5>=7?'Back up progress (due)':'Back up progress'}</button></div>
+ <div class=intro><button data-act=plan>See the full plan</button><button data-act=revise>Quick revision (5 questions)</button><button data-act=gobackup>${!S.lastBackup||(D(today())-D(S.lastBackup))/864e5>=7?'Back up progress (due)':'Back up progress'}</button></div>
  <div class=map>${WORLDS.map((w,i)=>{const n=w.lv.length,dn=wdone(i);return`<button class=lv data-act=world data-w=${i} style="--wc:${WCOL[w.id]}">${icon(w.ic)}<h3>${w.n}</h3><small>${w.code} · ${w.cr} credits · ${w.k}</small><span class=prog><i style="width:${dn/n*100}%"></i></span><span class=stars>${dn}/${n} levels${S.stars[w.id+'.ex']!=null?' · exam '+S.stars[w.id+'.ex']+'/10':''}</span></button>`}).join('')}
- <button class="lv boss" data-act=final ${finOpen()?'':'disabled'}>${icon('A')}<h3>Year 1 final exam</h3><small>Fifteen questions from every module. ${finOpen()?'Ready when you are.':'Score 6/10 on every module exam to unlock.'}</small><span class=stars>${S.stars.final!=null?'Best: '+S.stars.final+'/15':''}</span></button></div>`}
+ <button class="lv boss" data-act=final ${finOpen()?'':'disabled'}>${icon('A')}<h3>Year 1 final exam</h3><small>Fifteen questions from every module. Best taken after every module exam, in mock week.</small><span class=stars>${S.stars.final!=null?'Best: '+S.stars.final+'/15':''}</span></button></div>`}
 
 function planV(app){const T=tasks(),t=today(),a=D(START),b=D(addD(FINAL,1)),pc=s=>((D(s)-a)/(b-a)*100).toFixed(2);
  const months=[];for(let m=new Date(2027,0,1);m<b;m.setMonth(m.getMonth()+1))months.push(`<span style="left:${pc(iso(m))}%">${m.toLocaleDateString('en-GB',{month:'short'})}</span>`);
@@ -76,7 +76,7 @@ function planV(app){const T=tasks(),t=today(),a=D(START),b=D(addD(FINAL,1)),pc=s
 function worldV(app){const w=WL(),wi=S.w;
  app.innerHTML=`<div class=top><button data-act=home>← Worlds</button><h2>${w.n}</h2><span class=sub>${w.code} · ${w.cr} credits</span></div>
  <div class=map>${w.lv.map((l,i)=>{const due=tasks().find(x=>x.k=='lvl'&&x.w==w.id&&x.i==i);return`<button class=lv data-act=lv data-i=${i} ${open(wi,i)?'':'disabled'} style="--wc:${WCOL[w.id]}">${icon(l.ic)}<h3>${l.n}</h3><small>${l.k}</small><span class=stars>${starStr(st(wi,i))}${due?` <em class=due>due ${fmtD(due.d).replace(/ \d{4}$/,'')}</em>`:''}</span></button>`}).join('')}
- <button class="lv boss" data-act=exam ${exOpen(wi)?'':'disabled'}>${icon('A')}<h3>${w.code} exam</h3><small>Ten mixed questions. ${exOpen(wi)?'Score 6 or more to pass.':'Clear every level to unlock.'}</small><span class=stars>${S.stars[w.id+'.ex']!=null?'Best: '+S.stars[w.id+'.ex']+'/10':''}</span></button></div>`}
+ <button class="lv boss" data-act=exam ${exOpen(wi)?'':'disabled'}>${icon('A')}<h3>${w.code} exam</h3><small>Ten mixed questions. Score 6 or more to pass. Best taken after the levels.</small><span class=stars>${S.stars[w.id+'.ex']!=null?'Best: '+S.stars[w.id+'.ex']+'/10':''}</span></button></div>`}
 
 function lvlV(app){const l=LVL(),w=WL();
  app.innerHTML=`<div class=top><button data-act=world data-w=${S.w}>← ${w.code}</button><h2>${l.n}</h2><div class=tabs role=tablist>${[['notes','Notes'],['lab','Lab'],['ch','Challenge']].map(([k,t])=>`<button role=tab data-act=tab data-t=${k} aria-selected=${S.tab==k}>${t}</button>`).join('')}</div></div><div id=body></div>`;
